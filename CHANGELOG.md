@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Select Yealink shortcuts by page and position on supported models.
+  Keep the original line key numbers for provisioning and only clear
+  explicitly retired positions on models with documented removal support.
+
 - Configure any of the twelve built-in keys and twelve SIP identities on the
   Snom 360. Clearing a managed key or removing a managed line leaves the
   other positions intact. One SIP line can serve all twelve keys.

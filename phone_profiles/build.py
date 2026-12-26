@@ -35,6 +35,33 @@ _YEALINK_RETIREMENT_EVIDENCE = [
     "https://support.yealink.com/docs/sip-t46u/account-registration/f81ad0a1c8b04d9b943a1fd504239f67",
     "https://support-cdn.yealink.com/attachment/upload/attachment/2015-3-11/3/84f5d504-7f97-4b90-bbb2-8f0ab01dda61/Yealink_SIP-T2_Series_T4_Series_IP_Phones_Auto_Provisioning_Guide_V73_40.pdf",
 ]
+# Only linekey.X slots. A page-switch key, programmable keys and expansion
+# modules are outside this namespace. Touch screens have no inferred grid.
+_YEALINK_DSS = _YEALINK_RETIREMENT_EVIDENCE[0]
+_YEALINK_LEGACY = "https://www.yealink.com/upfiles/products/201709/1505282668324.pdf#page=171"
+_YEALINK_KEYS = {
+    model: (count, width)
+    for count, width, models in (
+        (2, None, "t31g"),
+        (3, None, "t23g t23p t40g t40p"),
+        (12, 3, "t33g"),
+        (15, 5, "t41p t41s t42g t42s t42u"),
+        (21, 7, "t27g t27p t43u t52s t53 t53w"),
+        (27, 9, "t29g t46g t46s t46u t54s"),
+        (27, None, "t56a t58a"),
+        (29, None, "t48g t48s t57w"),
+    )
+    for model in models.split()
+}
+# These older models have documented slot ranges, but do not appear in
+# the current DSS line key table. Leave their retirement support unchanged.
+_YEALINK_RANGE_ONLY = {"t27p", "t52s", "t54s", "t56a"}
+_YEALINK_PAGE_EVIDENCE = {
+    3: "https://support.yealink.com/docs/sip-t33p-g/yealink-sip-t33g-datasheet/469b3c31217a48d1b17f5f52e6c2844a",
+    5: "https://support.yealink.com/docs/sip-t42u/yealink-sip-t42u-datasheet/4fdfd06284854caab73f5259d794e6f5",
+    7: "https://support.yealink.com/docs/sip-t53w/yealink-sip-t53w-datasheet/e6a51152ef524e6b9503dcc81d377eb5",
+    9: "https://support.yealink.com/docs/sip-t46u/yealink-sip-t46u-datasheet/16aa3e79e97649ccb8c7b0ff0f0c0a53",
+}
 RETIREMENT_EVIDENCE = {
     "fanvil/x3u-pro": [
         "https://www.fanvil.com/upload/files/20220518/134146j8vz.pdf",
@@ -191,6 +218,9 @@ def projection(vendor: str, model: str, source: str, related: str = "") -> tuple
     identity = (vendor, model)
     capacities = {("fanvil", "x3u-pro"): (6, 3), ("snom", "360"): (12, 12)}
     max_lines, max_keys = capacities.get(identity, (1, 1))
+    yealink_keys = _YEALINK_KEYS.get(model) if vendor == "yealink" and keys else None
+    if yealink_keys:
+        max_keys, _ = yealink_keys
     caps = {
         "max_lines": max_lines,
         "key_slots": [
@@ -224,6 +254,28 @@ def projection(vendor: str, model: str, source: str, related: str = "") -> tuple
         ),
         "retirement_evidence": RETIREMENT_EVIDENCE.get(f"{vendor}/{model}", []),
     }
+    if yealink_keys:
+        count, width = yealink_keys
+        current = model not in _YEALINK_RANGE_ONLY
+        evidence = [_YEALINK_DSS if current else _YEALINK_LEGACY]
+        if width:
+            evidence.append(_YEALINK_PAGE_EVIDENCE[width])
+        caps.update(
+            hardware_key_count=count,
+            capability_basis="vendor_documentation",
+            evidence=evidence,
+        )
+        # Clearing an owned key does not authorize disabling a SIP line.
+        if current and not caps["clear_keys"]:
+            caps.update(
+                clear_keys=True,
+                retirement_qualification="vendor_documented",
+                retirement_evidence=[_YEALINK_DSS, _YEALINK_RETIREMENT_EVIDENCE[2]],
+            )
+        if width:
+            for index, slot in enumerate(caps["key_slots"]):
+                page, position = divmod(index, width)
+                slot.update(page=page + 1, position=position + 1)
     if identity == ("snom", "360"):
         caps.update(
             hardware_max_lines=12,
@@ -428,6 +480,16 @@ def build() -> dict:
                     "description": "Add bounded owned-slot retirement capabilities and documented clear/disable commands; place Snom fkeys in functionKeys with explicit identity context. Unsupported models remain non-destructive.",
                 }
             )
+            if vendor == "yealink" and "hardware_key_count" in caps:
+                profile_provenance["modifications"].append(
+                    {
+                        "date": "2026-12-26",
+                        "author": "n-IA-hane contributors",
+                        "description": "Expose documented line key slots and page coordinates. "
+                        "Keep SIP line limits and account retirement permissions unchanged.",
+                        "evidence": caps["evidence"],
+                    }
+                )
             if "delivery" in caps:
                 profile_provenance["modifications"].append(
                     {

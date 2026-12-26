@@ -23,6 +23,39 @@ DOCUMENTED = {
 }
 
 
+# Count and pages are independent fixtures for the public key contract.
+YEALINK_KEYS = {
+    "t23g": (3, 1),
+    "t23p": (3, 1),
+    "t27g": (21, 3),
+    "t27p": (21, 3),
+    "t29g": (27, 3),
+    "t31g": (2, 1),
+    "t33g": (12, 4),
+    "t40g": (3, 1),
+    "t40p": (3, 1),
+    "t41p": (15, 3),
+    "t41s": (15, 3),
+    "t42g": (15, 3),
+    "t42s": (15, 3),
+    "t42u": (15, 3),
+    "t43u": (21, 3),
+    "t46g": (27, 3),
+    "t46s": (27, 3),
+    "t46u": (27, 3),
+    "t48g": (29, 1),
+    "t48s": (29, 1),
+    "t52s": (21, 3),
+    "t53": (21, 3),
+    "t53w": (21, 3),
+    "t54s": (27, 3),
+    "t56a": (27, 1),
+    "t57w": (29, 1),
+    "t58a": (27, 1),
+}
+KEY_ONLY = {"yealink/" + model for model in YEALINK_KEYS.keys() - {"t27p", "t52s", "t54s", "t56a"}}
+
+
 def context():
     return fixture_context()
 
@@ -66,9 +99,9 @@ def test_capabilities_are_explicit_and_only_verified_profiles_allow_removal():
         caps = entry["capabilities"]
         assert type(caps["clear_keys"]) is bool and type(caps["disable_lines"]) is bool
         supported = entry["id"] in DOCUMENTED and entry["status"] == "software_validated"
-        assert caps["clear_keys"] is supported
+        assert caps["clear_keys"] is (supported or entry["id"] in KEY_ONLY)
         assert caps["disable_lines"] is supported
-        if supported:
+        if caps["clear_keys"]:
             assert caps["retirement_evidence"]
             assert entry["qualification"]["physical"] is False
 
@@ -223,3 +256,47 @@ def test_unsupported_and_old_profiles_fail_closed_only_for_nonempty_removal(kind
     c["retired"][kind] = ["1"]
     with pytest.raises(ValueError):
         render(profile, templates, c)
+
+
+@pytest.mark.parametrize("model", YEALINK_KEYS)
+def test_yealink_pages_keep_sparse_logical_slots_and_independent_retirement(model):
+    identity = f"yealink/{model}"
+    profile, templates = load_bundle(identity)
+    caps = profile["capabilities"]
+    count, pages = YEALINK_KEYS[model]
+    slots = caps["key_slots"]
+    assert caps["max_lines"] == 1
+    assert len(slots) == caps["hardware_key_count"] == count
+    assert [s["slot"] for s in slots] == [str(i) for i in range(1, count + 1)]
+    if pages > 1:
+        assert all(type(s["page"]) is int and type(s["position"]) is int for s in slots)
+        assert [(s["page"], s["position"]) for s in slots] == [
+            (page, position)
+            for page in range(1, pages + 1)
+            for position in range(1, count // pages + 1)
+        ]
+    else:
+        assert all("page" not in s and "position" not in s for s in slots)
+    c = context()
+    c["keys"][0]["slot"] = str(count)
+    body = cfg(only_output(profile, templates, c))
+    assert body[f"linekey.{count}.type"] == "16"
+    assert {k.split(".")[1] for k in body if k.startswith("linekey.")} == {str(count)}
+    c["keys"][0]["slot"] = str(count + 1)
+    with pytest.raises(ValueError, match="unknown or duplicated key slot"):
+        render(profile, templates, c)
+    c.update(keys=[], lines=[], retired={"keys": [str(count)]})
+    if identity in KEY_ONLY:
+        assert cfg(only_output(profile, templates, c)) == {
+            f"linekey.{count}.type": "0",
+            f"linekey.{count}.label": "%NULL%",
+            f"linekey.{count}.extension": "%NULL%",
+            f"linekey.{count}.value": "%NULL%",
+        }
+        if identity not in DOCUMENTED:
+            c["retired"] = {"lines": ["1"]}
+            with pytest.raises(ValueError, match="profile_disable_lines_unsupported"):
+                render(profile, templates, c)
+    else:
+        with pytest.raises(ValueError, match="profile_clear_keys_unsupported"):
+            render(profile, templates, c)

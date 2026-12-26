@@ -132,8 +132,9 @@ synchronization remain separate from software validation.
 
 Every profile declares boolean `clear_keys` and `disable_lines` capabilities.
 An absent flag is false for older profiles. Nonempty retired lists require the
-corresponding flag to be exactly true. A documented allowlist covers Fanvil
-X3U Pro, Snom 360/720/7xx and Yealink T42U/T43U/T46G/T46S/T46U. Snom 360
+corresponding flag to be exactly true. Both flags are enabled on Fanvil
+X3U Pro, Snom 360/720/7xx and Yealink T42U/T43U/T46G/T46S/T46U. Additional
+Yealink models support key retirement only, as listed below. Snom 360
 maps P1 through P12 to XML indices 0 through 11 and SIP identities to
 indices 1 through 12. Clearing a key or disabling a line only addresses a
 position previously managed by the integration. Other profiles,
@@ -163,6 +164,35 @@ the slot is reused or its removal is independently acknowledged. Download of
 a configuration, SIP registration and a prepared file are distinct states;
 none alone proves application. Existing phones without an ownership history
 must not infer old slots from the profile's total capacity.
+
+## Yealink built-in line keys
+
+`key_slots[].slot` remains the decimal string used in `linekey.X`. Paged
+profiles also expose `page` and `position` together as one-based integers.
+For example, slot `"6"` on a T42U means page 2, position 1. Do not send
+page or position to the handset. Omission of both fields means the profile
+does not specify a page layout. The SIP line limit stays at one.
+
+| Models | Slots | Pages x positions | Clear owned keys |
+| --- | ---: | --- | --- |
+| T31G | 2 | | Yes |
+| T23G, T23P, T40G, T40P | 3 | | Yes |
+| T33G | 12 | 4 x 3 | Yes |
+| T41P, T41S, T42G, T42S, T42U | 15 | 3 x 5 | Yes |
+| T27G, T43U, T53, T53W | 21 | 3 x 7 | Yes |
+| T27P, T52S | 21 | 3 x 7 | No |
+| T29G, T46G, T46S, T46U | 27 | 3 x 9 | Yes |
+| T54S | 27 | 3 x 9 | No |
+| T56A | 27 | | No |
+| T58A | 27 | | Yes |
+| T48G, T48S, T57W | 29 | | Yes |
+
+The [Yealink DSS key reference](https://support.yealink.com/docs/sip-t42u/dss-keys/711335ef674b43e39937b51d22f7ae2d)
+documents the line key counts and type 0 for unused keys. The
+[older deployment guide](https://www.yealink.com/upfiles/products/201709/1505282668324.pdf#page=171)
+also lists line key indices for T27P, T52S, T54S and T56A. Those four
+profiles retain their prior removal restrictions. Programmable keys, page
+navigation and expansion modules remain outside the projection.
 
 ## Capability and evidence meaning
 
