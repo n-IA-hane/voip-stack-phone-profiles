@@ -133,8 +133,8 @@ synchronization remain separate from software validation.
 Every profile declares boolean `clear_keys` and `disable_lines` capabilities.
 An absent flag is false for older profiles. Nonempty retired lists require the
 corresponding flag to be exactly true. Both flags are enabled on Fanvil
-X3U Pro, Snom 360/720/7xx and Yealink T42U/T43U/T46G/T46S/T46U. Additional
-Yealink models support key retirement only, as listed below. Snom 360
+X3U Pro, Snom 360/720/7xx and Yealink T42U/T43U/T46G/T46S/T46U. The
+additional profiles below support key retirement only where indicated. Snom 360
 maps P1 through P12 to XML indices 0 through 11 and SIP identities to
 indices 1 through 12. Clearing a key or disabling a line only addresses a
 position previously managed by the integration. Other profiles,
@@ -164,6 +164,35 @@ the slot is reused or its removal is independently acknowledged. Download of
 a configuration, SIP registration and a prepared file are distinct states;
 none alone proves application. Existing phones without an ownership history
 must not infer old slots from the profile's total capacity.
+
+## Fanvil memory keys and Snom function keys
+
+Fanvil uses one-based `page` and `position` for the `internal` and `Fkey`
+indices respectively. The logical `slot` is a decimal string spanning all
+pages. For example, X4U slot `"7"` addresses page 2, key 1. Only a page
+with an active or explicitly retired key appears in the XML. Side keys,
+soft keys and expansion modules remain untouched.
+
+| Fanvil models | Verified source pages | Slots |
+| --- | --- | ---: |
+| X4SG | 1 x 6 | 6 |
+| X4U, X5U | 5 x 6 | 30 |
+| X5S | 5 x 8 | 40 |
+| X6, X6U | 5 x 12 | 60 |
+| X7 | 4 x 29 | 116 |
+| X7A | 3 x 28 | 84 |
+| X210 | 3 x 32 | 96 |
+
+The pinned FusionPBX memory-key loops map the None function to
+`Type=0` with an empty value. Key retirement is a source-based candidate
+for these models. Later pages on X4SG and X7A have inconsistent offsets
+in the source and stay unavailable. No entry claims a hardware maximum.
+
+For Snom, the 300 exposes six keys, the 320 twelve, the 720 eighteen
+and the 820 four. Logical slot `"1"` maps to `fkey idx="0"`. Explicit
+retirement writes `none` only at the selected index. The individual
+profiles preserve their existing SIP line limits. The generic family
+profiles keep their existing lists.
 
 ## Yealink built-in line keys
 

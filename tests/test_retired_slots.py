@@ -1,11 +1,12 @@
 # SPDX-License-Identifier: MIT
 """Independent vendor goldens for owned slot retirement and explicit identities."""
 
+import re
 import xml.etree.ElementTree as ET
 from copy import deepcopy
 
 import pytest
-from test_catalog import catalog, load_bundle, only_output
+from test_catalog import catalog, load_bundle, only_output, original_fragment, source_of
 
 from phone_profiles.build import fixture_context
 from phone_profiles.render import normalized_context, render
@@ -54,6 +55,21 @@ YEALINK_KEYS = {
     "t58a": (27, 1),
 }
 KEY_ONLY = {"yealink/" + model for model in YEALINK_KEYS.keys() - {"t27p", "t52s", "t54s", "t56a"}}
+
+SNOM_KEYS = {"300": 6, "320": 12, "720": 18, "820": 4}
+FANVIL_PAGES = {
+    "x4sg": (1, 6),
+    "x4u": (5, 6),
+    "x5u": (5, 6),
+    "x5s": (5, 8),
+    "x6": (5, 12),
+    "x6u": (5, 12),
+    "x7": (4, 29),
+    "x7a": (3, 28),
+    "x210": (3, 32),
+}
+KEY_ONLY.update(f"snom/{model}" for model in SNOM_KEYS)
+KEY_ONLY.update(f"fanvil/{model}" for model in FANVIL_PAGES)
 
 
 def context():
@@ -300,3 +316,96 @@ def test_yealink_pages_keep_sparse_logical_slots_and_independent_retirement(mode
     else:
         with pytest.raises(ValueError, match="profile_clear_keys_unsupported"):
             render(profile, templates, c)
+
+
+@pytest.mark.parametrize("model", SNOM_KEYS)
+def test_snom_function_keys_stop_before_expansion_modules(model):
+    profile, templates = load_bundle("snom/" + model)
+    count = SNOM_KEYS[model]
+    slots = profile["capabilities"]["key_slots"]
+    assert [s["slot"] for s in slots] == [str(i) for i in range(1, count + 1)]
+    c = context()
+    c["keys"] = [dict(c["keys"][0], slot=s["slot"]) for s in slots]
+    root = ET.fromstring(only_output(profile, templates, c))
+    assert [(k.get("idx"), k.text) for k in root.findall("./functionKeys/fkey")] == [
+        (str(i), "blf 430") for i in range(count)
+    ]
+    c["keys"] = []
+    c["retired"] = {"keys": [str(count)]}
+    root = ET.fromstring(only_output(profile, templates, c))
+    (retired,) = root.findall("./functionKeys/fkey")
+    assert retired.get("idx") == str(count - 1) and retired.text == "none"
+    c["retired"] = {"keys": [str(count + 1)]}
+    with pytest.raises(ValueError, match="invalid_retired_keys"):
+        render(profile, templates, c)
+
+
+@pytest.mark.parametrize("model", FANVIL_PAGES)
+def test_fanvil_internal_page_indices_match_the_retained_memory_key_loops(model):
+    identity = "fanvil/" + model
+    profile, templates = load_bundle(identity)
+    pages, width = FANVIL_PAGES[model]
+    count = pages * width
+    caps = profile["capabilities"]
+    assert caps["disable_lines"] is False
+    assert caps["retirement_qualification"] == "source_documented_candidate"
+    assert [(s["slot"], s["page"], s["position"]) for s in caps["key_slots"]] == [
+        (str(i + 1), i // width + 1, i % width + 1) for i in range(count)
+    ]
+    c = context()
+    c["keys"] = [dict(c["keys"][0], slot=str(i), label=f"Key {i}") for i in range(1, count + 1)]
+    root = ET.fromstring(only_output(profile, templates, c))
+    source = source_of(identity)
+    blocks = {
+        int(n): block
+        for n, block in re.findall(r'<internal index="(\d+)">(.*?)</internal>', source, re.DOTALL)
+        if '$keys["memory"]' in block
+    }
+    assert [int(node.get("index")) for node in root.findall("./dsskey/internal")] == list(
+        range(1, pages + 1)
+    )
+    for page in range(1, pages + 1):
+        block = blocks[page]
+        rows = [
+            {
+                "device_key_id": i,
+                "device_key_type": "bc",
+                "device_key_line": 1,
+                "device_key_value": "430",
+                "device_key_label": f"Key {i}",
+                "device_key_icon": "",
+            }
+            for i in range(1, count + 1)
+        ]
+
+        def fields(node):
+            return [
+                (k.get("index"), k.findtext("Type"), k.findtext("Value"), k.findtext("Title"))
+                for k in node.findall("Fkey")
+            ]
+
+        rendered = root.find(f'./dsskey/internal[@index="{page}"]')
+        expected = ET.fromstring(
+            "<page>" + original_fragment(block, {"keys": {"memory": rows}}) + "</page>"
+        )
+        assert fields(rendered) == fields(expected) and len(rendered) == width
+        rows = [
+            dict(
+                rows[page * width - 1], device_key_type=3, device_key_label="", device_key_value=""
+            )
+        ]
+        expected = ET.fromstring(
+            "<page>" + original_fragment(block, {"keys": {"memory": rows}}) + "</page>"
+        )
+        removed = context()
+        removed.update(keys=[], lines=[], retired={"keys": [str(page * width)]})
+        (only,) = ET.fromstring(only_output(profile, templates, removed)).findall("./dsskey/*")
+        assert only.tag == "internal" and only.get("index") == str(page)
+        assert fields(only) == fields(expected) == [(str(width), "0", "", "")]
+    c["keys"] = [dict(c["keys"][-1], label="A & <B>")]
+    c["retired"] = {"keys": [str(count - 1)]}
+    (only,) = ET.fromstring(only_output(profile, templates, c)).findall("./dsskey/*")
+    assert fields(only) == [(str(width), "1", "430@1/bc", "A & <B>"), (str(width - 1), "0", "", "")]
+    c["keys"][0]["slot"] = str(count + 1)
+    with pytest.raises(ValueError, match="unknown or duplicated key slot"):
+        render(profile, templates, c)

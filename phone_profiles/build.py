@@ -26,6 +26,26 @@ UPSTREAM = ROOT / "upstream" / "fusionpbx"
 SOURCE_COMMIT = "07f0d76acd044e8a07d2f87aeb50bf59f856393b"
 FUNCTIONS = ["line", "speed_dial", "blf", "queue_login", "queue_pause", "park"]
 _SNOM_KEY_TYPES = "https://service.snom.com/spaces/wiki/pages/234340338/Function+Key+Types"
+_SNOM_3XX = "https://service.snom.com/download/attachments/234332150/UM_snom3xx_V2.2_en.pdf"
+_SNOM_KEYS = {
+    "300": (6, _SNOM_3XX),
+    "320": (12, _SNOM_3XX),
+    "720": (18, "https://service.snom.com/download/attachments/234332150/UM_D725_720_en.pdf"),
+    "820": (4, "https://service.snom.com/download/attachments/234332150/UM_snom820_v104_en.pdf"),
+}
+# Verified consecutive internal memory pages only. X4SG and X7A have
+# inconsistent offsets after the indicated pages in the retained sources.
+_FANVIL_PAGES = {
+    "x210": (3, 32),
+    "x4sg": (1, 6),
+    "x4u": (5, 6),
+    "x5s": (5, 8),
+    "x5u": (5, 6),
+    "x6": (5, 12),
+    "x6u": (5, 12),
+    "x7": (4, 29),
+    "x7a": (3, 28),
+}
 _SNOM_RETIREMENT_EVIDENCE = [
     _SNOM_KEY_TYPES,
     "https://service.snom.com/spaces/wiki/pages/234343563/user_active",
@@ -106,6 +126,43 @@ def fixture_context() -> dict:
         ],
         "keys": [{"slot": "1", "function": "blf", "dial_target": "430", "line": 1, "label": "P4"}],
     }
+
+
+def _paged_fanvil(text: str, pages: int, width: int) -> str:
+    """Reuse the sparse key encodings, emitting only pages with owned positions."""
+    start = '<internal index="1">'
+    before, _, remaining = text.partition(start)
+    fields, _, after = remaining.partition("</internal>")
+    if not fields or not after:
+        raise ValueError("Fanvil internal key template missing")
+    fields = (
+        fields.strip()
+        .replace("for key in keys %}", "for key in keys if offset < key.slot|int <= limit %}")
+        .replace(
+            "for slot in retired['keys'] %}",
+            "for slot in retired['keys'] if offset < slot|int <= limit %}",
+        )
+        .replace("{{ key.slot }}", "{{ key.slot|int - offset }}")
+        .replace("{{ slot }}", "{{ slot|int - offset }}")
+    )
+    return (
+        before
+        + "{% for page in "
+        + str(list(range(1, pages + 1)))
+        + " %}"
+        + "{% set limit = page * "
+        + str(width)
+        + " %}"
+        + "{% set offset = limit - "
+        + str(width)
+        + " %}"
+        + "{% set entries %}"
+        + fields
+        + "{% endset %}"
+        + '{% if entries %}<internal index="{{ page }}">{{ entries }}</internal>{% endif %}'
+        + "{% endfor %}"
+        + after
+    )
 
 
 def projection(vendor: str, model: str, source: str, related: str = "") -> tuple[str, dict, str]:
@@ -219,8 +276,16 @@ def projection(vendor: str, model: str, source: str, related: str = "") -> tuple
     capacities = {("fanvil", "x3u-pro"): (6, 3), ("snom", "360"): (12, 12)}
     max_lines, max_keys = capacities.get(identity, (1, 1))
     yealink_keys = _YEALINK_KEYS.get(model) if vendor == "yealink" and keys else None
+    fanvil_pages = _FANVIL_PAGES.get(model) if vendor == "fanvil" and keys else None
+    snom_keys = _SNOM_KEYS.get(model) if vendor == "snom" and keys else None
     if yealink_keys:
         max_keys, _ = yealink_keys
+    elif fanvil_pages:
+        pages, width = fanvil_pages
+        max_keys = pages * width
+        text = _paged_fanvil(text, pages, width)
+    elif snom_keys:
+        max_keys, _ = snom_keys
     caps = {
         "max_lines": max_lines,
         "key_slots": [
@@ -272,10 +337,33 @@ def projection(vendor: str, model: str, source: str, related: str = "") -> tuple
                 retirement_qualification="vendor_documented",
                 retirement_evidence=[_YEALINK_DSS, _YEALINK_RETIREMENT_EVIDENCE[2]],
             )
-        if width:
-            for index, slot in enumerate(caps["key_slots"]):
-                page, position = divmod(index, width)
-                slot.update(page=page + 1, position=position + 1)
+    if fanvil_pages:
+        evidence = [
+            f"https://github.com/fusionpbx/fusionpbx/blob/{SOURCE_COMMIT}/resources/templates/provision/fanvil/{model}/%7B%24mac%7D.cfg"
+        ]
+        caps.update(
+            clear_keys=True,
+            evidence=evidence,
+            retirement_qualification="source_documented_candidate",
+            retirement_evidence=evidence,
+        )
+    if snom_keys:
+        caps.update(
+            hardware_key_count=max_keys,
+            capability_basis="vendor_documentation",
+            evidence=[snom_keys[1]],
+        )
+        if not caps["clear_keys"]:
+            caps.update(
+                clear_keys=True,
+                retirement_qualification="vendor_documented",
+                retirement_evidence=[_SNOM_KEY_TYPES, snom_keys[1]],
+            )
+    width = (fanvil_pages or yealink_keys or (None, None))[1]
+    if width:
+        for index, slot in enumerate(caps["key_slots"]):
+            page, position = divmod(index, width)
+            slot.update(page=page + 1, position=position + 1)
     if identity == ("snom", "360"):
         caps.update(
             hardware_max_lines=12,
@@ -480,6 +568,18 @@ def build() -> dict:
                     "description": "Add bounded owned-slot retirement capabilities and documented clear/disable commands; place Snom fkeys in functionKeys with explicit identity context. Unsupported models remain non-destructive.",
                 }
             )
+            if (vendor == "fanvil" and model in _FANVIL_PAGES) or (
+                vendor == "snom" and model in _SNOM_KEYS
+            ):
+                profile_provenance["modifications"].append(
+                    {
+                        "date": "2026-12-26",
+                        "author": "n-IA-hane contributors",
+                        "description": "Map supported function keys and explicit owned key retirement. "
+                        "Keep existing SIP identity limits and omit untouched pages and positions.",
+                        "evidence": caps["evidence"],
+                    }
+                )
             if vendor == "yealink" and "hardware_key_count" in caps:
                 profile_provenance["modifications"].append(
                     {

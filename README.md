@@ -41,6 +41,10 @@ target, not the only model users may select. The Snom 360 profile covers the
 twelve built-in P1-P12 keys and the twelve SIP identities exposed by firmware
 8.7.3.25.9. Each key can use the same line or a different configured line.
 
+The [Fanvil and Snom key ranges](CONTRACT.md#fanvil-memory-keys-and-snom-function-keys)
+cover paged memory keys on selected Fanvil models and built-in Snom
+function keys. Only positions explicitly requested are written.
+
 The [Yealink line key table](CONTRACT.md#yealink-built-in-line-keys) lists
 supported positions, page layouts and removal permissions by model. For
 example, you can configure a T42U shortcut on page 3 without rewriting

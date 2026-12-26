@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Set shortcuts on individual Fanvil memory pages and on the built-in
+  keys of Snom 300, 320, 720 and 820 phones. Clear a managed key without
+  sending the rest of the page.
+
 - Select Yealink shortcuts by page and position on supported models.
   Keep the original line key numbers for provisioning and only clear
   explicitly retired positions on models with documented removal support.
