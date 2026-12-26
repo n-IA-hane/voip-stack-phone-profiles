@@ -83,8 +83,17 @@ _YEALINK_PAGE_EVIDENCE = {
     9: "https://support.yealink.com/docs/sip-t46u/yealink-sip-t46u-datasheet/16aa3e79e97649ccb8c7b0ff0f0c0a53",
 }
 GRANDSTREAM_WIDTH = {
-    "grp2612": 4, "grp2612w": 4, "grp2613": 6, "grp2614": 4, "grp2615": 10, "grp2616": 6,
-    "gxp2130": 3, "gxp2135": 8, "gxp2140": 4, "gxp2160": 6, "gxp2170": 12,
+    "grp2612": 4,
+    "grp2612w": 4,
+    "grp2613": 6,
+    "grp2614": 4,
+    "grp2615": 10,
+    "grp2616": 6,
+    "gxp2130": 3,
+    "gxp2135": 8,
+    "gxp2140": 4,
+    "gxp2160": 6,
+    "gxp2170": 12,
 }
 RETIREMENT_EVIDENCE = {
     "fanvil/x3u-pro": [
@@ -374,15 +383,24 @@ def projection(vendor: str, model: str, source: str, related: str = "") -> tuple
         for index, slot in enumerate(caps["key_slots"]):
             page, position = divmod(index, width)
             slot.update(page=page + 1, position=position + 1)
-    if vendor == "fanvil" and all(tag in source for tag in ("<Subscribe>", "<SubExpire>", "<MWINum>")):
+    if vendor == "fanvil" and all(
+        tag in source for tag in ("<Subscribe>", "<SubExpire>", "<MWINum>")
+    ):
         caps["line_mailbox"] = True
     if vpk:
-        reference = ("grp26xx-" if model.startswith("grp") else "") + "vpk-virtual-multi-purpose-keys-guide"
+        reference = (
+            "grp26xx-" if model.startswith("grp") else ""
+        ) + "vpk-virtual-multi-purpose-keys-guide"
         guide = "https://documentation.grandstream.com/knowledge-base/" + reference + "/"
-        caps.update(hardware_key_count=max_keys, capability_basis="vendor_documentation",
-                    evidence=[guide], clear_keys=True, retirement_qualification="source_documented_candidate",
-                    retirement_evidence=[guide, f"upstream/fusionpbx/grandstream/{model}/{{$mac}}.xml"],
-                    complete_key_range_start=vpk + 1)
+        caps.update(
+            hardware_key_count=max_keys,
+            capability_basis="vendor_documentation",
+            evidence=[guide],
+            clear_keys=True,
+            retirement_qualification="source_documented_candidate",
+            retirement_evidence=[guide, f"upstream/fusionpbx/grandstream/{model}/{{$mac}}.xml"],
+            complete_key_range_start=vpk + 1,
+        )
         for i, slot in enumerate(caps["key_slots"]):
             slot.update(page=i // vpk + 1, position=i % vpk + 1)
     if identity == ("snom", "360"):
@@ -602,16 +620,22 @@ def build() -> dict:
                     }
                 )
             if caps.get("line_mailbox"):
-                profile_provenance["modifications"].append({
-                    "date": "2026-12-26", "author": "n-IA-hane contributors",
-                    "description": "Set per-line MWI subscription and the local own-mailbox destination.",
-                })
+                profile_provenance["modifications"].append(
+                    {
+                        "date": "2026-12-26",
+                        "author": "n-IA-hane contributors",
+                        "description": "Set per-line MWI subscription and the local own-mailbox destination.",
+                    }
+                )
             if vendor == "grandstream" and caps.get("complete_key_range_start"):
-                profile_provenance["modifications"].append({
-                    "date": "2026-12-26", "author": "n-IA-hane contributors",
-                    "description": "Map four VPK pages, reject incomplete dynamic blocks and clear owned keys with None.",
-                    "evidence": caps["retirement_evidence"],
-                })
+                profile_provenance["modifications"].append(
+                    {
+                        "date": "2026-12-26",
+                        "author": "n-IA-hane contributors",
+                        "description": "Map four VPK pages, reject incomplete dynamic blocks and clear owned keys with None.",
+                        "evidence": caps["retirement_evidence"],
+                    }
+                )
             if vendor == "yealink" and "hardware_key_count" in caps:
                 profile_provenance["modifications"].append(
                     {

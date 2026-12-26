@@ -115,8 +115,11 @@ def test_capabilities_are_explicit_and_only_verified_profiles_allow_removal():
         caps = entry["capabilities"]
         assert type(caps["clear_keys"]) is bool and type(caps["disable_lines"]) is bool
         supported = entry["id"] in DOCUMENTED and entry["status"] == "software_validated"
-        assert caps["clear_keys"] is (supported or entry["id"] in KEY_ONLY or
-            (entry["vendor"] == "grandstream" and bool(caps["key_slots"])))
+        assert caps["clear_keys"] is (
+            supported
+            or entry["id"] in KEY_ONLY
+            or (entry["vendor"] == "grandstream" and bool(caps["key_slots"]))
+        )
         assert caps["disable_lines"] is supported
         if caps["clear_keys"]:
             assert caps["retirement_evidence"]
@@ -412,9 +415,22 @@ def test_fanvil_internal_page_indices_match_the_retained_memory_key_loops(model)
         render(profile, templates, c)
 
 
-@pytest.mark.parametrize(("model", "width"), [
-    ("grp2612", 4), ("grp2612w", 4), ("grp2613", 6), ("grp2614", 4), ("grp2615", 10), ("grp2616", 6),
-    ("gxp2130", 3), ("gxp2135", 8), ("gxp2140", 4), ("gxp2160", 6), ("gxp2170", 12)])
+@pytest.mark.parametrize(
+    ("model", "width"),
+    [
+        ("grp2612", 4),
+        ("grp2612w", 4),
+        ("grp2613", 6),
+        ("grp2614", 4),
+        ("grp2615", 10),
+        ("grp2616", 6),
+        ("gxp2130", 3),
+        ("gxp2135", 8),
+        ("gxp2140", 4),
+        ("gxp2160", 6),
+        ("gxp2170", 12),
+    ],
+)
 def test_vpk_dynamic_bank_must_be_contiguous_and_owned(model, width):
     from jinja2 import UndefinedError
 
@@ -423,10 +439,12 @@ def test_vpk_dynamic_bank_must_be_contiguous_and_owned(model, width):
     c["keys"][0]["slot"] = str(width + 2)
     with pytest.raises((ValueError, UndefinedError)):
         render(profile, templates, c)
-    c["retired"] = {"keys": [str(i) for i in range(width + 1, 4*width + 1) if i != width + 2]}
+    c["retired"] = {"keys": [str(i) for i in range(width + 1, 4 * width + 1) if i != width + 2]}
     body = next(iter(render(profile, templates, c).values()))
     keys = [x for x in ET.fromstring(body).iter("item") if x.attrib["name"].endswith(".keyMode")]
-    assert [int(x.attrib["name"].split(".")[2]) for x in keys] == list(range(width+1, 4*width+1))
+    assert [int(x.attrib["name"].split(".")[2]) for x in keys] == list(
+        range(width + 1, 4 * width + 1)
+    )
     assert keys[1].text == "1" and keys[0].text == keys[-1].text == "-1"
 
 
@@ -439,7 +457,9 @@ def test_fanvil_voicemail_uses_the_selected_line_and_never_a_pin():
     c["lines"].append(dict(c["lines"][0], slot=2, mailbox_code=""))
     root = ET.fromstring(only_output(profile, templates, c))
     assert [(r.findtext("Subscribe"), r.findtext("MWINum")) for r in root.findall("sip/line")] == [
-        ("1", "*72"), ("0", "")]
+        ("1", "*72"),
+        ("0", ""),
+    ]
     c["lines"][0]["mailbox_code"] = "*72,1234"
     with pytest.raises(ValueError):
         render(profile, templates, c)
