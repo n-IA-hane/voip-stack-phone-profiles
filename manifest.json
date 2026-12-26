@@ -57,6 +57,7 @@
         "disable_lines": false,
         "retirement_qualification": "unsupported",
         "retirement_evidence": [],
+        "line_mailbox": true,
         "ldap_modes": [
           "plain"
         ]
@@ -84,8 +85,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/fanvil/h2u-v2.zip",
-        "sha256": "72664b8ea55e0419372eb7da060e8d2a697f639d0c6d9839331cf18f65bfef15",
-        "size": 257702
+        "sha256": "79a173896a074e2fd4f95e0dfc48dafec38d6a5a11abd44afecc6291e660a745",
+        "size": 258095
       }
     },
     {
@@ -188,6 +189,7 @@
         "disable_lines": false,
         "retirement_qualification": "unsupported",
         "retirement_evidence": [],
+        "line_mailbox": true,
         "ldap_modes": [
           "plain"
         ]
@@ -215,8 +217,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/fanvil/v62.zip",
-        "sha256": "e2020bcf9e9a1e77ce60c763a143cc942aa68f1a513f73fb6e0ac8a4e3785eea",
-        "size": 228366
+        "sha256": "ce29213415737e88a5566e80ebcc02c14ed4f2ffd32621d667f398c229e40fda",
+        "size": 228759
       }
     },
     {
@@ -271,6 +273,7 @@
         "disable_lines": false,
         "retirement_qualification": "unsupported",
         "retirement_evidence": [],
+        "line_mailbox": true,
         "ldap_modes": [
           "plain"
         ]
@@ -298,8 +301,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/fanvil/v62-pro.zip",
-        "sha256": "06d5226fa4167c8e1e23e76397d47900d0d35107d29e317b4f39ad34ff5ec7bd",
-        "size": 228378
+        "sha256": "36bbfb72e13f5b0d7e640468d8fee79a2c9fdceff09f2a3791a3770e0faf06f5",
+        "size": 228771
       }
     },
     {
@@ -354,6 +357,7 @@
         "disable_lines": false,
         "retirement_qualification": "unsupported",
         "retirement_evidence": [],
+        "line_mailbox": true,
         "ldap_modes": [
           "plain"
         ]
@@ -381,8 +385,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/fanvil/v63.zip",
-        "sha256": "b9f62bb931e2bf8fbf89db99fd0d5b5acdb944d2878704d4657dbedd948e040d",
-        "size": 228366
+        "sha256": "baf4ff78be123b6562be626ae751125a351a7714abe06baa8c362449aae2d8e3",
+        "size": 228759
       }
     },
     {
@@ -437,6 +441,7 @@
         "disable_lines": false,
         "retirement_qualification": "unsupported",
         "retirement_evidence": [],
+        "line_mailbox": true,
         "ldap_modes": [
           "plain"
         ]
@@ -464,8 +469,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/fanvil/v64.zip",
-        "sha256": "e48c25b6f05dc35a7162dcd1757e205a409db699126b95b12e7368d3f304e568",
-        "size": 228366
+        "sha256": "ca8dc59cc17faf5ba7640d5b40b5939a7ded4571e1a05adaa4b430dd2d8bb9b9",
+        "size": 228759
       }
     },
     {
@@ -520,6 +525,7 @@
         "disable_lines": false,
         "retirement_qualification": "unsupported",
         "retirement_evidence": [],
+        "line_mailbox": true,
         "ldap_modes": [
           "plain"
         ]
@@ -547,8 +553,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/fanvil/v65.zip",
-        "sha256": "329fda0805e2f71bfc0a882bfced81c31f7d1dc89ea38979691424e0cdfc172f",
-        "size": 228366
+        "sha256": "3b79f465ac191c7c165f3febb1f348bbb86f2ac29fcb813384924777204d17be",
+        "size": 228759
       }
     },
     {
@@ -603,6 +609,7 @@
         "disable_lines": false,
         "retirement_qualification": "unsupported",
         "retirement_evidence": [],
+        "line_mailbox": true,
         "ldap_modes": [
           "plain"
         ]
@@ -630,8 +637,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/fanvil/v67.zip",
-        "sha256": "24e396ce2514f7121a42b9ae42684fad07bfd410981e49a83347928f2b210c10",
-        "size": 228374
+        "sha256": "b3af7dd6e707fb981ea5ab64ca94ffca4a8c585914c0d756f9906a2fea83871f",
+        "size": 228767
       }
     },
     {
@@ -710,6 +717,7 @@
         "disable_lines": false,
         "retirement_qualification": "unsupported",
         "retirement_evidence": [],
+        "line_mailbox": true,
         "ldap_modes": [
           "plain"
         ]
@@ -737,8 +745,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/fanvil/x1s.zip",
-        "sha256": "0ffa0056e9ae191fde0773de2bb135909521bbe14ecf6a9b766eb77553b69777",
-        "size": 208259
+        "sha256": "8d605347c738e2cfff48b1b423156f80778e9a82908a844e88f164df4f3bc2c3",
+        "size": 208652
       }
     },
     {
@@ -793,6 +801,7 @@
         "disable_lines": false,
         "retirement_qualification": "unsupported",
         "retirement_evidence": [],
+        "line_mailbox": true,
         "ldap_modes": [
           "plain"
         ]
@@ -820,8 +829,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/fanvil/x1sg.zip",
-        "sha256": "60e1f54a9ec8a766605a7b1d83e478c924c05e3f324fbe6522bad586dcc1f91f",
-        "size": 208262
+        "sha256": "d2aa826654180f2f8a1d1bb05e5bc44ddccaa4a194173f01872fa740037ad07a",
+        "size": 208655
       }
     },
     {
@@ -876,6 +885,7 @@
         "disable_lines": false,
         "retirement_qualification": "unsupported",
         "retirement_evidence": [],
+        "line_mailbox": true,
         "ldap_modes": [
           "plain"
         ]
@@ -903,8 +913,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/fanvil/x1sp.zip",
-        "sha256": "5b6841f45802cc7bf19f9b59bfaf86774ece7a6c7df5a84acf1721d7edddcbab",
-        "size": 208262
+        "sha256": "89484337da836f3c08bbd35ae382302602736a345cba1065802cebf62f021ddb",
+        "size": 208655
       }
     },
     {
@@ -2486,6 +2496,7 @@
         "evidence": [
           "https://github.com/fusionpbx/fusionpbx/blob/07f0d76acd044e8a07d2f87aeb50bf59f856393b/resources/templates/provision/fanvil/x210/%7B%24mac%7D.cfg"
         ],
+        "line_mailbox": true,
         "ldap_modes": [
           "plain"
         ]
@@ -2513,8 +2524,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/fanvil/x210.zip",
-        "sha256": "f30bcd970cefa42bb1f1a07b5c2e37417fb0f273734752c386e6712554455215",
-        "size": 737979
+        "sha256": "4516aa5112e9cd35f3fac280112b98f9bef4c68c009eff7f715570dfe055944a",
+        "size": 738372
       }
     },
     {
@@ -2617,6 +2628,7 @@
         "disable_lines": false,
         "retirement_qualification": "unsupported",
         "retirement_evidence": [],
+        "line_mailbox": true,
         "ldap_modes": [
           "plain"
         ]
@@ -2644,8 +2656,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/fanvil/x3sg.zip",
-        "sha256": "5529bc236a8318b560f3f47cc657b61f993eee5a34e9292263bfce1a316c5291",
-        "size": 257696
+        "sha256": "219a12910558c102b2f40b9c81dd64ef3b361f09a4ca8924d786965d829a1b86",
+        "size": 258089
       }
     },
     {
@@ -2724,6 +2736,7 @@
         "disable_lines": false,
         "retirement_qualification": "unsupported",
         "retirement_evidence": [],
+        "line_mailbox": true,
         "ldap_modes": [
           "plain"
         ]
@@ -2751,8 +2764,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/fanvil/x3sw.zip",
-        "sha256": "6b77527bdcd0a0574d7d25029085ca3fbde5bfcf737652ce7e0988158b180db5",
-        "size": 257696
+        "sha256": "72cb108cb65e64d7c44937aedbb4d0a8f03b85fad33e423da5caa18c33e7fb11",
+        "size": 258089
       }
     },
     {
@@ -2785,6 +2798,7 @@
         "disable_lines": false,
         "retirement_qualification": "unsupported",
         "retirement_evidence": [],
+        "line_mailbox": true,
         "ldap_modes": [
           "plain"
         ]
@@ -2812,8 +2826,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/fanvil/x3u.zip",
-        "sha256": "b07f52c2121ee99a9743ca22a0ec70a5cffd8d0c4d223e9141752913457600c7",
-        "size": 322655
+        "sha256": "e9c9608851ebed86978b905fc82d1c25d278c32e2dbd8519a9d09853d6b7ca89",
+        "size": 323048
       }
     },
     {
@@ -2899,6 +2913,7 @@
           "https://www.fanvil.com/upload/files/20220518/134146j8vz.pdf",
           "https://github.com/fusionpbx/fusionpbx/blob/07f0d76acd044e8a07d2f87aeb50bf59f856393b/resources/templates/provision/fanvil/x3u-pro/%7B%24mac%7D.cfg"
         ],
+        "line_mailbox": true,
         "ldap_modes": [
           "plain"
         ],
@@ -2969,8 +2984,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/fanvil/x3u-pro.zip",
-        "sha256": "3734d316cea0323f28104cf6ad7346ee5e0f9c848b218cee070a2144c5c4feda",
-        "size": 261705
+        "sha256": "20d8f05e1db1e56c4ef647d951b3e63796f16462abce0083d2122cc2b39179ec",
+        "size": 262098
       }
     },
     {
@@ -3160,6 +3175,7 @@
         "evidence": [
           "https://github.com/fusionpbx/fusionpbx/blob/07f0d76acd044e8a07d2f87aeb50bf59f856393b/resources/templates/provision/fanvil/x4sg/%7B%24mac%7D.cfg"
         ],
+        "line_mailbox": true,
         "ldap_modes": [
           "plain"
         ]
@@ -3187,8 +3203,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/fanvil/x4sg.zip",
-        "sha256": "a55069e768e36f7c4bdfcb9872b64c9e1ffe74bf26c7224603ec301eaccbb8d5",
-        "size": 296306
+        "sha256": "35a0bedc663fdd8897e90a5826da3d00256d02ea9ec2c6a10b7ca98363241a46",
+        "size": 296699
       }
     },
     {
@@ -3714,6 +3730,7 @@
         "evidence": [
           "https://github.com/fusionpbx/fusionpbx/blob/07f0d76acd044e8a07d2f87aeb50bf59f856393b/resources/templates/provision/fanvil/x4u/%7B%24mac%7D.cfg"
         ],
+        "line_mailbox": true,
         "ldap_modes": [
           "plain"
         ]
@@ -3741,8 +3758,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/fanvil/x4u.zip",
-        "sha256": "dd104a9ea974810c65fcc16c6fc9fd0ed8c4c3ed1075e3e2b270da69bf398c8d",
-        "size": 531788
+        "sha256": "a6cae910517849157b136f052b971e239da3c169ff532ba83dc862a1d9658d55",
+        "size": 532181
       }
     },
     {
@@ -4428,6 +4445,7 @@
         "evidence": [
           "https://github.com/fusionpbx/fusionpbx/blob/07f0d76acd044e8a07d2f87aeb50bf59f856393b/resources/templates/provision/fanvil/x5s/%7B%24mac%7D.cfg"
         ],
+        "line_mailbox": true,
         "ldap_modes": [
           "plain"
         ]
@@ -4455,8 +4473,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/fanvil/x5s.zip",
-        "sha256": "945c0780ca958c6c1225e69a4c663cfa845160cda7dbf9d3882217119fbd7b2f",
-        "size": 405163
+        "sha256": "5a747ee0fc47ce1b0a9cbafd5b6588912c0ee797fdebcd68cb59bf209e54eab5",
+        "size": 405556
       }
     },
     {
@@ -4982,6 +5000,7 @@
         "evidence": [
           "https://github.com/fusionpbx/fusionpbx/blob/07f0d76acd044e8a07d2f87aeb50bf59f856393b/resources/templates/provision/fanvil/x5u/%7B%24mac%7D.cfg"
         ],
+        "line_mailbox": true,
         "ldap_modes": [
           "plain"
         ]
@@ -5009,8 +5028,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/fanvil/x5u.zip",
-        "sha256": "47ae88adb70dabdce30f7b8ca82445c8cc3826da11a677b3121d08c61882c6df",
-        "size": 637316
+        "sha256": "31323bedba1497242b7b3238416f6982302efa338f34389152d2bf656a4521ce",
+        "size": 637709
       }
     },
     {
@@ -6016,6 +6035,7 @@
         "evidence": [
           "https://github.com/fusionpbx/fusionpbx/blob/07f0d76acd044e8a07d2f87aeb50bf59f856393b/resources/templates/provision/fanvil/x6/%7B%24mac%7D.cfg"
         ],
+        "line_mailbox": true,
         "ldap_modes": [
           "plain"
         ]
@@ -6043,8 +6063,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/fanvil/x6.zip",
-        "sha256": "7e4a9c1a56565103dd0d0ab8cbdb7631fbc68597cef58dabcceee30edbe857ab",
-        "size": 408796
+        "sha256": "4eaad2938ff5df008fcedab9e0cb3299d6a40c6065f66826a1be34f35af63a46",
+        "size": 409189
       }
     },
     {
@@ -7050,6 +7070,7 @@
         "evidence": [
           "https://github.com/fusionpbx/fusionpbx/blob/07f0d76acd044e8a07d2f87aeb50bf59f856393b/resources/templates/provision/fanvil/x6u/%7B%24mac%7D.cfg"
         ],
+        "line_mailbox": true,
         "ldap_modes": [
           "plain"
         ]
@@ -7077,8 +7098,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/fanvil/x6u.zip",
-        "sha256": "b608dadf931beebfa7ea25844fd6575801b3fa91e1f8cfd70e126b5576c6b8f9",
-        "size": 749785
+        "sha256": "9c776fb83c6eb7f3b176ca9c421d651a6fdab0e9ee7e7a91410d82101d9af5c2",
+        "size": 750178
       }
     },
     {
@@ -8980,6 +9001,7 @@
         "evidence": [
           "https://github.com/fusionpbx/fusionpbx/blob/07f0d76acd044e8a07d2f87aeb50bf59f856393b/resources/templates/provision/fanvil/x7/%7B%24mac%7D.cfg"
         ],
+        "line_mailbox": true,
         "ldap_modes": [
           "plain"
         ]
@@ -9007,8 +9029,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/fanvil/x7.zip",
-        "sha256": "feaa95d94dd598056c1a269015ad0f4de8dba644026a4344507381e631352ec1",
-        "size": 690559
+        "sha256": "c5e36ee411817fc2d384670ea3d4050bc4d12d82f54730e621306eb54f9abed7",
+        "size": 690952
       }
     },
     {
@@ -10398,6 +10420,7 @@
         "evidence": [
           "https://github.com/fusionpbx/fusionpbx/blob/07f0d76acd044e8a07d2f87aeb50bf59f856393b/resources/templates/provision/fanvil/x7a/%7B%24mac%7D.cfg"
         ],
+        "line_mailbox": true,
         "ldap_modes": [
           "plain"
         ]
@@ -10425,8 +10448,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/fanvil/x7a.zip",
-        "sha256": "45f900ac599d06c7d65125e2dd1d905422be6e09b8510d798dd8b3f7b8ce9811",
-        "size": 717049
+        "sha256": "7d70743171bf64dd41d3f1abbd37b438d1c1123e75ab21b8d73558aa8c9b50a5",
+        "size": 717442
       }
     },
     {
@@ -10617,7 +10640,219 @@
               "queue_login",
               "queue_pause",
               "park"
-            ]
+            ],
+            "page": 1,
+            "position": 1
+          },
+          {
+            "slot": "2",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 2
+          },
+          {
+            "slot": "3",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 3
+          },
+          {
+            "slot": "4",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 4
+          },
+          {
+            "slot": "5",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 1
+          },
+          {
+            "slot": "6",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 2
+          },
+          {
+            "slot": "7",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 3
+          },
+          {
+            "slot": "8",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 4
+          },
+          {
+            "slot": "9",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 1
+          },
+          {
+            "slot": "10",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 2
+          },
+          {
+            "slot": "11",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 3
+          },
+          {
+            "slot": "12",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 4
+          },
+          {
+            "slot": "13",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 1
+          },
+          {
+            "slot": "14",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 2
+          },
+          {
+            "slot": "15",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 3
+          },
+          {
+            "slot": "16",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 4
           }
         ],
         "functions": [
@@ -10629,16 +10864,24 @@
           "park"
         ],
         "languages": {},
-        "capability_basis": "upstream_template_subset",
+        "capability_basis": "vendor_documentation",
         "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
         "separate_subscription_target": false,
         "separate_pickup_target": false,
         "projection_qualification": "software_only",
         "partial_merge_qualification": "not_physically_verified",
-        "clear_keys": false,
+        "clear_keys": true,
         "disable_lines": false,
-        "retirement_qualification": "unsupported",
-        "retirement_evidence": [],
+        "retirement_qualification": "source_documented_candidate",
+        "retirement_evidence": [
+          "https://documentation.grandstream.com/knowledge-base/grp26xx-vpk-virtual-multi-purpose-keys-guide/",
+          "upstream/fusionpbx/grandstream/grp2612/{$mac}.xml"
+        ],
+        "hardware_key_count": 16,
+        "evidence": [
+          "https://documentation.grandstream.com/knowledge-base/grp26xx-vpk-virtual-multi-purpose-keys-guide/"
+        ],
+        "complete_key_range_start": 5,
         "delivery": {
           "pnp": "cfg{mac}.xml"
         }
@@ -10668,8 +10911,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/grandstream/grp2612.zip",
-        "sha256": "f29bbae019db758348965433d70ef81fc2c10a360ef81b64e63a8c914dc6db79",
-        "size": 495219
+        "sha256": "ec863f278b7f2476f784fd7b308f54a5badf7de7320ee73c3b9601b6b7fc540e",
+        "size": 498674
       }
     },
     {
@@ -10692,7 +10935,219 @@
               "queue_login",
               "queue_pause",
               "park"
-            ]
+            ],
+            "page": 1,
+            "position": 1
+          },
+          {
+            "slot": "2",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 2
+          },
+          {
+            "slot": "3",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 3
+          },
+          {
+            "slot": "4",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 4
+          },
+          {
+            "slot": "5",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 1
+          },
+          {
+            "slot": "6",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 2
+          },
+          {
+            "slot": "7",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 3
+          },
+          {
+            "slot": "8",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 4
+          },
+          {
+            "slot": "9",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 1
+          },
+          {
+            "slot": "10",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 2
+          },
+          {
+            "slot": "11",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 3
+          },
+          {
+            "slot": "12",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 4
+          },
+          {
+            "slot": "13",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 1
+          },
+          {
+            "slot": "14",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 2
+          },
+          {
+            "slot": "15",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 3
+          },
+          {
+            "slot": "16",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 4
           }
         ],
         "functions": [
@@ -10704,16 +11159,24 @@
           "park"
         ],
         "languages": {},
-        "capability_basis": "upstream_template_subset",
+        "capability_basis": "vendor_documentation",
         "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
         "separate_subscription_target": false,
         "separate_pickup_target": false,
         "projection_qualification": "software_only",
         "partial_merge_qualification": "not_physically_verified",
-        "clear_keys": false,
+        "clear_keys": true,
         "disable_lines": false,
-        "retirement_qualification": "unsupported",
-        "retirement_evidence": [],
+        "retirement_qualification": "source_documented_candidate",
+        "retirement_evidence": [
+          "https://documentation.grandstream.com/knowledge-base/grp26xx-vpk-virtual-multi-purpose-keys-guide/",
+          "upstream/fusionpbx/grandstream/grp2612w/{$mac}.xml"
+        ],
+        "hardware_key_count": 16,
+        "evidence": [
+          "https://documentation.grandstream.com/knowledge-base/grp26xx-vpk-virtual-multi-purpose-keys-guide/"
+        ],
+        "complete_key_range_start": 5,
         "delivery": {
           "pnp": "cfg{mac}.xml"
         }
@@ -10743,8 +11206,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/grandstream/grp2612w.zip",
-        "sha256": "c8ddf9f202283180388868f7ae1f629c30e59985f6d9461330ccbfeb79efa848",
-        "size": 488714
+        "sha256": "7617b5bf77850c612fc92cf5591e4a733203dc81e355bff3325ec10ddd52baf1",
+        "size": 492171
       }
     },
     {
@@ -10767,7 +11230,331 @@
               "queue_login",
               "queue_pause",
               "park"
-            ]
+            ],
+            "page": 1,
+            "position": 1
+          },
+          {
+            "slot": "2",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 2
+          },
+          {
+            "slot": "3",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 3
+          },
+          {
+            "slot": "4",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 4
+          },
+          {
+            "slot": "5",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 5
+          },
+          {
+            "slot": "6",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 6
+          },
+          {
+            "slot": "7",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 1
+          },
+          {
+            "slot": "8",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 2
+          },
+          {
+            "slot": "9",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 3
+          },
+          {
+            "slot": "10",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 4
+          },
+          {
+            "slot": "11",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 5
+          },
+          {
+            "slot": "12",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 6
+          },
+          {
+            "slot": "13",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 1
+          },
+          {
+            "slot": "14",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 2
+          },
+          {
+            "slot": "15",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 3
+          },
+          {
+            "slot": "16",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 4
+          },
+          {
+            "slot": "17",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 5
+          },
+          {
+            "slot": "18",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 6
+          },
+          {
+            "slot": "19",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 1
+          },
+          {
+            "slot": "20",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 2
+          },
+          {
+            "slot": "21",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 3
+          },
+          {
+            "slot": "22",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 4
+          },
+          {
+            "slot": "23",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 5
+          },
+          {
+            "slot": "24",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 6
           }
         ],
         "functions": [
@@ -10779,16 +11566,24 @@
           "park"
         ],
         "languages": {},
-        "capability_basis": "upstream_template_subset",
+        "capability_basis": "vendor_documentation",
         "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
         "separate_subscription_target": false,
         "separate_pickup_target": false,
         "projection_qualification": "software_only",
         "partial_merge_qualification": "not_physically_verified",
-        "clear_keys": false,
+        "clear_keys": true,
         "disable_lines": false,
-        "retirement_qualification": "unsupported",
-        "retirement_evidence": [],
+        "retirement_qualification": "source_documented_candidate",
+        "retirement_evidence": [
+          "https://documentation.grandstream.com/knowledge-base/grp26xx-vpk-virtual-multi-purpose-keys-guide/",
+          "upstream/fusionpbx/grandstream/grp2613/{$mac}.xml"
+        ],
+        "hardware_key_count": 24,
+        "evidence": [
+          "https://documentation.grandstream.com/knowledge-base/grp26xx-vpk-virtual-multi-purpose-keys-guide/"
+        ],
+        "complete_key_range_start": 7,
         "delivery": {
           "pnp": "cfg{mac}.xml"
         }
@@ -10818,8 +11613,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/grandstream/grp2613.zip",
-        "sha256": "f2ca831e7beb6e2db1c09cece8c8ca1aa4035c9a72ce0d6a9a3b45b390be0506",
-        "size": 498158
+        "sha256": "5f23502ce8e18ef4f9b509d53bfb416a64d301232cd090174b70f28919da4d32",
+        "size": 502781
       }
     },
     {
@@ -10842,7 +11637,219 @@
               "queue_login",
               "queue_pause",
               "park"
-            ]
+            ],
+            "page": 1,
+            "position": 1
+          },
+          {
+            "slot": "2",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 2
+          },
+          {
+            "slot": "3",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 3
+          },
+          {
+            "slot": "4",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 4
+          },
+          {
+            "slot": "5",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 1
+          },
+          {
+            "slot": "6",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 2
+          },
+          {
+            "slot": "7",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 3
+          },
+          {
+            "slot": "8",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 4
+          },
+          {
+            "slot": "9",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 1
+          },
+          {
+            "slot": "10",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 2
+          },
+          {
+            "slot": "11",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 3
+          },
+          {
+            "slot": "12",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 4
+          },
+          {
+            "slot": "13",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 1
+          },
+          {
+            "slot": "14",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 2
+          },
+          {
+            "slot": "15",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 3
+          },
+          {
+            "slot": "16",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 4
           }
         ],
         "functions": [
@@ -10854,16 +11861,24 @@
           "park"
         ],
         "languages": {},
-        "capability_basis": "upstream_template_subset",
+        "capability_basis": "vendor_documentation",
         "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
         "separate_subscription_target": false,
         "separate_pickup_target": false,
         "projection_qualification": "software_only",
         "partial_merge_qualification": "not_physically_verified",
-        "clear_keys": false,
+        "clear_keys": true,
         "disable_lines": false,
-        "retirement_qualification": "unsupported",
-        "retirement_evidence": [],
+        "retirement_qualification": "source_documented_candidate",
+        "retirement_evidence": [
+          "https://documentation.grandstream.com/knowledge-base/grp26xx-vpk-virtual-multi-purpose-keys-guide/",
+          "upstream/fusionpbx/grandstream/grp2614/{$mac}.xml"
+        ],
+        "hardware_key_count": 16,
+        "evidence": [
+          "https://documentation.grandstream.com/knowledge-base/grp26xx-vpk-virtual-multi-purpose-keys-guide/"
+        ],
+        "complete_key_range_start": 5,
         "delivery": {
           "pnp": "cfg{mac}.xml"
         }
@@ -10893,8 +11908,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/grandstream/grp2614.zip",
-        "sha256": "4f0d124b54c0b71e8241ba4078b0758a54195fe254bd4d206da2ad2f5f62850f",
-        "size": 498158
+        "sha256": "a0186a5825a72824d62400584e4a4f81d924665df27fb689f4633b0bf7702b15",
+        "size": 501613
       }
     },
     {
@@ -10917,7 +11932,555 @@
               "queue_login",
               "queue_pause",
               "park"
-            ]
+            ],
+            "page": 1,
+            "position": 1
+          },
+          {
+            "slot": "2",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 2
+          },
+          {
+            "slot": "3",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 3
+          },
+          {
+            "slot": "4",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 4
+          },
+          {
+            "slot": "5",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 5
+          },
+          {
+            "slot": "6",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 6
+          },
+          {
+            "slot": "7",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 7
+          },
+          {
+            "slot": "8",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 8
+          },
+          {
+            "slot": "9",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 9
+          },
+          {
+            "slot": "10",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 10
+          },
+          {
+            "slot": "11",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 1
+          },
+          {
+            "slot": "12",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 2
+          },
+          {
+            "slot": "13",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 3
+          },
+          {
+            "slot": "14",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 4
+          },
+          {
+            "slot": "15",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 5
+          },
+          {
+            "slot": "16",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 6
+          },
+          {
+            "slot": "17",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 7
+          },
+          {
+            "slot": "18",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 8
+          },
+          {
+            "slot": "19",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 9
+          },
+          {
+            "slot": "20",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 10
+          },
+          {
+            "slot": "21",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 1
+          },
+          {
+            "slot": "22",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 2
+          },
+          {
+            "slot": "23",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 3
+          },
+          {
+            "slot": "24",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 4
+          },
+          {
+            "slot": "25",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 5
+          },
+          {
+            "slot": "26",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 6
+          },
+          {
+            "slot": "27",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 7
+          },
+          {
+            "slot": "28",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 8
+          },
+          {
+            "slot": "29",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 9
+          },
+          {
+            "slot": "30",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 10
+          },
+          {
+            "slot": "31",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 1
+          },
+          {
+            "slot": "32",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 2
+          },
+          {
+            "slot": "33",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 3
+          },
+          {
+            "slot": "34",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 4
+          },
+          {
+            "slot": "35",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 5
+          },
+          {
+            "slot": "36",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 6
+          },
+          {
+            "slot": "37",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 7
+          },
+          {
+            "slot": "38",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 8
+          },
+          {
+            "slot": "39",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 9
+          },
+          {
+            "slot": "40",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 10
           }
         ],
         "functions": [
@@ -10929,16 +12492,24 @@
           "park"
         ],
         "languages": {},
-        "capability_basis": "upstream_template_subset",
+        "capability_basis": "vendor_documentation",
         "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
         "separate_subscription_target": false,
         "separate_pickup_target": false,
         "projection_qualification": "software_only",
         "partial_merge_qualification": "not_physically_verified",
-        "clear_keys": false,
+        "clear_keys": true,
         "disable_lines": false,
-        "retirement_qualification": "unsupported",
-        "retirement_evidence": [],
+        "retirement_qualification": "source_documented_candidate",
+        "retirement_evidence": [
+          "https://documentation.grandstream.com/knowledge-base/grp26xx-vpk-virtual-multi-purpose-keys-guide/",
+          "upstream/fusionpbx/grandstream/grp2615/{$mac}.xml"
+        ],
+        "hardware_key_count": 40,
+        "evidence": [
+          "https://documentation.grandstream.com/knowledge-base/grp26xx-vpk-virtual-multi-purpose-keys-guide/"
+        ],
+        "complete_key_range_start": 11,
         "delivery": {
           "pnp": "cfg{mac}.xml"
         }
@@ -10968,8 +12539,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/grandstream/grp2615.zip",
-        "sha256": "9afd53ee12a3b425ad7586a94a02bcb11d91143a25e209495cea33f664f13670",
-        "size": 498158
+        "sha256": "de61d467e4987bea3ecd6da04128e9eb5717eb8ced6ce758c337823cbc0e44ec",
+        "size": 505124
       }
     },
     {
@@ -10992,7 +12563,331 @@
               "queue_login",
               "queue_pause",
               "park"
-            ]
+            ],
+            "page": 1,
+            "position": 1
+          },
+          {
+            "slot": "2",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 2
+          },
+          {
+            "slot": "3",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 3
+          },
+          {
+            "slot": "4",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 4
+          },
+          {
+            "slot": "5",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 5
+          },
+          {
+            "slot": "6",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 6
+          },
+          {
+            "slot": "7",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 1
+          },
+          {
+            "slot": "8",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 2
+          },
+          {
+            "slot": "9",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 3
+          },
+          {
+            "slot": "10",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 4
+          },
+          {
+            "slot": "11",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 5
+          },
+          {
+            "slot": "12",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 6
+          },
+          {
+            "slot": "13",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 1
+          },
+          {
+            "slot": "14",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 2
+          },
+          {
+            "slot": "15",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 3
+          },
+          {
+            "slot": "16",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 4
+          },
+          {
+            "slot": "17",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 5
+          },
+          {
+            "slot": "18",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 6
+          },
+          {
+            "slot": "19",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 1
+          },
+          {
+            "slot": "20",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 2
+          },
+          {
+            "slot": "21",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 3
+          },
+          {
+            "slot": "22",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 4
+          },
+          {
+            "slot": "23",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 5
+          },
+          {
+            "slot": "24",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 6
           }
         ],
         "functions": [
@@ -11004,16 +12899,24 @@
           "park"
         ],
         "languages": {},
-        "capability_basis": "upstream_template_subset",
+        "capability_basis": "vendor_documentation",
         "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
         "separate_subscription_target": false,
         "separate_pickup_target": false,
         "projection_qualification": "software_only",
         "partial_merge_qualification": "not_physically_verified",
-        "clear_keys": false,
+        "clear_keys": true,
         "disable_lines": false,
-        "retirement_qualification": "unsupported",
-        "retirement_evidence": [],
+        "retirement_qualification": "source_documented_candidate",
+        "retirement_evidence": [
+          "https://documentation.grandstream.com/knowledge-base/grp26xx-vpk-virtual-multi-purpose-keys-guide/",
+          "upstream/fusionpbx/grandstream/grp2616/{$mac}.xml"
+        ],
+        "hardware_key_count": 24,
+        "evidence": [
+          "https://documentation.grandstream.com/knowledge-base/grp26xx-vpk-virtual-multi-purpose-keys-guide/"
+        ],
+        "complete_key_range_start": 7,
         "delivery": {
           "pnp": "cfg{mac}.xml"
         }
@@ -11043,8 +12946,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/grandstream/grp2616.zip",
-        "sha256": "d2aee678c919854af27528661864753d423909d3320b844c443290cf3725d52c",
-        "size": 498158
+        "sha256": "8434cf1adec1189de9cdba6f72ec880a48b76340cd09f8b11247e0e0fe1ce5d1",
+        "size": 502781
       }
     },
     {
@@ -11662,7 +13565,163 @@
               "queue_login",
               "queue_pause",
               "park"
-            ]
+            ],
+            "page": 1,
+            "position": 1
+          },
+          {
+            "slot": "2",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 2
+          },
+          {
+            "slot": "3",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 3
+          },
+          {
+            "slot": "4",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 1
+          },
+          {
+            "slot": "5",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 2
+          },
+          {
+            "slot": "6",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 3
+          },
+          {
+            "slot": "7",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 1
+          },
+          {
+            "slot": "8",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 2
+          },
+          {
+            "slot": "9",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 3
+          },
+          {
+            "slot": "10",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 1
+          },
+          {
+            "slot": "11",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 2
+          },
+          {
+            "slot": "12",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 3
           }
         ],
         "functions": [
@@ -11674,16 +13733,24 @@
           "park"
         ],
         "languages": {},
-        "capability_basis": "upstream_template_subset",
+        "capability_basis": "vendor_documentation",
         "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
         "separate_subscription_target": false,
         "separate_pickup_target": false,
         "projection_qualification": "software_only",
         "partial_merge_qualification": "not_physically_verified",
-        "clear_keys": false,
+        "clear_keys": true,
         "disable_lines": false,
-        "retirement_qualification": "unsupported",
-        "retirement_evidence": [],
+        "retirement_qualification": "source_documented_candidate",
+        "retirement_evidence": [
+          "https://documentation.grandstream.com/knowledge-base/vpk-virtual-multi-purpose-keys-guide/",
+          "upstream/fusionpbx/grandstream/gxp2130/{$mac}.xml"
+        ],
+        "hardware_key_count": 12,
+        "evidence": [
+          "https://documentation.grandstream.com/knowledge-base/vpk-virtual-multi-purpose-keys-guide/"
+        ],
+        "complete_key_range_start": 4,
         "delivery": {}
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
@@ -11711,8 +13778,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/grandstream/gxp2130.zip",
-        "sha256": "bb76492e21e9c84eaa389b6859e2aa24a363a2e94d9b7ea04612bd4183122406",
-        "size": 415978
+        "sha256": "3d7850be14460da0c3a05dbca557cd470c4ef8dc99d6bf78bad1a8f3ce701cf6",
+        "size": 418825
       }
     },
     {
@@ -11735,7 +13802,443 @@
               "queue_login",
               "queue_pause",
               "park"
-            ]
+            ],
+            "page": 1,
+            "position": 1
+          },
+          {
+            "slot": "2",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 2
+          },
+          {
+            "slot": "3",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 3
+          },
+          {
+            "slot": "4",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 4
+          },
+          {
+            "slot": "5",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 5
+          },
+          {
+            "slot": "6",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 6
+          },
+          {
+            "slot": "7",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 7
+          },
+          {
+            "slot": "8",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 8
+          },
+          {
+            "slot": "9",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 1
+          },
+          {
+            "slot": "10",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 2
+          },
+          {
+            "slot": "11",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 3
+          },
+          {
+            "slot": "12",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 4
+          },
+          {
+            "slot": "13",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 5
+          },
+          {
+            "slot": "14",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 6
+          },
+          {
+            "slot": "15",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 7
+          },
+          {
+            "slot": "16",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 8
+          },
+          {
+            "slot": "17",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 1
+          },
+          {
+            "slot": "18",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 2
+          },
+          {
+            "slot": "19",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 3
+          },
+          {
+            "slot": "20",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 4
+          },
+          {
+            "slot": "21",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 5
+          },
+          {
+            "slot": "22",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 6
+          },
+          {
+            "slot": "23",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 7
+          },
+          {
+            "slot": "24",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 8
+          },
+          {
+            "slot": "25",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 1
+          },
+          {
+            "slot": "26",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 2
+          },
+          {
+            "slot": "27",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 3
+          },
+          {
+            "slot": "28",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 4
+          },
+          {
+            "slot": "29",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 5
+          },
+          {
+            "slot": "30",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 6
+          },
+          {
+            "slot": "31",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 7
+          },
+          {
+            "slot": "32",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 8
           }
         ],
         "functions": [
@@ -11747,16 +14250,24 @@
           "park"
         ],
         "languages": {},
-        "capability_basis": "upstream_template_subset",
+        "capability_basis": "vendor_documentation",
         "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
         "separate_subscription_target": false,
         "separate_pickup_target": false,
         "projection_qualification": "software_only",
         "partial_merge_qualification": "not_physically_verified",
-        "clear_keys": false,
+        "clear_keys": true,
         "disable_lines": false,
-        "retirement_qualification": "unsupported",
-        "retirement_evidence": [],
+        "retirement_qualification": "source_documented_candidate",
+        "retirement_evidence": [
+          "https://documentation.grandstream.com/knowledge-base/vpk-virtual-multi-purpose-keys-guide/",
+          "upstream/fusionpbx/grandstream/gxp2135/{$mac}.xml"
+        ],
+        "hardware_key_count": 32,
+        "evidence": [
+          "https://documentation.grandstream.com/knowledge-base/vpk-virtual-multi-purpose-keys-guide/"
+        ],
+        "complete_key_range_start": 9,
         "delivery": {}
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
@@ -11784,8 +14295,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/grandstream/gxp2135.zip",
-        "sha256": "f2198da0c62226d4617bdc84ee589f1a734907f9c9e9b78e45d155ff7c7f80b2",
-        "size": 428858
+        "sha256": "b6739a258ecc7cb757eab64c4ed7fd72ed7aaa09a303ab0246f9e39968f24f3d",
+        "size": 434625
       }
     },
     {
@@ -11808,7 +14319,219 @@
               "queue_login",
               "queue_pause",
               "park"
-            ]
+            ],
+            "page": 1,
+            "position": 1
+          },
+          {
+            "slot": "2",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 2
+          },
+          {
+            "slot": "3",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 3
+          },
+          {
+            "slot": "4",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 4
+          },
+          {
+            "slot": "5",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 1
+          },
+          {
+            "slot": "6",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 2
+          },
+          {
+            "slot": "7",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 3
+          },
+          {
+            "slot": "8",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 4
+          },
+          {
+            "slot": "9",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 1
+          },
+          {
+            "slot": "10",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 2
+          },
+          {
+            "slot": "11",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 3
+          },
+          {
+            "slot": "12",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 4
+          },
+          {
+            "slot": "13",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 1
+          },
+          {
+            "slot": "14",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 2
+          },
+          {
+            "slot": "15",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 3
+          },
+          {
+            "slot": "16",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 4
           }
         ],
         "functions": [
@@ -11820,16 +14543,24 @@
           "park"
         ],
         "languages": {},
-        "capability_basis": "upstream_template_subset",
+        "capability_basis": "vendor_documentation",
         "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
         "separate_subscription_target": false,
         "separate_pickup_target": false,
         "projection_qualification": "software_only",
         "partial_merge_qualification": "not_physically_verified",
-        "clear_keys": false,
+        "clear_keys": true,
         "disable_lines": false,
-        "retirement_qualification": "unsupported",
-        "retirement_evidence": [],
+        "retirement_qualification": "source_documented_candidate",
+        "retirement_evidence": [
+          "https://documentation.grandstream.com/knowledge-base/vpk-virtual-multi-purpose-keys-guide/",
+          "upstream/fusionpbx/grandstream/gxp2140/{$mac}.xml"
+        ],
+        "hardware_key_count": 16,
+        "evidence": [
+          "https://documentation.grandstream.com/knowledge-base/vpk-virtual-multi-purpose-keys-guide/"
+        ],
+        "complete_key_range_start": 5,
         "delivery": {}
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
@@ -11857,8 +14588,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/grandstream/gxp2140.zip",
-        "sha256": "16812262cfe98c596fdc77b6c578ba758e54a480b18002350add859a462d5904",
-        "size": 415976
+        "sha256": "0a8ee74c5ea7541a73e94868360839ed590a8bb9ab588a78090896c069d3e67a",
+        "size": 419407
       }
     },
     {
@@ -11881,7 +14612,331 @@
               "queue_login",
               "queue_pause",
               "park"
-            ]
+            ],
+            "page": 1,
+            "position": 1
+          },
+          {
+            "slot": "2",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 2
+          },
+          {
+            "slot": "3",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 3
+          },
+          {
+            "slot": "4",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 4
+          },
+          {
+            "slot": "5",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 5
+          },
+          {
+            "slot": "6",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 6
+          },
+          {
+            "slot": "7",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 1
+          },
+          {
+            "slot": "8",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 2
+          },
+          {
+            "slot": "9",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 3
+          },
+          {
+            "slot": "10",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 4
+          },
+          {
+            "slot": "11",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 5
+          },
+          {
+            "slot": "12",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 6
+          },
+          {
+            "slot": "13",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 1
+          },
+          {
+            "slot": "14",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 2
+          },
+          {
+            "slot": "15",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 3
+          },
+          {
+            "slot": "16",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 4
+          },
+          {
+            "slot": "17",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 5
+          },
+          {
+            "slot": "18",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 6
+          },
+          {
+            "slot": "19",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 1
+          },
+          {
+            "slot": "20",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 2
+          },
+          {
+            "slot": "21",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 3
+          },
+          {
+            "slot": "22",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 4
+          },
+          {
+            "slot": "23",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 5
+          },
+          {
+            "slot": "24",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 6
           }
         ],
         "functions": [
@@ -11893,16 +14948,24 @@
           "park"
         ],
         "languages": {},
-        "capability_basis": "upstream_template_subset",
+        "capability_basis": "vendor_documentation",
         "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
         "separate_subscription_target": false,
         "separate_pickup_target": false,
         "projection_qualification": "software_only",
         "partial_merge_qualification": "not_physically_verified",
-        "clear_keys": false,
+        "clear_keys": true,
         "disable_lines": false,
-        "retirement_qualification": "unsupported",
-        "retirement_evidence": [],
+        "retirement_qualification": "source_documented_candidate",
+        "retirement_evidence": [
+          "https://documentation.grandstream.com/knowledge-base/vpk-virtual-multi-purpose-keys-guide/",
+          "upstream/fusionpbx/grandstream/gxp2160/{$mac}.xml"
+        ],
+        "hardware_key_count": 24,
+        "evidence": [
+          "https://documentation.grandstream.com/knowledge-base/vpk-virtual-multi-purpose-keys-guide/"
+        ],
+        "complete_key_range_start": 7,
         "delivery": {}
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
@@ -11930,8 +14993,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/grandstream/gxp2160.zip",
-        "sha256": "544ec9234b2289aad1438c4f47a4ad43b4f3fbb41ef1ba7a05a6847991419c15",
-        "size": 415976
+        "sha256": "ff46e1073191b69131a28bed2bd55dfbed11bdfa5c9ff0a8eaf57ce1ce92dd6d",
+        "size": 420575
       }
     },
     {
@@ -11954,7 +15017,667 @@
               "queue_login",
               "queue_pause",
               "park"
-            ]
+            ],
+            "page": 1,
+            "position": 1
+          },
+          {
+            "slot": "2",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 2
+          },
+          {
+            "slot": "3",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 3
+          },
+          {
+            "slot": "4",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 4
+          },
+          {
+            "slot": "5",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 5
+          },
+          {
+            "slot": "6",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 6
+          },
+          {
+            "slot": "7",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 7
+          },
+          {
+            "slot": "8",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 8
+          },
+          {
+            "slot": "9",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 9
+          },
+          {
+            "slot": "10",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 10
+          },
+          {
+            "slot": "11",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 11
+          },
+          {
+            "slot": "12",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 1,
+            "position": 12
+          },
+          {
+            "slot": "13",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 1
+          },
+          {
+            "slot": "14",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 2
+          },
+          {
+            "slot": "15",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 3
+          },
+          {
+            "slot": "16",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 4
+          },
+          {
+            "slot": "17",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 5
+          },
+          {
+            "slot": "18",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 6
+          },
+          {
+            "slot": "19",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 7
+          },
+          {
+            "slot": "20",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 8
+          },
+          {
+            "slot": "21",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 9
+          },
+          {
+            "slot": "22",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 10
+          },
+          {
+            "slot": "23",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 11
+          },
+          {
+            "slot": "24",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 2,
+            "position": 12
+          },
+          {
+            "slot": "25",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 1
+          },
+          {
+            "slot": "26",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 2
+          },
+          {
+            "slot": "27",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 3
+          },
+          {
+            "slot": "28",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 4
+          },
+          {
+            "slot": "29",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 5
+          },
+          {
+            "slot": "30",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 6
+          },
+          {
+            "slot": "31",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 7
+          },
+          {
+            "slot": "32",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 8
+          },
+          {
+            "slot": "33",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 9
+          },
+          {
+            "slot": "34",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 10
+          },
+          {
+            "slot": "35",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 11
+          },
+          {
+            "slot": "36",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 3,
+            "position": 12
+          },
+          {
+            "slot": "37",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 1
+          },
+          {
+            "slot": "38",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 2
+          },
+          {
+            "slot": "39",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 3
+          },
+          {
+            "slot": "40",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 4
+          },
+          {
+            "slot": "41",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 5
+          },
+          {
+            "slot": "42",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 6
+          },
+          {
+            "slot": "43",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 7
+          },
+          {
+            "slot": "44",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 8
+          },
+          {
+            "slot": "45",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 9
+          },
+          {
+            "slot": "46",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 10
+          },
+          {
+            "slot": "47",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 11
+          },
+          {
+            "slot": "48",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ],
+            "page": 4,
+            "position": 12
           }
         ],
         "functions": [
@@ -11966,16 +15689,24 @@
           "park"
         ],
         "languages": {},
-        "capability_basis": "upstream_template_subset",
+        "capability_basis": "vendor_documentation",
         "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
         "separate_subscription_target": false,
         "separate_pickup_target": false,
         "projection_qualification": "software_only",
         "partial_merge_qualification": "not_physically_verified",
-        "clear_keys": false,
+        "clear_keys": true,
         "disable_lines": false,
-        "retirement_qualification": "unsupported",
-        "retirement_evidence": [],
+        "retirement_qualification": "source_documented_candidate",
+        "retirement_evidence": [
+          "https://documentation.grandstream.com/knowledge-base/vpk-virtual-multi-purpose-keys-guide/",
+          "upstream/fusionpbx/grandstream/gxp2170/{$mac}.xml"
+        ],
+        "hardware_key_count": 48,
+        "evidence": [
+          "https://documentation.grandstream.com/knowledge-base/vpk-virtual-multi-purpose-keys-guide/"
+        ],
+        "complete_key_range_start": 13,
         "delivery": {}
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
@@ -12003,8 +15734,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/grandstream/gxp2170.zip",
-        "sha256": "b8a507b88413e87e76a34adf5a2adaf5259a380924e312c05b6939af6aa6b2c5",
-        "size": 415622
+        "sha256": "07460c1357bbac5de49db8d9a20946e5c49ce801207a71ec13b21a3eec59ccd4",
+        "size": 423740
       }
     },
     {
@@ -25397,5 +29128,5 @@
       }
     }
   ],
-  "catalog_revision": "8d91cbd03a4d6fe3b641184819168c98504fae67085867b155034746953a51e5"
+  "catalog_revision": "4483235cfe34fa746abc48f30c1c40435a2ea4fec001a2c0151d9ed85f526fff"
 }

@@ -15,11 +15,15 @@ Derived from FusionPBX by Mark J Crane and contributors, pinned provenance.json.
 <RegisterPort>{{ line.port }}</RegisterPort>
 <RegisterUser>{{ line.auth_username or line.username }}</RegisterUser>
 <RegisterPswd>{{ line.password }}</RegisterPswd>
-<RegisterTTL>{{ line.expires or 3600 }}</RegisterTTL>
+<RegisterTTL>{{ line.expires or 3600 }}</RegisterTTL>{% if line.mailbox_code is defined %}
+<Subscribe>{{ 1 if line.mailbox_code else 0 }}</Subscribe>
+<SubExpire>{{ line.expires or 3600 }}</SubExpire>
+<MWINum>{{ line.mailbox_code }}</MWINum>
+{% endif %}
 <EnableReg>1</EnableReg>
 <Transport>{{ {'udp':0,'tcp':1,'tls':3}[line.transport] }}</Transport>
 {% if line.outbound_proxy %}<ProxyAddr>{{ line.outbound_proxy }}</ProxyAddr>{% endif %}
-</line>{% endfor %}{% for slot in retired['lines'] %}<line index="{{ slot }}"><EnableReg>0</EnableReg></line>{% endfor %}
+</line>{% endfor %}{% for slot in retired['lines'] %}<line index="{{ slot }}"><EnableReg>0</EnableReg><Subscribe>0</Subscribe><MWINum/></line>{% endfor %}
 </sip>{% endif %}
 {% if keys or retired['keys'] %}<dsskey><internal index="1">
 {% for key in keys %}<Fkey index="{{ key.slot }}">

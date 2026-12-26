@@ -137,9 +137,8 @@ X3U Pro, Snom 360/720/7xx and Yealink T42U/T43U/T46G/T46S/T46U. The
 additional profiles below support key retirement only where indicated. Snom 360
 maps P1 through P12 to XML indices 0 through 11 and SIP identities to
 indices 1 through 12. Clearing a key or disabling a line only addresses a
-position previously managed by the integration. Other profiles,
-including all current Grandstream projections, retain positive configuration
-support while removals remain unsupported. `retirement_evidence` and
+position previously managed by the integration. Other profiles without a documented clear operation retain positive
+configuration support only. `retirement_evidence` and
 `retirement_qualification` distinguish documented commands from the Fanvil
 source-based candidate; neither is a physical application acknowledgement.
 
@@ -239,3 +238,23 @@ The first physical qualification target is Fanvil X3U Pro firmware 2.12.20.
 
 No runtime keypress, call, sound, reboot, reset or PoE action is part of this
 contract. HTTP 200 acknowledges transport, not application or a physical effect.
+
+## Grandstream virtual keys
+
+The GRP2612, GRP2612W, GRP2613, GRP2614, GRP2615, GRP2616, GXP2130,
+GXP2135, GXP2140, GXP2160 and GXP2170 named VPK profiles describe four
+pages. The first page allows fixed keys. If any dynamic key is assigned,
+the entire dynamic bank must be explicitly assigned or retired. The pinned
+templates warn that a gap can remove every subsequent key. The renderer
+rejects partial dynamic banks and emits None (-1) for retired positions.
+Use the full preview before accepting ownership of that bank. The profile
+does not disable SIP lines. See the [GRP](https://documentation.grandstream.com/knowledge-base/grp26xx-vpk-virtual-multi-purpose-keys-guide/)
+and [GXP](https://documentation.grandstream.com/knowledge-base/vpk-virtual-multi-purpose-keys-guide/) tables.
+
+## Per-line voicemail
+
+Fanvil profiles declaring `line_mailbox` support an optional
+`lines[].mailbox_code`. A local star code enables MWI for that line and
+sets its voicemail destination. An empty string disables the subscription
+and clears the destination. Omission preserves legacy output for active
+lines. No mailbox PIN or transcript enters provisioning.

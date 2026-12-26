@@ -14,10 +14,22 @@ Derived from FusionPBX by Mark J Crane and contributors, pinned provenance.json.
 <item name="account.{{ line.slot }}.sip.subscriber.name">{{ line.display_name or physical.name }}</item>
 <item name="account.{{ line.slot }}.sip.transport">{{ {'udp':0,'tcp':1,'tls':2}[line.transport] }}</item>
 {% endfor %}
-{% for key in keys %}
+{# A gap removes later virtual keys. Require explicit ownership of the entire dynamic bank. #}
+{% set used = keys|map(attribute='slot')|list + retired['keys']|list %}
+{% set dynamic = used|map('int')|select('gt', __FIXED__)|list %}
+{% if dynamic and dynamic|length != __TOTAL__ - __FIXED__ %}{{ incomplete_dynamic_key_bank }}{% endif %}
+{% for i in range(1, __TOTAL__ + 1) %}
+{% set slot = i|string %}
+{% for key in keys if key.slot == slot %}
 <item name="pks.vpk.{{ key.slot }}.keyMode">{{ 1 if key.function in ['blf','queue_login','queue_pause','park'] else 0 }}</item>
 <item name="pks.vpk.{{ key.slot }}.account">{{ key.line - 1 }}</item>
 <item name="pks.vpk.{{ key.slot }}.description">{{ key.label }}</item>
 <item name="pks.vpk.{{ key.slot }}.value">{{ key.subscription_target or key.dial_target }}</item>
+{% endfor %}
+{% if slot in retired['keys'] %}
+<item name="pks.vpk.{{ slot }}.keyMode">-1</item>
+<item name="pks.vpk.{{ slot }}.description"></item>
+<item name="pks.vpk.{{ slot }}.value"></item>
+{% endif %}
 {% endfor %}
 </config></gs_provision>
