@@ -113,7 +113,7 @@ def validate_context(profile: dict[str, Any], context: dict[str, Any]) -> dict[s
     for line in c["lines"]:
         if "mailbox_code" in line and (
             not isinstance(line["mailbox_code"], str)
-            or not re.fullmatch(r"(?:\*[0-9]{1,8})?", line["mailbox_code"])
+            or not re.fullmatch(r"(?:mailbox|\*[0-9]{1,8})?", line["mailbox_code"])
         ):
             raise ValueError("invalid_mailbox_codes")
         slot = line["slot"]

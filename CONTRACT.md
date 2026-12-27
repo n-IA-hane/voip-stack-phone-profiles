@@ -254,7 +254,7 @@ and [GXP](https://documentation.grandstream.com/knowledge-base/vpk-virtual-multi
 ## Per-line voicemail
 
 Fanvil profiles declaring `line_mailbox` support an optional
-`lines[].mailbox_code`. A local star code enables MWI for that line and
-sets its voicemail destination. An empty string disables the subscription
+`lines[].mailbox_code`. The `mailbox` address or a local star code enables
+MWI for that line and sets its voicemail destination. An empty string disables the subscription
 and clears the destination. Omission preserves legacy output for active
 lines. No mailbox PIN or transcript enters provisioning.

@@ -460,6 +460,10 @@ def test_fanvil_voicemail_uses_the_selected_line_and_never_a_pin():
         ("1", "*72"),
         ("0", ""),
     ]
+    c["lines"][0]["mailbox_code"] = "mailbox"
+    assert (
+        ET.fromstring(only_output(profile, templates, c)).findtext("sip/line/MWINum") == "mailbox"
+    )
     c["lines"][0]["mailbox_code"] = "*72,1234"
     with pytest.raises(ValueError):
         render(profile, templates, c)
