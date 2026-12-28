@@ -77,12 +77,13 @@ The 360 profile also declares the `snom_check_sync` resync method for firmware
 request with the explicit `reboot=false` parameter. The resulting download,
 settings and uptime require independent observation on that firmware.
 
-Grandstream GRP26xx receives a complete file URL via SIP PnP and a server
-directory via DHCP or the web configuration. The hardware GXP, GXV, GRP26xx
-and WP8xx projections serve `cfg{mac}.xml` for boot downloads and preserve
-the original `{mac}.xml` output. The GS Wave softphone keeps its own profile.
-These mappings describe software delivery. Physical polling and application
-require their own observations.
+Grandstream hardware receives a complete `cfg{mac}.xml` URL via SIP PnP
+and a server directory via DHCP or the web configuration. The original
+`{mac}.xml` output remains available. The GS Wave softphone keeps its own
+profile. The [Zero Config guide](https://documentation.grandstream.com/knowledge-base/zero-config-guide/)
+describes the NOTIFY body and the [SIP provisioning guide](https://documentation.grandstream.com/wp-content/uploads/2026/03/SIP-Device-Provisioning-Guide.pdf)
+describes boot filenames. Physical polling and application require separate
+observations.
 
 All strings reject control characters, including CR/LF, before CFG rendering.
 Require byte limits before rendering. Never truncate a key target or label.
@@ -151,6 +152,22 @@ bundle identifies the exact model and guide pages in `provenance.json`.
 Only the template and technical references are included. These are software
 checks. No delivery test or device readback is claimed for these profiles.
 Versioned names such as X210i-V2 and V66 Pro need their own evidence.
+
+### Additional first-line models
+
+The [Yealink VP59 source](upstream/fusionpbx/yealink/vp59) tests for the
+required password using an extra Smarty output tag. The builder normalizes
+that condition before compiling the template. An empty password is rejected
+before rendering. The first-line CFG leaves all keys untouched.
+
+The [Snom M100 KLE source](upstream/fusionpbx/snom/M100KLE) uses one
+`sip_account/idx` element. The account ID and authentication name must
+match. Use the complete `{mac}.xml` URL with firmware supporting the
+[Snom M100 XML account schema](https://service.snom.com/plugins/viewsource/viewpagesrc.action?pageId=234344621).
+The [M100 KLE manual](https://service.snom.com/download/attachments/234332150/UM_US_M100_KLE_Admin_Provisioning_Manual_en.pdf)
+documents SIP PnP URL discovery and a separate model-specific CFG
+convention for directory-only URLs. This XML profile does not serve the
+legacy text CFG or change handset assignments.
 
 ## Optional clock mapping
 
@@ -305,6 +322,50 @@ The first physical qualification target is Fanvil X3U Pro firmware 2.12.20.
 
 No runtime keypress, call, sound, reboot, reset or PoE action is part of this
 contract. HTTP 200 acknowledges transport, not application or a physical effect.
+
+## Grandstream first-line parameters
+
+The first-line mapping uses [Grandstream's published parameter tables](https://www.grandstream.com/support/tools).
+Each bundle identifies the reviewed archive, template filename, hashes and
+parameter line numbers in `provenance.json`. Where an imported FusionPBX
+template also exists, the manufacturer table governs the generated file.
+The conversion report still records any unsupported constructs in the full
+upstream template. The manufacturer archive itself is not redistributed.
+
+The [model mapping](phone_profiles/grandstream.py) covers 97 first-line
+profiles. Exact model names and explicitly named family profiles are separate
+choices. No wildcard selects a variant automatically. These profiles
+write a MAC-bound XML document with SIP registration enabled on profile 1.
+The server address includes the specified port. The device retains its
+registration interval. The projection omits keys, codecs, firmware,
+network settings and remote application commands.
+
+| Layout | Registration fields | Scope |
+| --- | --- | --- |
+| Phone | P271, P31, P47, P130, P270, P35, P36, P34, P3 | First identity, including account label |
+| Direct FXS | P271, P31, P47, P130, P35, P36, P34, P3 | First FXS identity on the listed single-profile models |
+| Shared profile | P271, P31, P47, P130, P4060, P4090, P4120, P4180, P4150, P4595 | First port or DECT account assigned to profile 1 |
+
+On a shared-profile device the registrar and SIP transport apply to **all
+ports already using profile 1**. The generated file does not configure other
+individual port identities, pair handsets or change call routing. Review the
+[HT812/814 guide](https://documentation.grandstream.com/knowledge-base/ht812-ht814-administration-guide/)
+or [HT818 guide](https://documentation.grandstream.com/knowledge-base/ht818-administration-guide/)
+before using this on an existing installation.
+
+Numeric SIP transport is **P130**. The usual UDP, TCP and TLS codes are
+0, 1 and 2. The legacy GXP20xx and GXV300x tables use 1 and 2 for UDP and
+TCP and do not support the TLS selection. P183 controls SRTP and is never
+written. Existing virtual key profiles retain the named account schema.
+
+Model references include the [GXP, GXV and GRP partner guide](https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Grandstream/Grandstream-GXP-GXV-GRP/PartnerConfigGuide_Grandstream_GXP_GXV_GRP_Series.pdf#page=19),
+the [GHP61x/62x guide](https://documentation.grandstream.com/knowledge-base/ghp6xx-w-administration-guide/),
+[GHP63x guide](https://documentation.grandstream.com/knowledge-base/ghp63x-w-administration-guide/),
+[GRP260x guide](https://documentation.grandstream.com/knowledge-base/grp260x-series-administration-guide/),
+[GRP261x and related models](https://documentation.grandstream.com/knowledge-base/grp261x-grp262x-grp263x-series-user-guide/),
+[GXP16xx guide](https://documentation.grandstream.com/knowledge-base/gxp16xx-series-administration-guide/),
+[WP810/822/825 guide](https://documentation.grandstream.com/knowledge-base/wp8xx-administration-guide/)
+and [WP8x6 guide](https://documentation.grandstream.com/knowledge-base/wp8x6-administration-guide/).
 
 ## Grandstream virtual keys
 

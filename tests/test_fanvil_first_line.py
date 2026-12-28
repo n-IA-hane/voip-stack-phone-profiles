@@ -22,7 +22,11 @@ MODELS = sorted(ISPEC | XH | LEGACY | MODERN)
 
 
 def test_guide_models_have_their_own_evidence_and_no_fake_upstream():
-    extra = {p["model"]: p for p in catalog()["profiles"] if "source_commit" not in p}
+    extra = {
+        p["model"]: p
+        for p in catalog()["profiles"]
+        if p["vendor"] == "fanvil" and "source_commit" not in p
+    }
     assert set(extra) == ISPEC | XH
     for model, item in extra.items():
         sources = item["capabilities"]["evidence"]

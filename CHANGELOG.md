@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Set up the first line on 97 additional Grandstream profiles, Yealink VP59
+  and XML-capable Snom M100 KLE bases. On multi-port devices review the
+  [shared profile settings](CONTRACT.md#grandstream-first-line-parameters).
+- Select the SIP transport with Grandstream P130 and leave SRTP unchanged.
+  Supply a full XML URL for Grandstream hardware SIP PnP and keep the server
+  directory for DHCP and manual configuration.
 - Set up the first SIP line on [20 more Fanvil models](CONTRACT.md#fanvil-first-line-formats).
   The catalog selects the documented text or XML format and leaves keys,
   firmware and network settings untouched in the generated file.
@@ -29,8 +35,7 @@
   Its firmware 8.7.3.25.9 profile declares the documented SIP configuration
   refresh request. Physical application on this firmware still needs verification.
 - Serve `cfg{mac}.xml` for Grandstream hardware boot downloads and retain
-  the existing `{mac}.xml` link. GRP26xx phones receive a complete file URL
-  through SIP Plug and Play and use a directory for DHCP or manual setup.
+  the existing `{mac}.xml` link.
 - Declare plain LDAP as the supported mode of the current LDAP projections.
 - Reject unsupported LDAPS and StartTLS requests before rendering a phone configuration.
 - Keep plain LDAP as the compatibility default for existing contexts and profiles.

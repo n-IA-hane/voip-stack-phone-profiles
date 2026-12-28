@@ -27,10 +27,11 @@ volume, codecs and firmware settings entirely.
 
 [manifest.json](manifest.json) lists every imported model/family profile.
 `imported` profiles are visible with a reason but have no downloadable bundle.
-`software_validated` profiles passed compilation of the used Smarty source,
-normalized-input rendering, output-format and sparse-parameter tests. This is
-not a physical provisioning or partial-merge guarantee. Unknown constructs fail
-closed, never turn into missing credentials or silently blank output.
+`software_validated` profiles passed normalized-input rendering, output-format
+and sparse-parameter tests. The builder compiles the retained Smarty portions
+used by a projection or checks the documented manufacturer parameter map.
+Unsupported full-template conversions remain visible in the conversion report.
+Physical provisioning and partial-merge behavior require device tests.
 
 Generic profiles deliberately expose a conservative first-line/first-key
 projection where the source demonstrates the mapping. These are software
@@ -56,6 +57,14 @@ SIP section. Eleven use published configuration specifications that name
 the exact device. These profiles omit unrelated settings and expose no key
 management or remote application commands.
 
+The [Grandstream first-line profiles](CONTRACT.md#grandstream-first-line-parameters)
+use the manufacturer's parameter tables for phones, conference devices,
+DECT bases and analog adapters. The [parameter inventory](provenance/grandstream-parameters.json)
+records the checksums and parameter locations in 34 versioned templates.
+The [model list](phone_profiles/grandstream.py) assigns each profile to its
+reference file. All 51 Grandstream phones and adapters in the reviewed
+Yeastar PnP tables have an exact profile.
+
 ## SIP Plug and Play coverage
 
 The [offline device list](provenance/yeastar-pnp.csv) records the model names
@@ -75,20 +84,21 @@ alone does not establish support for an individual model.
 
 | Vendor | PnP rows | Variants | Installable | Source only | No exact profile |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Yealink | 73 | 80 | 54 | 1 | 25 |
+| Yealink | 73 | 80 | 55 | 0 | 25 |
 | Fanvil | 147 | 155 | 42 | 0 | 113 |
-| Grandstream | 51 | 51 | 11 | 5 | 35 |
-| Snom | 41 | 43 | 15 | 1 | 27 |
+| Grandstream | 51 | 51 | 51 | 0 | 0 |
+| Snom | 41 | 43 | 16 | 0 | 27 |
 | Other 12 vendors | 150 | 152 | 0 | 0 | 152 |
-| **Total** | **462** | **481** | **122** | **7** | **352** |
+| **Total** | **462** | **481** | **164** | **0** | **317** |
 
-Of the 462 original rows, 115 have a bundle for every named model. Two more
-have a bundle for the W60B or W70B base alone. A further seven rows have
-matching source only. The remaining 338 have no exact profile.
+Of the 462 original rows, 157 have a bundle for every named model. Two more
+have a bundle for the W60B or W70B base alone. The remaining 303 have no
+exact profile.
 
-Across the full catalog, 164 of 213 profiles have installable bundles.
-The inventory includes 202 profiles from pinned FusionPBX sources and
-11 from published Fanvil configuration guides.
+Across the full catalog, 263 of 282 profiles have installable bundles.
+The inventory includes 202 profiles with pinned FusionPBX sources, 11 from
+published Fanvil configuration guides and 69 additional Grandstream profiles
+based on the manufacturer's tables.
 Matching a bundle to the Yeastar list proves a model name match and local
 software coverage. The phone's PnP announcement, download, application and
 registration each require separate verification.
@@ -107,6 +117,17 @@ snapshot digest in `tests/test_yeastar.py` before accepting a new snapshot.
 ```sh
 python -m phone_profiles.yeastar --refresh
 python -m phone_profiles.yeastar --html saved-appliance-matrix.html
+```
+
+To check the Grandstream table references independently, download the
+[reviewed configuration template package](https://www.grandstream.com/hubfs/Support%20Tools/config-template-12152026.zip)
+from [Grandstream Tools](https://www.grandstream.com/support/tools).
+Run the following command against the local archive. It verifies the
+package and member hashes, SIP field meanings and parameter line numbers
+in memory. The ordinary build and tests require no vendor download.
+
+```sh
+python -m phone_profiles.grandstream config-template-12152026.zip
 ```
 
 **Gigaset A540 IP.** This base is outside the Yeastar PnP list. The

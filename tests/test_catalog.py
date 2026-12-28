@@ -89,9 +89,7 @@ def test_hardware_grandstream_exposes_boot_file_and_keeps_existing_filename():
             assert "cfg" + mac + ".xml" not in outputs
         else:
             assert outputs["cfg" + mac + ".xml"] == outputs[mac + ".xml"]
-            assert profile["capabilities"]["delivery"] == (
-                {"pnp": "cfg{mac}.xml"} if model == "grp2614" else {}
-            )
+            assert profile["capabilities"]["delivery"] == {"pnp": "cfg{mac}.xml"}
 
 
 def source_of(profile_id):
@@ -292,6 +290,25 @@ def assert_sparse(profile, output):
         if ap is not None:
             assert {n.tag for n in ap} == {"FlashServerIP"}
     elif vendor == "snom":
+        if profile["model"] == "M100KLE":
+            assert root.tag == "settings" and [node.tag for node in root] == ["sip_account"]
+            (account,) = root.findall("./sip_account/idx")
+            assert account.get("id") == "1"
+            assert {item.tag for item in account} == {
+                "sip_account_enable",
+                "label",
+                "display_name",
+                "user_id",
+                "authentication_name",
+                "authentication_access_password",
+                "primary_sip_server_address",
+                "primary_sip_server_port",
+                "primary_registration_server_address",
+                "primary_registration_server_port",
+                "primary_registration_expires",
+                "transport_mode",
+            }
+            return
         allowed = {
             "user_active",
             "user_realname",
@@ -315,15 +332,31 @@ def assert_sparse(profile, output):
                     node.attrib["name"],
                 )
             else:
-                assert node.tag in {"P271", "P270", "P47", "P35", "P36", "P34", "P3", "P183"}
+                assert node.tag in {
+                    "P271",
+                    "P270",
+                    "P47",
+                    "P35",
+                    "P36",
+                    "P34",
+                    "P3",
+                    "P130",
+                    "P31",
+                    "P4060",
+                    "P4090",
+                    "P4120",
+                    "P4150",
+                    "P4180",
+                    "P4595",
+                }
 
 
 def test_every_servable_profile_bundle_hash_license_sources_and_sparse_effective_output():
     manifest = catalog()
     unsigned = {k: v for k, v in manifest.items() if k != "catalog_revision"}
     assert manifest["catalog_revision"] == sha256(canonical(unsigned)).hexdigest()
-    assert len(manifest["profiles"]) == 213
-    assert len({p["id"] for p in manifest["profiles"]}) == 213
+    assert len(manifest["profiles"]) == 282
+    assert len({p["id"] for p in manifest["profiles"]}) == 282
     assert sum("source_commit" in p for p in manifest["profiles"]) == 202
     served = 0
     for entry in manifest["profiles"]:
@@ -345,7 +378,10 @@ def test_every_servable_profile_bundle_hash_license_sources_and_sparse_effective
             if "source_commit" in entry:
                 assert b"Mark J Crane" in z.read("NOTICE")
                 assert provenance["upstream_commit"] == manifest["upstream"]["commit"]
-                first_line = provenance.get("source_scope") == "first_sip_line"
+                first_line = provenance.get("source_scope") in {
+                    "first_sip_line",
+                    "manufacturer_parameters",
+                }
                 assert provenance["modifications"][0]["date"] == (
                     "2026-12-28" if first_line else "2026-11-11"
                 )
@@ -353,7 +389,10 @@ def test_every_servable_profile_bundle_hash_license_sources_and_sparse_effective
                     rel = record["path"].split("/" + entry["id"] + "/", 1)[1]
                     assert sha256(z.read("source/original/" + rel)).hexdigest() == record["sha256"]
             else:
-                assert entry["vendor"] == "fanvil" and provenance["model"] == entry["model"]
+                assert (
+                    entry["vendor"] in {"fanvil", "grandstream"}
+                    and provenance["model"] == entry["model"]
+                )
                 assert b"MPL 1.1" in z.read("NOTICE")
                 assert provenance["evidence"] == entry["capabilities"]["evidence"]
                 assert (
@@ -370,7 +409,7 @@ def test_every_servable_profile_bundle_hash_license_sources_and_sparse_effective
                 assert "430" in output and "P4" in output
             assert "{$" not in output and "{%" not in output and "{{" not in output
             assert_sparse(profile, output)
-    assert served >= 164
+    assert served >= 263
 
 
 def test_excluded_assets_and_static_key_never_enter_repository_inventory_or_bundles():

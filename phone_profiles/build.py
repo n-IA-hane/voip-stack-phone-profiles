@@ -18,7 +18,7 @@ from pathlib import Path
 
 from jinja2 import Environment, StrictUndefined, TemplateSyntaxError
 
-from . import fanvil
+from . import fanvil, grandstream
 from .render import render
 from .smarty import UnsupportedSmarty, compile_template
 
@@ -286,11 +286,31 @@ def projection(vendor: str, model: str, source: str, related: str = "") -> tuple
             text = text.replace(".sip_server.1.port =", ".sip_server_port =")
         # Modern Yealink splits account and DSS settings between MAC and
         # model-common CFG files. Only already-converted related sources count.
-        keys = not flat and bool(
-            re.search(r"^linekey\..+\.(?:type|value)\s*=", source + "\n" + related, re.MULTILINE)
+        keys = (
+            not flat
+            and model != "vp59"
+            and bool(
+                re.search(
+                    r"^linekey\..+\.(?:type|value)\s*=", source + "\n" + related, re.MULTILINE
+                )
+            )
         )
         if keys:
             functions.extend(FUNCTIONS)
+    elif (vendor, model) == ("snom", "M100KLE"):
+        required = (
+            "<sip_account>",
+            "<sip_account_enable>",
+            "<user_id>",
+            "<authentication_name>",
+            "<authentication_access_password>",
+            "<primary_registration_server_address>",
+            "<primary_registration_server_port>",
+            "<transport_mode>",
+        )
+        if not all(field in source for field in required):
+            raise UnsupportedSmarty("M100 KLE SIP account mapping incomplete")
+        text = (ROOT / "templates/snom-m100.xml.jinja2").read_text()
     elif vendor == "snom":
         if not all(x in source for x in ("<user_name", "<user_pass", "<user_host")):
             raise UnsupportedSmarty("Snom sparse identity mapping unavailable")
@@ -322,6 +342,10 @@ def projection(vendor: str, model: str, source: str, related: str = "") -> tuple
         keys = not identity_only and "<fkey " in source
         if keys:
             functions.extend(FUNCTIONS)
+    elif vendor == "grandstream" and model in grandstream.MODELS:
+        _, layout = grandstream.MODELS[model]
+        text = (ROOT / "templates/grandstream-first-line.xml.jinja2").read_text()
+        text = text.replace("__LAYOUT__", layout)
     elif vendor == "grandstream":
         if '.sip.subscriber.password"' in source:
             name = "grandstream.xml.jinja2"
@@ -338,11 +362,16 @@ def projection(vendor: str, model: str, source: str, related: str = "") -> tuple
             )
             if keys:
                 functions.extend([f for f in FUNCTIONS if f != "line"])
-        elif all(f"<P{p}>" in source for p in (271, 270, 47, 35, 36, 34, 3, 183)):
+        elif all(f"<P{p}>" in source for p in (271, 270, 47, 35, 36, 34, 3)) and re.search(
+            r"<P130>|\bP130\s*=", source
+        ):
             name = "grandstream-pvalues.xml.jinja2"
         else:
             raise UnsupportedSmarty("Grandstream sparse account mapping unavailable")
         text = (ROOT / "templates" / name).read_text()
+        if model in {"gxp20xx", "gxv300x"}:
+            # Older firmware encodes UDP and TCP as 1 and 2, with no TLS option.
+            text = text.replace("{'udp':0,'tcp':1,'tls':2}", "{'udp':1,'tcp':2}")
     else:
         raise UnsupportedSmarty("unknown vendor family")
     # Limits describe what this projection emits, not the physical hardware maximum.
@@ -446,6 +475,8 @@ def projection(vendor: str, model: str, source: str, related: str = "") -> tuple
             slot.update(page=page + 1, position=position + 1)
     if vendor == "fanvil" and model in fanvil.DOCUMENTED:
         caps.update(capability_basis="vendor_documentation", evidence=fanvil.specifications(model))
+    if vendor == "grandstream" and model in grandstream.MODELS:
+        caps.update(capability_basis="vendor_documentation", evidence=list(grandstream.SOURCES))
     if (
         vendor == "fanvil"
         and model not in fanvil.FIRST_LINE
@@ -544,18 +575,26 @@ def _write_bundle(profile: dict, template: str, files: dict[str, bytes]) -> None
     profile["bundle"] = {"path": path, "sha256": sha256(blob).hexdigest(), "size": len(blob)}
 
 
-def _documented_fanvil(model: str, license_text: bytes) -> dict:
+def _grandstream_delivery(profile: dict) -> None:
+    """Keep the original direct link and use the exact MAC file in SIP NOTIFY."""
+    filename = "cfg{mac}.xml"
+    profile["outputs"].append({**profile["outputs"][0], "path": filename})
+    profile["capabilities"]["delivery"] = {"pnp": filename}
+
+
+def _documented_phone(vendor: str, model: str, license_text: bytes) -> dict:
     """Package a guide-based first-line template without inventing a FusionPBX source."""
-    template, caps, fmt = projection("fanvil", model, "")
+    template, caps, fmt = projection(vendor, model, "")
+    filename = "{mac}.xml" if vendor == "grandstream" else "{mac}.cfg"
     profile = {
         "schema_version": 1,
-        "id": "fanvil/" + model,
-        "vendor": "fanvil",
-        "family": "fanvil",
+        "id": f"{vendor}/{model}",
+        "vendor": vendor,
+        "family": vendor,
         "model": model,
         "capabilities": caps,
         "managed_sections": ["sip_accounts"],
-        "outputs": [{"path": "{mac}.cfg", "template": "templates/config.jinja2", "format": fmt}],
+        "outputs": [{"path": filename, "template": "templates/config.jinja2", "format": fmt}],
         "qualification": {"physical": False, "partial_merge": "not_physically_verified"},
         "merge_verification": "not_physically_verified",
     }
@@ -566,13 +605,16 @@ def _documented_fanvil(model: str, license_text: bytes) -> dict:
         "template_sha256": sha256(template.encode()).hexdigest(),
         "date": "2026-12-28",
     }
+    if vendor == "grandstream":
+        _grandstream_delivery(profile)
+        provenance["parameters"] = grandstream.evidence(ROOT, model)
     _write_bundle(
         profile,
         template,
         {
             "LICENSES/MPL-1.1.txt": license_text,
             "NOTICE": (
-                "Fanvil SIP configuration template by n-IA-hane contributors, 2026-12-28.\n"
+                f"{vendor.title()} SIP configuration template by n-IA-hane contributors, 2026-12-28.\n"
                 "The template is distributed under MPL 1.1. Technical references and model "
                 "scope are in provenance.json. No hardware qualification is claimed.\n"
             ).encode(),
@@ -650,7 +692,21 @@ def build() -> dict:
         try:
             source_text = source.read_text(encoding="utf-8-sig")
             first_line = vendor == "fanvil" and model in fanvil.IMPORTED
-            if first_line:
+            manufacturer = vendor == "grandstream" and model in grandstream.MODELS
+            vp59 = rel_parent == "yealink/vp59"
+            if manufacturer:
+                # The manufacturer's P-value table is the source of the sparse profile.
+                # Keep the independent full-template conversion result in the report.
+                used = converted.get(rel)
+            elif vp59:
+                # The source wraps the required password in an extra Smarty output tag.
+                # A line without a password is rejected by both renderers.
+                guard = "{if isset({$row.password})}"
+                if source_text.count(guard) != 1:
+                    raise UnsupportedSmarty("Unrecognized VP59 account guard")
+                used = compile_template(source_text.replace(guard, "{if isset($row.password)}"))
+                env.parse(used)
+            elif first_line:
                 used = compile_template(fanvil.first_line_source(model, source_text))
                 env.parse(used)
             elif rel not in converted:
@@ -684,29 +740,39 @@ def build() -> dict:
                         "firmwares": ["8.7.3.25.9"],
                         "qualification": "documented_request",
                     }
-            if vendor == "grandstream" and model.startswith(("grp26", "gxp", "gxv", "wp8")):
-                # FusionPBX has a request router; a static HTTP origin must expose
-                # the handset's actual boot filename as well as its old direct URL.
-                wire_filename = "cfg{mac}.xml"
-                profile["outputs"].append({**profile["outputs"][0], "path": wire_filename})
-                caps["delivery"] = {"pnp": wire_filename} if model.startswith("grp26") else {}
+            if vendor == "grandstream" and model != "gswave":
+                _grandstream_delivery(profile)
             profile["managed_sections"] = ["sip_accounts", "keys"] + [
                 f for f in ("language", "ldap", "provision") if f in caps["functions"]
             ]
-            if (snom_identity or indexed_account or flat_account or first_line) and not caps[
-                "key_slots"
-            ]:
+            if (
+                snom_identity
+                or indexed_account
+                or flat_account
+                or first_line
+                or manufacturer
+                or vp59
+                or rel_parent == "snom/M100KLE"
+            ) and not caps["key_slots"]:
                 profile["managed_sections"].remove("keys")
             if caps.get("time_zones"):
                 profile["managed_sections"].append("clock")
             profile["merge_verification"] = "not_physically_verified"
             conversion = "first-line" if first_line else "full-conversion"
+            if vp59:
+                conversion = "normalized-account-guard"
             files = {
                 "LICENSES/MPL-1.1.txt": license_text,
                 "NOTICE": NOTICE.encode(),
                 "source/upstream-project-notice.txt": notices,
-                f"source/{conversion}.jinja2": used.encode(),
             }
+            if used is not None:
+                files[f"source/{conversion}.jinja2"] = used.encode()
+            else:
+                files["NOTICE"] = NOTICE.replace(
+                    "Original sources, converted source and modification details are in source/ and",
+                    "The original template has no full conversion. See source/ and",
+                ).encode()
             file_provenance = []
             for p in sorted(parent.rglob("*")):
                 if not p.is_file():
@@ -803,7 +869,7 @@ def build() -> dict:
                         "evidence": caps["evidence"],
                     }
                 )
-            if "delivery" in caps:
+            if "delivery" in caps and not manufacturer and rel_parent != "snom/M100KLE":
                 profile_provenance["modifications"].append(
                     {
                         "date": "2026-11-18",
@@ -933,6 +999,43 @@ def build() -> dict:
                         ],
                     }
                 )
+            if manufacturer:
+                profile_provenance["source_scope"] = "manufacturer_parameters"
+                profile_provenance["parameters"] = grandstream.evidence(ROOT, model)
+                profile_provenance["modifications"] = [
+                    {
+                        "date": "2026-12-28",
+                        "author": "n-IA-hane contributors",
+                        "description": "Use the documented first SIP registration and MAC-specific XML filename.",
+                        "evidence": caps["evidence"],
+                    }
+                ]
+            elif vendor == "grandstream" and not model.startswith("grp26"):
+                changes = []
+                if "<P130>" in template:
+                    changes.append("Use P130 for SIP transport and preserve SRTP.")
+                if "delivery" in caps:
+                    changes.append("Send the complete XML file URL for SIP provisioning.")
+                profile_provenance["modifications"].append(
+                    {
+                        "date": "2026-12-28",
+                        "author": "n-IA-hane contributors",
+                        "description": " ".join(changes),
+                        "evidence": list(grandstream.SOURCES),
+                    }
+                )
+            elif vp59 or rel_parent == "snom/M100KLE":
+                profile_provenance["modifications"].append(
+                    {
+                        "date": "2026-12-28",
+                        "author": "n-IA-hane contributors",
+                        "description": (
+                            "Normalize the required password guard and project the first VP59 account."
+                            if vp59
+                            else "Use the first XML SIP account of the M100 KLE base."
+                        ),
+                    }
+                )
             files["provenance.json"] = canonical(profile_provenance)
             _write_bundle(profile, template, files)
         except UnsupportedSmarty as exc:
@@ -944,7 +1047,12 @@ def build() -> dict:
     for model in sorted(fanvil.DOCUMENTED):
         if (UPSTREAM / "fanvil" / model).exists():
             raise ValueError(f"Review the new model-specific Fanvil source for {model}")
-        profiles.append(_documented_fanvil(model, license_text))
+        profiles.append(_documented_phone("fanvil", model, license_text))
+    # Some upstream entries are a single family marker rather than a model
+    # directory containing a MAC template. Only a built profile claims an ID.
+    imported = {row["model"] for row in profiles if row["vendor"] == "grandstream"}
+    for model in sorted(grandstream.MODELS.keys() - imported):
+        profiles.append(_documented_phone("grandstream", model, license_text))
     profiles.sort(key=lambda item: item["id"])
     manifest = {
         "schema_version": 1,

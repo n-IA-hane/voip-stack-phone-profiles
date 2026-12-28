@@ -1,0 +1,23 @@
+{# SPDX-License-Identifier: MPL-1.1
+Derived from the pinned FusionPBX M100KLE SIP account stanza.
+2026-12-28: project the first identity on XML-capable firmware only.
+-#}
+<?xml version="1.0" encoding="UTF-8"?>
+<settings>
+{% for line in lines %}
+<sip_account><idx id="{{ line.slot }}">
+<sip_account_enable>1</sip_account_enable>
+<label>{{ line.display_name or physical.name }}</label>
+<display_name>{{ line.username }}</display_name>
+<user_id>{{ line.username }}</user_id>
+<authentication_name>{{ line.username }}</authentication_name>
+<authentication_access_password>{{ line.password }}</authentication_access_password>
+<primary_sip_server_address>{{ line.server }}</primary_sip_server_address>
+<primary_sip_server_port>{{ line.port }}</primary_sip_server_port>
+<primary_registration_server_address>{{ line.server }}</primary_registration_server_address>
+<primary_registration_server_port>{{ line.port }}</primary_registration_server_port>
+<primary_registration_expires>{{ line.expires or 3600 }}</primary_registration_expires>
+<transport_mode>{{ line.transport }}</transport_mode>
+</idx></sip_account>
+{% endfor %}
+</settings>

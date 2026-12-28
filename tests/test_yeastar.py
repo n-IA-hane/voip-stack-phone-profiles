@@ -58,12 +58,16 @@ def test_compare_every_model_variant_with_the_local_catalog():
     rows = list(coverage(read_inventory(), catalog()["profiles"]))
     index = {(device.vendor, variant): (state, profile) for device, variant, state, profile in rows}
     assert len(index) == len(rows) == 481
-    assert Counter(row[2] for row in rows) == {"installable": 122, "imported": 7, "missing": 352}
+    assert Counter(row[2] for row in rows) == {"installable": 164, "missing": 317}
+    grandstream = [status for row, _, status, _ in rows if row.vendor == "Grandstream"]
+    assert grandstream == ["installable"] * 51
+    assert index["Yealink", "VP59"] == ("installable", "yealink/vp59")
+    assert index["Snom", "M100 KLE"] == ("installable", "snom/M100KLE")
     by_row = {
         row: {index[row.vendor, model][0] for model in row.variants()} for row in read_inventory()
     }
     assert len(by_row) == 462
-    assert sum(states == {"installable"} for states in by_row.values()) == 115
+    assert sum(states == {"installable"} for states in by_row.values()) == 157
     assert {
         row.variants()[0]
         for row, states in by_row.items()
