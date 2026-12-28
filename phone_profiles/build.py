@@ -232,14 +232,6 @@ def projection(vendor: str, model: str, source: str, related: str = "") -> tuple
             text = text.replace('<internal index="1">', '<dssSide index="1">').replace(
                 "</internal>", "</dssSide>"
             )
-            # X3U Pro 2.12.20 constructs the XML name from the property at boot.
-            # Import-only fields are missing from the exported settings.
-            text = text.replace(
-                "<sysConf>",
-                "<sysConf>{% if directory.ldap.host %}\n"
-                "<prop><SupportContactImage>1</SupportContactImage></prop>{% endif %}",
-                1,
-            )
             # These are per-directory switches. A profile without LDAP
             # must leave the handset's other address books alone.
             text = text.replace(

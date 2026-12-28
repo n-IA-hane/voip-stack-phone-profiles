@@ -63,26 +63,9 @@ def test_x3u_uses_its_configured_ldap_for_lookup_in_both_call_directions():
         assert f"<{field}>0</{field}>" in ldap_source
         assert root.findtext(f"./phone/ldap/{field}") == "1"
     assert len(root.findall("./phone/ldap")) == 1
+    # Phone-wide contact image storage did not affect the native caller icon.
+    assert root.find(".//SupportContactImage") is None
+    assert root.find("./prop") is None
     context["directory"] = {}
     root = ET.fromstring(only_output(profile, templates, context))
     assert root.find(".//ldap") is None
-
-
-def test_x3u_pro_enables_contact_images_only_with_a_managed_directory():
-    # 2.12.20 registers this import-only XML element at startup. It does not
-    # occur in a user export even when the running phone has enabled images.
-    for model in ("x3u-pro", "x3u", "x4u"):
-        profile, templates = load_bundle("fanvil/" + model)
-        context = fixture_context()
-        context["keys"] = []
-        context["directory"] = {"ldap": {"host": "192.0.2.10", "port": 1389}}
-        root = ET.fromstring(only_output(profile, templates, context))
-        if model == "x3u-pro":
-            (prop,) = root.findall("prop")
-            assert root.findall(".//SupportContactImage") == [prop.find("SupportContactImage")]
-            assert [(node.tag, node.text) for node in prop] == [("SupportContactImage", "1")]
-        else:
-            assert root.find("prop") is None
-        context["directory"] = {}
-        root = ET.fromstring(only_output(profile, templates, context))
-        assert root.find("prop") is None

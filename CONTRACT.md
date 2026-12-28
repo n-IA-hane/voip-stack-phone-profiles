@@ -142,20 +142,20 @@ to those four desks. DECT bases use a different provisioning procedure.
 ## X3U Pro caller display
 
 The [X3U Pro manual](https://www.fanvil.com/upload/files/20220518/134146j8vz.pdf#page=114)
-describes LDAP lookup. In a physical call on firmware 2.12.20, the
-previous profile enabled the lookup and received a matching name and
-JPEG. The phone did not show the photo.
+describes LDAP lookup. On a physical X3U Pro running 2.12.20 the directory
+returned one exact matching entry containing a display name and a valid
+JPEG. The phone showed the correct name and number. Its icon matched the
+built-in person silhouette pixel for pixel during ringing and after answer.
 
-The generated XML now requests contact images via
-`sysConf.prop.SupportContactImage` together with the existing incoming
-and outgoing lookup settings. Firmware 2.12.20 creates this field at
-startup and marks it as import-only. The XML importer and settings
-handler in emulation changed the live value between zero and one.
-The field does not appear in an ordinary settings export. Verify the
-screen on a real incoming call after downloading the revision and again
-after a cold start. A successful response from LDAP alone does not
-qualify the display. Without a directory this profile leaves the field
-untouched.
+The XML importer recognizes a separate image property. In firmware
+emulation it enabled JPEG processing in the directory reader. On the
+physical handset, supplying this extra setting left the call icon
+unchanged. The profile keeps the incoming and outgoing name lookups and
+omits the experimental device-wide setting.
+
+The [2.12.22.2 release](https://fanvil.com/service/doc/soft/p1/xu/x3u%20pro/index.html)
+uses the same built-in icon in the equivalent display routine. Its physical
+screen has not been tested.
 
 ## Fanvil first-line formats
 

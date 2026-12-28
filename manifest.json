@@ -4728,8 +4728,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/fanvil/x3u-pro.zip",
-        "sha256": "b46b1e456fc20c746481e5f936742ac3228d8c8758e375c619e8e15799d019df",
-        "size": 262258
+        "sha256": "2aa31faeb5044f5ff4e4bc25501b45e02d19d5cb13bdbd162d8a3b1ab3826d18",
+        "size": 262161
       }
     },
     {
@@ -39219,5 +39219,5 @@
       }
     }
   ],
-  "catalog_revision": "7408ad14e88198d4f8ba24d5698516f57d807057788c60df147a5cbbf5df0869"
+  "catalog_revision": "a84f3d8c980cbe7fdd85211e2ee34e6eec05657f31b8ef2ce267e11c111dd233"
 }

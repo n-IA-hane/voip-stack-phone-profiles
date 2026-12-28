@@ -185,10 +185,9 @@ The current LDAP projections declare `ldap_modes: ["plain"]`. Existing contexts
 default to plain LDAP. A requested TLS mode is rejected until that profile has
 a verified vendor mapping; it is never silently rendered as a plain connection.
 
-The X3U Pro profile enables contact images when supplying an LDAP
-directory. Older profiles could retrieve a JPEG without displaying it.
-The 2.12.20 firmware accepted the new setting in emulation. See the
-[display check](CONTRACT.md#x3u-pro-caller-display) for the limits of that test.
+The X3U Pro looks up the caller's name in the provisioned LDAP directory.
+On firmware 2.12.20 the call screen shows the built-in person icon during
+ringing and after answer. See the [physical display check](CONTRACT.md#x3u-pro-caller-display).
 
 The X3U Pro profile qualifies its native HTTP application command only for
 firmware 2.12.20. A controlled device test observed the requested download,
