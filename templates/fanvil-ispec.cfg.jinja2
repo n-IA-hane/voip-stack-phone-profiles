@@ -1,0 +1,22 @@
+{# SPDX-License-Identifier: MPL-1.1
+2026-12-28: Fanvil ISPEC text configuration, one SIP line only.
+-#}
+{%- set nl = '\r\n' -%}
+<<VOIP CONFIG FILE>>Version:2.0002{{ ' ' * 28 }}{{ nl -}}
+{% for line in lines -%}
+<SIP CONFIG MODULE>{{ nl -}}
+--SIP Line List--  :{{ nl -}}
+SIP1 Phone Number  :{{ line.username }}{{ nl -}}
+SIP1 Display Name  :{{ line.display_name or physical.name }}{{ nl -}}
+SIP1 Register Addr :{{ line.server }}{{ nl -}}
+SIP1 Register Port :{{ line.port }}{{ nl -}}
+SIP1 Register User :{{ line.auth_username or line.username }}{{ nl -}}
+SIP1 Register Pswd :{{ line.password }}{{ nl -}}
+SIP1 Register TTL  :{{ line.expires or 3600 }}{{ nl -}}
+SIP1 Enable Reg    :{{ 1 }}{{ nl -}}
+SIP1 Transport     :{{ {'udp':0,'tcp':1,'tls':2}[line.transport] }}{{ nl -}}
+{% if line.outbound_proxy -%}
+SIP1 Proxy Addr    :{{ line.outbound_proxy }}{{ nl -}}
+{% endif -%}
+{% endfor -%}
+<<END OF FILE>>{{ nl -}}

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Set up the first SIP line on [20 more Fanvil models](CONTRACT.md#fanvil-first-line-formats).
+  The catalog selects the documented text or XML format and leaves keys,
+  firmware and network settings untouched in the generated file.
+
 - Compare local profiles with the public Yeastar Appliance PnP phone list
   offline, including named variants, kits and firmware requirements.
 - Configure the first SIP line on [19 Snom and 27 Yealink models](CONTRACT.md#indexed-account-templates)

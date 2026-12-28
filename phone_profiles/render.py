@@ -217,6 +217,10 @@ def render(
             raise ValueError("rendered output exceeds limit")
         if output["format"] == "xml":
             ET.fromstring(data)
+        elif output["format"] == "cfg" and profile["vendor"] == "fanvil":
+            from .fanvil import validate_ispec
+
+            validate_ispec(data, bool(c["lines"]))
         elif output["format"] == "cfg":
             for line in data.decode().splitlines():
                 if line.strip() and not line.lstrip().startswith(("#", ";")) and "=" not in line:

@@ -50,6 +50,12 @@ supported positions, page layouts and removal permissions by model. For
 example, you can configure a T42U shortcut on page 3 without rewriting
 the keys on pages 1 and 2.
 
+The [Fanvil first-line profiles](CONTRACT.md#fanvil-first-line-formats)
+add 20 models with a single SIP identity. Nine use each model's retained
+SIP section. Eleven use published configuration specifications that name
+the exact device. These profiles omit unrelated settings and expose no key
+management or remote application commands.
+
 ## SIP Plug and Play coverage
 
 The [offline device list](provenance/yeastar-pnp.csv) records the model names
@@ -70,17 +76,19 @@ alone does not establish support for an individual model.
 | Vendor | PnP rows | Variants | Installable | Source only | No exact profile |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Yealink | 73 | 80 | 54 | 1 | 25 |
-| Fanvil | 147 | 155 | 22 | 9 | 124 |
+| Fanvil | 147 | 155 | 42 | 0 | 113 |
 | Grandstream | 51 | 51 | 11 | 5 | 35 |
 | Snom | 41 | 43 | 15 | 1 | 27 |
 | Other 12 vendors | 150 | 152 | 0 | 0 | 152 |
-| **Total** | **462** | **481** | **102** | **16** | **363** |
+| **Total** | **462** | **481** | **122** | **7** | **352** |
 
-Of the 462 original rows, 99 have a bundle for every named model. Two more
-have a bundle for the W60B or W70B base alone. A further 14 rows have
-matching source only. The remaining 347 have no exact profile.
+Of the 462 original rows, 115 have a bundle for every named model. Two more
+have a bundle for the W60B or W70B base alone. A further seven rows have
+matching source only. The remaining 338 have no exact profile.
 
-Across the full catalog, 144 of 202 profiles have installable bundles.
+Across the full catalog, 164 of 213 profiles have installable bundles.
+The inventory includes 202 profiles from pinned FusionPBX sources and
+11 from published Fanvil configuration guides.
 Matching a bundle to the Yeastar list proves a model name match and local
 software coverage. The phone's PnP announcement, download, application and
 registration each require separate verification.

@@ -18,6 +18,7 @@ from pathlib import Path
 
 from jinja2 import Environment, StrictUndefined, TemplateSyntaxError
 
+from . import fanvil
 from .render import render
 from .smarty import UnsupportedSmarty, compile_template
 
@@ -211,7 +212,11 @@ def projection(vendor: str, model: str, source: str, related: str = "") -> tuple
     keys = False
     functions = ["sip_account"]
     languages = {}
-    if vendor == "fanvil":
+    if vendor == "fanvil" and model in fanvil.FIRST_LINE:
+        if model in fanvil.IMPORTED:
+            fanvil.first_line_source(model, source)
+        text = fanvil.template(ROOT, model)
+    elif vendor == "fanvil":
         required = ["<sysConf", "<PhoneNumber>", "<RegisterAddr>", "<RegisterPswd>", "<Transport>"]
         if not all(x in source for x in required):
             raise UnsupportedSmarty("Fanvil sparse XML account mapping unavailable")
@@ -439,8 +444,12 @@ def projection(vendor: str, model: str, source: str, related: str = "") -> tuple
         for index, slot in enumerate(caps["key_slots"]):
             page, position = divmod(index, width)
             slot.update(page=page + 1, position=position + 1)
-    if vendor == "fanvil" and all(
-        tag in source for tag in ("<Subscribe>", "<SubExpire>", "<MWINum>")
+    if vendor == "fanvil" and model in fanvil.DOCUMENTED:
+        caps.update(capability_basis="vendor_documentation", evidence=fanvil.specifications(model))
+    if (
+        vendor == "fanvil"
+        and model not in fanvil.FIRST_LINE
+        and all(tag in source for tag in ("<Subscribe>", "<SubExpire>", "<MWINum>"))
     ):
         caps["line_mailbox"] = True
     if vpk:
@@ -501,7 +510,8 @@ def projection(vendor: str, model: str, source: str, related: str = "") -> tuple
                 "Local X3U Pro 2.12.20 DSS value input maxlength=31, 2026-11-11",
             ],
         )
-    return text, caps, "cfg" if vendor == "yealink" else "xml"
+    cfg = vendor == "yealink" or (vendor == "fanvil" and model in fanvil.ISPEC)
+    return text, caps, "cfg" if cfg else "xml"
 
 
 def deterministic_zip(files: dict[str, bytes]) -> bytes:
@@ -515,6 +525,61 @@ def deterministic_zip(files: dict[str, bytes]) -> bytes:
             info.external_attr = 0o100644 << 16
             archive.writestr(info, data)
     return buffer.getvalue()
+
+
+def _write_bundle(profile: dict, template: str, files: dict[str, bytes]) -> None:
+    context = fixture_context()
+    if not profile["capabilities"]["key_slots"]:
+        context["keys"] = []
+    render(profile, {"templates/config.jinja2": template}, context)
+    profile["status"] = "software_validated"
+    profile["qualification"]["software"] = True
+    files["profile.json"] = canonical(profile)
+    files["templates/config.jinja2"] = template.encode()
+    blob = deterministic_zip(files)
+    path = "bundles/" + profile["id"] + ".zip"
+    out = ROOT / path
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(blob)
+    profile["bundle"] = {"path": path, "sha256": sha256(blob).hexdigest(), "size": len(blob)}
+
+
+def _documented_fanvil(model: str, license_text: bytes) -> dict:
+    """Package a guide-based first-line template without inventing a FusionPBX source."""
+    template, caps, fmt = projection("fanvil", model, "")
+    profile = {
+        "schema_version": 1,
+        "id": "fanvil/" + model,
+        "vendor": "fanvil",
+        "family": "fanvil",
+        "model": model,
+        "capabilities": caps,
+        "managed_sections": ["sip_accounts"],
+        "outputs": [{"path": "{mac}.cfg", "template": "templates/config.jinja2", "format": fmt}],
+        "qualification": {"physical": False, "partial_merge": "not_physically_verified"},
+        "merge_verification": "not_physically_verified",
+    }
+    provenance = {
+        "schema_version": 1,
+        "model": model,
+        "evidence": caps["evidence"],
+        "template_sha256": sha256(template.encode()).hexdigest(),
+        "date": "2026-12-28",
+    }
+    _write_bundle(
+        profile,
+        template,
+        {
+            "LICENSES/MPL-1.1.txt": license_text,
+            "NOTICE": (
+                "Fanvil SIP configuration template by n-IA-hane contributors, 2026-12-28.\n"
+                "The template is distributed under MPL 1.1. Technical references and model "
+                "scope are in provenance.json. No hardware qualification is claimed.\n"
+            ).encode(),
+            "provenance.json": canonical(provenance),
+        },
+    )
+    return profile
 
 
 def build() -> dict:
@@ -583,15 +648,21 @@ def build() -> dict:
             },
         }
         try:
-            if rel not in converted:
+            source_text = source.read_text(encoding="utf-8-sig")
+            first_line = vendor == "fanvil" and model in fanvil.IMPORTED
+            if first_line:
+                used = compile_template(fanvil.first_line_source(model, source_text))
+                env.parse(used)
+            elif rel not in converted:
                 reason = next(r["reason"] for r in conversion_report if r["path"] == rel)
                 raise UnsupportedSmarty(reason)
+            else:
+                used = converted[rel]
             related = "\n".join(
                 converted[p.relative_to(UPSTREAM).as_posix()]
                 for p in parent.iterdir()
                 if p.is_file() and p.relative_to(UPSTREAM).as_posix() in converted and p != source
             )
-            source_text = source.read_text(encoding="utf-8-sig")
             indexed_account = vendor == "yealink" and "$account.{$row.line_number}" in source_text
             flat_account = vendor == "yealink" and model in _YEALINK_FLAT
             snom_identity = vendor == "snom" and model in _SNOM_IDENTITY_ONLY
@@ -601,6 +672,9 @@ def build() -> dict:
             profile["outputs"] = [
                 {"path": filename, "template": "templates/config.jinja2", "format": fmt}
             ]
+            if first_line and model == "w611w":
+                # Retain the source's XML filename alongside Fanvil's MAC.cfg boot request.
+                profile["outputs"].insert(0, {**profile["outputs"][0], "path": "{mac}.cfg"})
             if vendor == "snom":
                 caps["delivery"] = dict.fromkeys(("manual", "dhcp", "pnp"), filename)
                 if model == "360":
@@ -619,24 +693,19 @@ def build() -> dict:
             profile["managed_sections"] = ["sip_accounts", "keys"] + [
                 f for f in ("language", "ldap", "provision") if f in caps["functions"]
             ]
-            if (snom_identity or indexed_account or flat_account) and not caps["key_slots"]:
+            if (snom_identity or indexed_account or flat_account or first_line) and not caps[
+                "key_slots"
+            ]:
                 profile["managed_sections"].remove("keys")
             if caps.get("time_zones"):
                 profile["managed_sections"].append("clock")
             profile["merge_verification"] = "not_physically_verified"
-            context = fixture_context()
-            if not caps["key_slots"]:
-                context["keys"] = []
-            render(profile, {"templates/config.jinja2": template}, context)
-            profile["status"] = "software_validated"
-            profile["qualification"]["software"] = True
+            conversion = "first-line" if first_line else "full-conversion"
             files = {
-                "profile.json": canonical(profile),
-                "templates/config.jinja2": template.encode(),
                 "LICENSES/MPL-1.1.txt": license_text,
                 "NOTICE": NOTICE.encode(),
                 "source/upstream-project-notice.txt": notices,
-                "source/full-conversion.jinja2": converted[rel].encode(),
+                f"source/{conversion}.jinja2": used.encode(),
             }
             file_provenance = []
             for p in sorted(parent.rglob("*")):
@@ -792,7 +861,17 @@ def build() -> dict:
                         ],
                     }
                 )
-            if vendor == "fanvil":
+            if first_line:
+                profile_provenance["source_scope"] = "first_sip_line"
+                profile_provenance["modifications"] = [
+                    {
+                        "date": "2026-12-28",
+                        "author": "n-IA-hane contributors",
+                        "description": "Compile the complete first SIP line and map registration "
+                        "fields only. Omit all other modules including key and display settings.",
+                    }
+                ]
+            elif vendor == "fanvil":
                 profile_provenance["modifications"].append(
                     {
                         "date": "2026-11-13",
@@ -855,22 +934,18 @@ def build() -> dict:
                     }
                 )
             files["provenance.json"] = canonical(profile_provenance)
-            blob = deterministic_zip(files)
-            path = "bundles/" + rel_parent + ".zip"
-            out = ROOT / path
-            out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_bytes(blob)
-            profile["bundle"] = {
-                "path": path,
-                "sha256": sha256(blob).hexdigest(),
-                "size": len(blob),
-            }
+            _write_bundle(profile, template, files)
         except UnsupportedSmarty as exc:
             profile["status"] = "imported"
             profile["qualification"]["software"] = False
             profile["reason"] = str(exc)[:180]
             profile.pop("bundle", None)
         profiles.append(profile)
+    for model in sorted(fanvil.DOCUMENTED):
+        if (UPSTREAM / "fanvil" / model).exists():
+            raise ValueError(f"Review the new model-specific Fanvil source for {model}")
+        profiles.append(_documented_fanvil(model, license_text))
+    profiles.sort(key=lambda item: item["id"])
     manifest = {
         "schema_version": 1,
         "upstream": {"repository": "fusionpbx/fusionpbx", "commit": SOURCE_COMMIT},

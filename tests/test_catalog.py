@@ -227,6 +227,12 @@ def test_seven_samples_differential_account_and_key_against_original_fragments(p
 
 def assert_sparse(profile, output):
     vendor = profile["vendor"]
+    if vendor == "fanvil" and profile["outputs"][0]["format"] == "cfg":
+        rows = output.splitlines()
+        assert rows[1:3] == ["<SIP CONFIG MODULE>", "--SIP Line List--  :"]
+        assert all(row.startswith("SIP1 ") and row[19] == ":" for row in rows[3:-1])
+        assert rows[-1] == "<<END OF FILE>>"
+        return
     if vendor == "yealink":
         keys = [line.split("=", 1)[0].strip() for line in output.splitlines() if "=" in line]
         for key in keys:
@@ -246,6 +252,22 @@ def assert_sparse(profile, output):
         return
     root = ET.fromstring(output)
     if vendor == "fanvil":
+        if root.tag == "VOIP_CONFIG_FILE":
+            assert [n.tag for n in root] == ["version", "SIP_CONFIG_MODULE"]
+            (line,) = root.findall("./SIP_CONFIG_MODULE/SIP_Line_List/SIP_Line_List_Entry")
+            assert {n.tag for n in line} == {
+                "ID",
+                "Phone_Number",
+                "Display_Name",
+                "Register_Addr",
+                "Register_Port",
+                "Register_User",
+                "Register_Pswd",
+                "Register_TTL",
+                "Enable_Reg",
+                "Transport",
+            }
+            return
         assert {n.tag for n in root} <= {"Version", "sip", "dsskey", "timePlan", "phone", "ap"}
         for line in root.findall("./sip/line"):
             assert {n.tag for n in line} <= {
@@ -300,8 +322,9 @@ def test_every_servable_profile_bundle_hash_license_sources_and_sparse_effective
     manifest = catalog()
     unsigned = {k: v for k, v in manifest.items() if k != "catalog_revision"}
     assert manifest["catalog_revision"] == sha256(canonical(unsigned)).hexdigest()
-    assert len(manifest["profiles"]) == 202
-    assert len({p["id"] for p in manifest["profiles"]}) == 202
+    assert len(manifest["profiles"]) == 213
+    assert len({p["id"] for p in manifest["profiles"]}) == 213
+    assert sum("source_commit" in p for p in manifest["profiles"]) == 202
     served = 0
     for entry in manifest["profiles"]:
         if entry["status"] == "imported":
@@ -318,13 +341,25 @@ def test_every_servable_profile_bundle_hash_license_sources_and_sparse_effective
             assert z.read("LICENSES/MPL-1.1.txt").startswith(
                 b"                          MOZILLA PUBLIC LICENSE"
             )
-            assert b"Mark J Crane" in z.read("NOTICE")
             provenance = json.loads(z.read("provenance.json"))
-            assert provenance["upstream_commit"] == manifest["upstream"]["commit"]
-            assert provenance["modifications"][0]["date"] == "2026-11-11"
-            for record in provenance["files"]:
-                rel = record["path"].split("/" + entry["id"] + "/", 1)[1]
-                assert sha256(z.read("source/original/" + rel)).hexdigest() == record["sha256"]
+            if "source_commit" in entry:
+                assert b"Mark J Crane" in z.read("NOTICE")
+                assert provenance["upstream_commit"] == manifest["upstream"]["commit"]
+                first_line = provenance.get("source_scope") == "first_sip_line"
+                assert provenance["modifications"][0]["date"] == (
+                    "2026-12-28" if first_line else "2026-11-11"
+                )
+                for record in provenance["files"]:
+                    rel = record["path"].split("/" + entry["id"] + "/", 1)[1]
+                    assert sha256(z.read("source/original/" + rel)).hexdigest() == record["sha256"]
+            else:
+                assert entry["vendor"] == "fanvil" and provenance["model"] == entry["model"]
+                assert b"MPL 1.1" in z.read("NOTICE")
+                assert provenance["evidence"] == entry["capabilities"]["evidence"]
+                assert (
+                    provenance["template_sha256"]
+                    == sha256(z.read("templates/config.jinja2")).hexdigest()
+                )
             templates = {p: z.read(p).decode() for p in z.namelist() if p.startswith("templates/")}
             context = fixture_context()
             if not profile["capabilities"]["key_slots"]:
@@ -335,7 +370,7 @@ def test_every_servable_profile_bundle_hash_license_sources_and_sparse_effective
                 assert "430" in output and "P4" in output
             assert "{$" not in output and "{%" not in output and "{{" not in output
             assert_sparse(profile, output)
-    assert served >= 144
+    assert served >= 164
 
 
 def test_excluded_assets_and_static_key_never_enter_repository_inventory_or_bundles():

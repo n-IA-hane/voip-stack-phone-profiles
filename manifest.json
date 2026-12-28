@@ -7,6 +7,59 @@
   "profiles": [
     {
       "schema_version": 1,
+      "id": "fanvil/h2u",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "h2u",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series/Partner_Configuartion_Guide-Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series.pdf#page=7",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series/Partner_Configuartion_Guide-Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series.pdf#page=27",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series/Partner_Configuartion_Guide-Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series.pdf#page=60",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series/Partner_Configuartion_Guide-Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series.pdf#page=61"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/h2u.zip",
+        "sha256": "ba19bf3ed0ea99db0baebffa91853d4832f8741ea9ec353a224b018935bee65b",
+        "size": 30220
+      }
+    },
+    {
+      "schema_version": 1,
       "id": "fanvil/h2u-v2",
       "vendor": "fanvil",
       "family": "fanvil",
@@ -91,27 +144,372 @@
     },
     {
       "schema_version": 1,
+      "id": "fanvil/h3",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "h3",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-ISPEC/PartnerConfigGuide_Fanvil_ISPEC_Series.pdf#page=7",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-ISPEC/PartnerConfigGuide_Fanvil_ISPEC_Series.pdf#page=20",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-ISPEC/PartnerConfigGuide_Fanvil_ISPEC_Series.pdf#page=50",
+          "https://www.fanvil.com/upload/files/20220908/14236fj0z8.pdf#page=7",
+          "https://download.fanvil.com/HowTo/FAQ_cn/%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E4%BF%AE%E6%94%B9.pdf#page=4"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/h3.zip",
+        "sha256": "2e69bf1c3b58afa205bab07f5c4e0d5583587889b6f4b8cb2fb277b1d12bf660",
+        "size": 29716
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "fanvil/h3w",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "h3w",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series/Partner_Configuartion_Guide-Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series.pdf#page=7",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series/Partner_Configuartion_Guide-Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series.pdf#page=27",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series/Partner_Configuartion_Guide-Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series.pdf#page=60",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series/Partner_Configuartion_Guide-Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series.pdf#page=61"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/h3w.zip",
+        "sha256": "94b8fa9313f9603822cb3218d0571521016d76b4186536ffe09a82e15b192e21",
+        "size": 30220
+      }
+    },
+    {
+      "schema_version": 1,
       "id": "fanvil/h5",
       "vendor": "fanvil",
       "family": "fanvil",
       "model": "h5",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "Fanvil sparse XML account mapping unavailable"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/fanvil/h5.zip",
+        "sha256": "c05366c3ce0d845e4c2ad6eb05ad208eb8b736e2f23918c6d1dfcc78eaf5af15",
+        "size": 77526
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "fanvil/h5w",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "h5w",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series/Partner_Configuartion_Guide-Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series.pdf#page=7",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series/Partner_Configuartion_Guide-Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series.pdf#page=27",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series/Partner_Configuartion_Guide-Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series.pdf#page=60",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series/Partner_Configuartion_Guide-Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series.pdf#page=61"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/h5w.zip",
+        "sha256": "9142c6f381357c3420381dff81dd2bea00774424a53fb6492a976f4334a8fb2d",
+        "size": 30220
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "fanvil/h6w",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "h6w",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series/Partner_Configuartion_Guide-Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series.pdf#page=7",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series/Partner_Configuartion_Guide-Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series.pdf#page=27",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series/Partner_Configuartion_Guide-Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series.pdf#page=60",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series/Partner_Configuartion_Guide-Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series.pdf#page=61"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/h6w.zip",
+        "sha256": "6a1a4ea744ed97bc7c4083231d6cd019bb589115e07f25e755a88c007663c18f",
+        "size": 30220
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "fanvil/i12",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "i12",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-ISPEC/PartnerConfigGuide_Fanvil_ISPEC_Series.pdf#page=7",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-ISPEC/PartnerConfigGuide_Fanvil_ISPEC_Series.pdf#page=20",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-ISPEC/PartnerConfigGuide_Fanvil_ISPEC_Series.pdf#page=50",
+          "https://www.fanvil.com/upload/files/20220908/14236fj0z8.pdf#page=7",
+          "https://download.fanvil.com/HowTo/FAQ_cn/%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E4%BF%AE%E6%94%B9.pdf#page=4"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/i12.zip",
+        "sha256": "1704e9090258214574aa7d4d7531464abd351f1adbb9a87eadcfcdc61bdb8ccc",
+        "size": 29719
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "fanvil/i20s",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "i20s",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-ISPEC/PartnerConfigGuide_Fanvil_ISPEC_Series.pdf#page=7",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-ISPEC/PartnerConfigGuide_Fanvil_ISPEC_Series.pdf#page=20",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-ISPEC/PartnerConfigGuide_Fanvil_ISPEC_Series.pdf#page=50",
+          "https://www.fanvil.com/upload/files/20220908/14236fj0z8.pdf#page=7",
+          "https://download.fanvil.com/HowTo/FAQ_cn/%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E4%BF%AE%E6%94%B9.pdf#page=4"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/i20s.zip",
+        "sha256": "19073bedee3c321c8a91579e1d3d99eea95b0564a2c77b1cbfe0e7d774ad683b",
+        "size": 29722
+      }
     },
     {
       "schema_version": 1,
@@ -119,23 +517,47 @@
       "vendor": "fanvil",
       "family": "fanvil",
       "model": "i30",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "Fanvil sparse XML account mapping unavailable"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/fanvil/i30.zip",
+        "sha256": "534d607e44042b018eccd4d56a42eb0d81a98012b19d593eeeb38595fea23415",
+        "size": 72491
+      }
     },
     {
       "schema_version": 1,
@@ -559,6 +981,59 @@
     },
     {
       "schema_version": 1,
+      "id": "fanvil/v66",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "v66",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series/Partner_Configuartion_Guide-Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series.pdf#page=7",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series/Partner_Configuartion_Guide-Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series.pdf#page=27",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series/Partner_Configuartion_Guide-Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series.pdf#page=60",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series/Partner_Configuartion_Guide-Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series.pdf#page=61"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/v66.zip",
+        "sha256": "5e1b0f1416a4df2ee678b7e8db67ce6f34af024156212bc192190aff781e54ef",
+        "size": 30220
+      }
+    },
+    {
+      "schema_version": 1,
       "id": "fanvil/v67",
       "vendor": "fanvil",
       "family": "fanvil",
@@ -647,23 +1122,52 @@
       "vendor": "fanvil",
       "family": "fanvil",
       "model": "w611w",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "directive append"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        },
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/fanvil/w611w.zip",
+        "sha256": "28543f3bc8c55775436fd51fd8d5401ab9812d12f50586ee46f943f59d8c70f1",
+        "size": 213864
+      }
     },
     {
       "schema_version": 1,
@@ -915,6 +1419,60 @@
         "path": "bundles/fanvil/x1sp.zip",
         "sha256": "89484337da836f3c08bbd35ae382302602736a345cba1065802cebf62f021ddb",
         "size": 208655
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "fanvil/x2",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "x2",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-ISPEC/PartnerConfigGuide_Fanvil_ISPEC_Series.pdf#page=7",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-ISPEC/PartnerConfigGuide_Fanvil_ISPEC_Series.pdf#page=20",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-ISPEC/PartnerConfigGuide_Fanvil_ISPEC_Series.pdf#page=50",
+          "https://www.fanvil.com/upload/files/20220908/14236fj0z8.pdf#page=7",
+          "https://download.fanvil.com/HowTo/FAQ_cn/%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E4%BF%AE%E6%94%B9.pdf#page=4"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/x2.zip",
+        "sha256": "58235ef55f1f96a01d85482361c5afe8e6351a6e2ea6aace0d6e903e268b4c2e",
+        "size": 29716
       }
     },
     {
@@ -2530,27 +3088,104 @@
     },
     {
       "schema_version": 1,
+      "id": "fanvil/x210i",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "x210i",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series/Partner_Configuartion_Guide-Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series.pdf#page=7",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series/Partner_Configuartion_Guide-Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series.pdf#page=27",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series/Partner_Configuartion_Guide-Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series.pdf#page=60",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series/Partner_Configuartion_Guide-Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series.pdf#page=61"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/x210i.zip",
+        "sha256": "8ebf0e78ccb15ecba8bf7354c13277260688da25b1f2d09639156a399bd8c1d5",
+        "size": 30226
+      }
+    },
+    {
+      "schema_version": 1,
       "id": "fanvil/x2p",
       "vendor": "fanvil",
       "family": "fanvil",
       "model": "x2p",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "Fanvil sparse XML account mapping unavailable"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/fanvil/x2p.zip",
+        "sha256": "5276021369cbc0c7feeda8e08ef18247834d946c72ebe3a4ad188e587f46bab7",
+        "size": 74653
+      }
     },
     {
       "schema_version": 1,
@@ -2558,23 +3193,101 @@
       "vendor": "fanvil",
       "family": "fanvil",
       "model": "x3g",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "Fanvil sparse XML account mapping unavailable"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/fanvil/x3g.zip",
+        "sha256": "65e958b8299470332893694d2046fed9a1e96a1c1c1eec435e19e14940162285",
+        "size": 74863
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "fanvil/x3s",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "x3s",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-ISPEC/PartnerConfigGuide_Fanvil_ISPEC_Series.pdf#page=7",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-ISPEC/PartnerConfigGuide_Fanvil_ISPEC_Series.pdf#page=20",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-ISPEC/PartnerConfigGuide_Fanvil_ISPEC_Series.pdf#page=50",
+          "https://www.fanvil.com/upload/files/20220908/14236fj0z8.pdf#page=7",
+          "https://download.fanvil.com/HowTo/FAQ_cn/%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E4%BF%AE%E6%94%B9.pdf#page=4"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/x3s.zip",
+        "sha256": "a6bfa5bd9b3baf9fd0a64daec15156b737a886566b1ebdbfe7c62eb5b51323c2",
+        "size": 29719
+      }
     },
     {
       "schema_version": 1,
@@ -2666,23 +3379,47 @@
       "vendor": "fanvil",
       "family": "fanvil",
       "model": "x3sp",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "Fanvil sparse XML account mapping unavailable"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/fanvil/x3sp.zip",
+        "sha256": "4f2f1c1f4599a9af49b9d9fc6ccba2aa6e1993f70ff701a722ecfd1fe1c42d49",
+        "size": 75391
+      }
     },
     {
       "schema_version": 1,
@@ -2994,23 +3731,47 @@
       "vendor": "fanvil",
       "family": "fanvil",
       "model": "x4",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "orphan else"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/fanvil/x4.zip",
+        "sha256": "1ae7a2f5c9bc07120ef95137062eef1e0b6c272128610220478fe8597819190b",
+        "size": 83351
+      }
     },
     {
       "schema_version": 1,
@@ -3018,23 +3779,47 @@
       "vendor": "fanvil",
       "family": "fanvil",
       "model": "x4g",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "orphan else"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/fanvil/x4g.zip",
+        "sha256": "63f9c12d56e6b742aec9371aa7ee551ba9c8dbc80e9f3f9d1efc4490d21be299",
+        "size": 83355
+      }
     },
     {
       "schema_version": 1,
@@ -10458,23 +11243,47 @@
       "vendor": "fanvil",
       "family": "fanvil",
       "model": "x7c",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "unsupported expression suffix '='"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/fanvil/x7c.zip",
+        "sha256": "144035d653a8caceca9db1aeb43504f574b066155eb2e8cc36a0570fd304b530",
+        "size": 254385
+      }
     },
     {
       "schema_version": 1,
@@ -30785,5 +31594,5 @@
       }
     }
   ],
-  "catalog_revision": "0fd95eadb3f0b6d5332e17ac9198d45413a8980e0c69f369950289e378d25d8f"
+  "catalog_revision": "7642d1e10e7fd6aa91b4cda1546adccff7824d3bb716dca78c4e9b4292ca73bc"
 }

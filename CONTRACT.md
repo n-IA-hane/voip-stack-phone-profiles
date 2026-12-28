@@ -8,13 +8,16 @@ downloads or executes FusionPBX, PHP, Smarty, or Python from a bundle.
 `catalog_revision` is SHA256 of canonical UTF-8 JSON (sorted keys, compact
 separators, ensure_ascii=false), excluding `catalog_revision` itself.
 
-Each manifest profile has `id`, `vendor`, `family`, `model`, `status`, source
-commit and qualification. Only `software_validated` has a `bundle` descriptor
+Each manifest profile has `id`, `vendor`, `family`, `model`, `status` and
+qualification. FusionPBX imports identify the pinned `source_commit`.
+Profiles based on published device specifications identify the model-specific
+references in `capabilities.evidence`. Only `software_validated` has a `bundle` descriptor
 with repository-relative `path`, SHA256 and compressed byte `size`. `imported`
 profiles carry a reason and are not servable.
 
-Each ZIP contains `profile.json`, `templates/*.jinja2`, `source/`,
-`provenance.json`, `NOTICE` and `LICENSES/MPL-1.1.txt`. Only an `outputs` entry
+Each ZIP contains `profile.json`, `templates/*.jinja2`, `provenance.json`,
+`NOTICE` and `LICENSES/MPL-1.1.txt`. Imported profiles also include the
+upstream files under `source/`. Only an `outputs` entry
 can be served to a phone. `source/` is provenance, never a provisioning route.
 Templates use standard Jinja2, no downloaded helpers. Use a restricted
 DictLoader, SandboxedEnvironment, StrictUndefined, XML autoescape for XML,
@@ -112,6 +115,42 @@ T85W, T87W, T88V and T88W expose the first account and the first line key.
 All use the MAC-specific CFG file. T44W and T48U map the first registrar port
 to `sip_server_port` as in the pinned sources. These profiles have no
 hardware qualification or automatic application command.
+
+## Fanvil first-line formats
+
+The following profiles configure one identity on SIP1. They omit all other
+lines, key assignments, provisioning timers, firmware, network settings and
+administrator options. An unassigned device receives no line settings.
+No profile in this table enables automatic application, line removal or
+key retirement. Each uses the MAC-specific `{mac}.cfg` filename. W611W also
+retains its upstream `{mac}.xml` filename with the same XML content.
+
+| Models | File contents | Evidence |
+| --- | --- | --- |
+| H5, i30, X2P, X3G, X3SP, X4, X4G | XML `VOIP_CONFIG_FILE` version 2.0002 | Per-model [retained sources](upstream/fusionpbx/fanvil) |
+| W611W, X7C | XML `sysConf` version 2.0000000000 | Per-model [retained sources](upstream/fusionpbx/fanvil) |
+| H2U, H3W, H5W, H6W, V66, X210i | XML `VOIP_CONFIG_FILE` version 2.0002 | [Fanvil X-H partner guide](https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series/Partner_Configuartion_Guide-Fanvil-X-H-MiddleJ-EVVSXSXTXUXW-XV-Series.pdf), pages 7, 27 and 60 to 62 |
+| H3, i12, i20S, X2, X3S | Fanvil text version 2.0002 | [Fanvil ISPEC partner guide](https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Fanvil/Fanvil-ISPEC/PartnerConfigGuide_Fanvil_ISPEC_Series.pdf), pages 7, 20 and 50 |
+
+UDP and TCP use codes 0 and 1. TLS uses 2 in version 2.0002 and 3 in the
+two `sysConf` sources. For normal installations use the same SIP and
+authentication username. The i30 source uses the authentication ID for
+both names and W611W uses the SIP user ID for both.
+
+The [Fanvil Auto Provision guide](https://www.fanvil.com/upload/files/20220908/14236fj0z8.pdf#page=7)
+and [Fanvil configuration example](https://download.fanvil.com/HowTo/FAQ_cn/%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E4%BF%AE%E6%94%B9.pdf#page=4)
+specify the text framing. The header occupies 62 characters plus CRLF.
+The SIP section and its line-list marker precede fixed-width field names.
+Tests check the exact bytes, all three transports and the end marker.
+
+For the nine retained models, the compiler extracts the whole first SIP
+line and includes its conversion as `source/first-line.jinja2` alongside
+the original source. A failure to convert unrelated settings in the complete
+file remains visible in the conversion report. For the other eleven, each
+bundle identifies the exact model and guide pages in `provenance.json`.
+Only the template and technical references are included. These are software
+checks. No delivery test or device readback is claimed for these profiles.
+Versioned names such as X210i-V2 and V66 Pro need their own evidence.
 
 ## Optional clock mapping
 

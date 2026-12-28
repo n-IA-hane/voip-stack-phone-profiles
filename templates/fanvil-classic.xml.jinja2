@@ -1,0 +1,22 @@
+{# SPDX-License-Identifier: MPL-1.1
+2026-12-28: Fanvil 2.0002 first SIP line. See provenance.json for the applicable sources.
+-#}
+<?xml version="1.0" encoding="UTF-8"?>
+<VOIP_CONFIG_FILE>
+<version>2.0002</version>
+{% for line in lines %}
+<SIP_CONFIG_MODULE><SIP_Line_List><SIP_Line_List_Entry>
+<ID>SIP1</ID>
+<Phone_Number>{{ line.username }}</Phone_Number>
+<Display_Name>{{ line.display_name or physical.name }}</Display_Name>
+<Register_Addr>{{ line.server }}</Register_Addr>
+<Register_Port>{{ line.port }}</Register_Port>
+<Register_User>{{ line.auth_username or line.username }}</Register_User>
+<Register_Pswd>{{ line.password }}</Register_Pswd>
+<Register_TTL>{{ line.expires or 3600 }}</Register_TTL>
+<Enable_Reg>1</Enable_Reg>
+<Transport>{{ {'udp':0,'tcp':1,'tls':2}[line.transport] }}</Transport>
+{% if line.outbound_proxy %}<Proxy_Addr>{{ line.outbound_proxy }}</Proxy_Addr>{% endif %}
+</SIP_Line_List_Entry></SIP_Line_List></SIP_CONFIG_MODULE>
+{% endfor %}
+</VOIP_CONFIG_FILE>
