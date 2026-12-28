@@ -58,7 +58,7 @@ def test_compare_every_model_variant_with_the_local_catalog():
     rows = list(coverage(read_inventory(), catalog()["profiles"]))
     index = {(device.vendor, variant): (state, profile) for device, variant, state, profile in rows}
     assert len(index) == len(rows) == 481
-    assert Counter(row[2] for row in rows) == {"installable": 164, "missing": 317}
+    assert Counter(row[2] for row in rows) == {"installable": 207, "missing": 274}
     grandstream = [status for row, _, status, _ in rows if row.vendor == "Grandstream"]
     assert grandstream == ["installable"] * 51
     assert index["Yealink", "VP59"] == ("installable", "yealink/vp59")
@@ -67,23 +67,28 @@ def test_compare_every_model_variant_with_the_local_catalog():
         row: {index[row.vendor, model][0] for model in row.variants()} for row in read_inventory()
     }
     assert len(by_row) == 462
-    assert sum(states == {"installable"} for states in by_row.values()) == 157
+    assert sum(states == {"installable"} for states in by_row.values()) == 199
     assert {
         row.variants()[0]
         for row, states in by_row.items()
         if "installable" in states and len(states) > 1
-    } == {"W60B", "W70B"}
+    } == {"W60B", "W70B", "D892"}
     assert index["Fanvil", "X1S"] == ("installable", "fanvil/x1s")
     assert index["Fanvil", "X1SP"] == ("installable", "fanvil/x1sp")
     assert index["Fanvil", "X3SP"] == ("installable", "fanvil/x3sp")
     assert index["Fanvil", "V66"] == ("installable", "fanvil/v66")
     assert index["Fanvil", "V66 Pro"] == ("missing", "")
     assert index["Fanvil", "X3SP Lite"] == ("missing", "")
-    assert index["Yealink", "SIP-T21P_E2"] == ("missing", "")
-    assert index["Yealink", "SIP-T19P_E2"] == ("missing", "")
+    assert index["Yealink", "SIP-T21P_E2"] == ("installable", "yealink/t21p-e2")
+    assert index["Yealink", "SIP-T19P_E2"] == ("installable", "yealink/t19p-e2")
     assert index["Yealink", "SIP-T20P"] == ("installable", "yealink/t20p")
     assert index["Yealink", "W70B"] == ("installable", "yealink/w70b")
     assert index["Yealink", "W76P"] == ("missing", "")
+    assert index["Snom", "D892"] == ("installable", "snom/D892")
+    assert index["Snom", "D892M"] == ("missing", "")
+    assert index["Gigaset", "Maxwell 3 PRO"] == ("installable", "gigaset/maxwell-3-pro")
+    assert index["Fanvil", "V62G"] == ("installable", "fanvil/v62g")
+    assert index["Fanvil", "V62G-V3"] == ("missing", "")
     assert index["Snom", "D720"] == ("missing", "")
     assert index["Snom", "PA1+"] == ("installable", "snom/PA1plus")
     assert index["Snom", "D715"] == ("installable", "snom/D715")

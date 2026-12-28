@@ -18,7 +18,7 @@ from pathlib import Path
 
 from jinja2 import Environment, StrictUndefined, TemplateSyntaxError
 
-from . import fanvil, grandstream
+from . import desks, fanvil, gigaset, grandstream
 from .render import render
 from .smarty import UnsupportedSmarty, compile_template
 
@@ -279,7 +279,7 @@ def projection(vendor: str, model: str, source: str, related: str = "") -> tuple
             required.extend("account.1." + field for field in _YEALINK_FLAT_FIELDS.values())
         else:
             required.append(".sip_server.")
-        if not all(x in source for x in required):
+        if model not in desks.YEALINK and not all(x in source for x in required):
             raise UnsupportedSmarty("Yealink sparse account mapping unavailable")
         name = "yealink.cfg.jinja2"
         text = (ROOT / "templates" / name).read_text()
@@ -317,6 +317,9 @@ def projection(vendor: str, model: str, source: str, related: str = "") -> tuple
         if not all(field in source for field in required):
             raise UnsupportedSmarty("M100 KLE SIP account mapping incomplete")
         text = (ROOT / "templates/snom-m100.xml.jinja2").read_text()
+    elif vendor == "snom" and model in desks.SNOM:
+        text = (ROOT / "templates/snom-identity.xml.jinja2").read_text()
+        functions.append("provision")
     elif vendor == "snom":
         if not all(x in source for x in ("<user_name", "<user_pass", "<user_host")):
             raise UnsupportedSmarty("Snom sparse identity mapping unavailable")
@@ -348,6 +351,8 @@ def projection(vendor: str, model: str, source: str, related: str = "") -> tuple
         keys = not identity_only and "<fkey " in source
         if keys:
             functions.extend(FUNCTIONS)
+    elif vendor == "gigaset" and model in gigaset.MODELS:
+        text = (ROOT / "templates/gigaset-maxwell.xml.jinja2").read_text()
     elif vendor == "grandstream" and model in grandstream.MODELS:
         _, layout = grandstream.MODELS[model]
         text = (ROOT / "templates/grandstream-first-line.xml.jinja2").read_text()
@@ -547,7 +552,7 @@ def projection(vendor: str, model: str, source: str, related: str = "") -> tuple
                 "Local X3U Pro 2.12.20 DSS value input maxlength=31, 2026-11-11",
             ],
         )
-    cfg = vendor == "yealink" or (vendor == "fanvil" and model in fanvil.ISPEC)
+    cfg = vendor == "yealink" or (vendor == "fanvil" and model in fanvil.TEXT)
     return text, caps, "cfg" if cfg else "xml"
 
 
@@ -591,7 +596,19 @@ def _grandstream_delivery(profile: dict) -> None:
 def _documented_phone(vendor: str, model: str, license_text: bytes) -> dict:
     """Package a guide-based first-line template without inventing a FusionPBX source."""
     template, caps, fmt = projection(vendor, model, "")
-    filename = "{mac}.xml" if vendor == "grandstream" else "{mac}.cfg"
+    filename = "{mac}.xml" if vendor in {"gigaset", "grandstream", "snom"} else "{mac}.cfg"
+    if vendor in {"snom", "yealink"}:
+        caps.update(
+            capability_basis="vendor_documentation", evidence=desks.references(vendor, model)
+        )
+    if vendor == "gigaset":
+        caps.update(
+            capability_basis="vendor_documentation",
+            evidence=gigaset.evidence(model),
+            accept_uppercase_mac=True,
+        )
+    if vendor in {"snom", "gigaset"}:
+        caps["delivery"] = dict.fromkeys(("manual", "dhcp", "pnp"), filename)
     profile = {
         "schema_version": 1,
         "id": f"{vendor}/{model}",
@@ -599,7 +616,8 @@ def _documented_phone(vendor: str, model: str, license_text: bytes) -> dict:
         "family": vendor,
         "model": model,
         "capabilities": caps,
-        "managed_sections": ["sip_accounts"],
+        "managed_sections": ["sip_accounts"]
+        + (["provision"] if "provision" in caps["functions"] else []),
         "outputs": [{"path": filename, "template": "templates/config.jinja2", "format": fmt}],
         "qualification": {"physical": False, "partial_merge": "not_physically_verified"},
         "merge_verification": "not_physically_verified",
@@ -1050,10 +1068,16 @@ def build() -> dict:
             profile["reason"] = str(exc)[:180]
             profile.pop("bundle", None)
         profiles.append(profile)
-    for model in sorted(fanvil.DOCUMENTED):
-        if (UPSTREAM / "fanvil" / model).exists():
-            raise ValueError(f"Review the new model-specific Fanvil source for {model}")
-        profiles.append(_documented_phone("fanvil", model, license_text))
+    for vendor, models in (
+        ("fanvil", fanvil.DOCUMENTED),
+        ("yealink", desks.YEALINK),
+        ("snom", desks.SNOM),
+        ("gigaset", gigaset.MODELS),
+    ):
+        for model in sorted(models):
+            if (UPSTREAM / vendor / model).exists():
+                raise ValueError(f"Review the new model-specific source for {vendor}/{model}")
+            profiles.append(_documented_phone(vendor, model, license_text))
     # Some upstream entries are a single family marker rather than a model
     # directory containing a MAC template. Only a built profile claims an ID.
     imported = {row["model"] for row in profiles if row["vendor"] == "grandstream"}

@@ -218,9 +218,9 @@ def render(
         if output["format"] == "xml":
             ET.fromstring(data)
         elif output["format"] == "cfg" and profile["vendor"] == "fanvil":
-            from .fanvil import validate_ispec
+            from .fanvil import validate_text
 
-            validate_ispec(data, bool(c["lines"]))
+            validate_text(data, bool(c["lines"]), profile["model"])
         elif output["format"] == "cfg":
             for line in data.decode().splitlines():
                 if line.strip() and not line.lstrip().startswith(("#", ";")) and "=" not in line:

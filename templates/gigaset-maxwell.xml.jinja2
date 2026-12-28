@@ -1,0 +1,23 @@
+{# SPDX-License-Identifier: MPL-1.1
+SIP.TransportProtocol applies to every SIP account on the phone.
+Only account zero receives registration settings. Preserve the default account.
+-#}
+<?xml version="1.0" encoding="UTF-8"?>
+<provisioning version="1.1">
+  <nvm>
+{% for line in lines %}
+    <param name="SIP.TransportProtocol" value="{{ {'udp':1,'tcp':2}[line.transport] }}"/>
+    <param name="SIP.Account.0.Active" value="1"/>
+    <param name="SIP.Account.0.AccountName" value="{{ line.username }}"/>
+    <param name="SIP.Account.0.Username" value="{{ line.username }}"/>
+    <param name="SIP.Account.0.AuthName" value="{{ line.auth_username or line.username }}"/>
+    <param name="SIP.Account.0.AuthPassword" value="{{ line.password }}"/>
+    <param name="SIP.Account.0.DisplayName" value="{{ line.display_name or physical.name }}"/>
+    <param name="SIP.Account.0.Domain" value="{{ line.server }}"/>
+    <param name="SIP.Account.0.ProxyServer.Address" value="{{ line.server }}"/>
+    <param name="SIP.Account.0.ProxyServer.Port" value="{{ line.port }}"/>
+    <param name="SIP.Account.0.RegistrationServer.Address" value="{{ line.server }}"/>
+    <param name="SIP.Account.0.RegistrationServer.Port" value="{{ line.port }}"/>
+{% endfor %}
+  </nvm>
+</provisioning>

@@ -109,13 +109,46 @@ The one-identity profile leaves all keys and their labels untouched.
 
 Yealink T19P, T20P, T22P, T26P and T28P expose a single account through
 `sip_server_host`, `sip_server_port`, `transport` and `expires`. This covers
-the original models only. E2 revisions need their own mapping.
+the original models only. The E2 profiles below use indexed settings.
 Yealink AX83H and AX86R also expose a single account. CP920, CP925, CP960, CP965,
 T31W, T34W, T44W, T48U, T54W, T58V, T58W, T73U, T73W, T74U, T74W, T77U,
 T85W, T87W, T88V and T88W expose the first account and the first line key.
 All use the MAC-specific CFG file. T44W and T48U map the first registrar port
 to `sip_server_port` as in the pinned sources. These profiles have no
 hardware qualification or automatic application command.
+
+Nine additional [Snom profiles](phone_profiles/desks.py) use the same
+one-identity XML fields with a MAC-specific XML filename. The covered
+devices are D140, D150, D335, D710, D713, D810, D892, D895 and SP800.
+D892M has no independent mapping. These profiles leave keys and automatic
+refresh settings unchanged.
+
+The [Yealink model references](phone_profiles/desks.py) cover T19P E2,
+T21 E2, T21P E2, T30, T30P, T31, T31P, T33P, T41U, T44U and CP935W in
+SIP mode. Their MAC-specific CFG uses the indexed server settings under
+`account.1.sip_server.1` for address, port, transport and expiry.
+It leaves line keys alone. An ambiguous T58 hostname still requires the
+operator to select the correct phone.
+
+## Gigaset Maxwell desks
+
+Maxwell Basic PRO, Maxwell 2 PRO, Maxwell 3 PRO and Maxwell 4 PRO use
+`{mac}.xml` with SIP account zero. **The transport setting affects every
+line on the phone.** Choose UDP or TCP only if that transport is suitable
+for the whole desk. TLS is rejected. No default line or other account is
+assigned. The [model references](phone_profiles/gigaset.py) apply only
+to those four desks. DECT bases use a different provisioning procedure.
+
+## X3U Pro caller display
+
+A provisioned LDAP directory enables search for incoming and outgoing
+numbers. Firmware 2.12.20 requested `thumbnailPhoto` during ringing and
+received the matching name and a 256 by 256 JPEG. The phone did not
+display the image. Its LDAP reader checks a separate product capability
+for contact images, disabled in the default configuration examined.
+The [phone manual](https://www.fanvil.com/upload/files/20220518/134146j8vz.pdf#page=114)
+documents directory lookup. No supported provisioning switch for that
+capability was found. This profile leaves product settings untouched.
 
 ## Fanvil first-line formats
 
@@ -142,13 +175,21 @@ The [Fanvil Auto Provision guide](https://www.fanvil.com/upload/files/20220908/1
 and [Fanvil configuration example](https://download.fanvil.com/HowTo/FAQ_cn/%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E4%BF%AE%E6%94%B9.pdf#page=4)
 specify the text framing. The header occupies 62 characters plus CRLF.
 The SIP section and its line-list marker precede fixed-width field names.
+
+The [model-specific text profiles](phone_profiles/fanvil.py) also cover
+V50G, V61G, V61W, V62G, V62W, W610W, W620W, X301, X301G, X301W, X303,
+X303G, X303W, i60, i61, i62, i63, i64 and X3SG Pro. X3SG Pro uses version
+2.0002 with 19-byte fields. The others use version 2.0000000000 with
+24-byte fields. These 19 profiles use transport values 0, 1 and 3.
+The i6x header follows the 64-byte Fanvil rule including CRLF. Physical
+acceptance remains unverified.
 Tests check the exact bytes, all three transports and the end marker.
 
 For the nine retained models, the compiler extracts the whole first SIP
 line and includes its conversion as `source/first-line.jinja2` alongside
 the original source. A failure to convert unrelated settings in the complete
-file remains visible in the conversion report. For the other eleven, each
-bundle identifies the exact model and guide pages in `provenance.json`.
+file remains visible in the conversion report. For the other 30, each
+bundle identifies the exact model and field references in `provenance.json`.
 Only the template and technical references are included. These are software
 checks. No delivery test or device readback is claimed for these profiles.
 Versioned names such as X210i-V2 and V66 Pro need their own evidence.

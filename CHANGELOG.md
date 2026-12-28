@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Set up the first line on 43 more desk phones and intercoms. The
+  [reference table](README.md#sip-plug-and-play-coverage) distinguishes
+  exact profiles from remaining variants. On Gigaset Maxwell desks,
+  check the phone-wide SIP transport before applying the profile.
+- Document the Fanvil X3U Pro display limitation observed on 2.12.20.
+  A successful LDAP photo response did not produce a picture on the screen.
+
 - Enable incoming and outgoing directory lookup on the Fanvil X3U Pro
   when this profile supplies the phone's LDAP server. The phone can request
   a contact thumbnail independently of the optional SIP icon link.

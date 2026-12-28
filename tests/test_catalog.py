@@ -228,7 +228,8 @@ def assert_sparse(profile, output):
     if vendor == "fanvil" and profile["outputs"][0]["format"] == "cfg":
         rows = output.splitlines()
         assert rows[1:3] == ["<SIP CONFIG MODULE>", "--SIP Line List--  :"]
-        assert all(row.startswith("SIP1 ") and row[19] == ":" for row in rows[3:-1])
+        width = 19 if profile["model"] in {"h3", "i12", "i20s", "x2", "x3s", "x3sg-pro"} else 24
+        assert all(row.startswith("SIP1 ") and row[width] == ":" for row in rows[3:-1])
         assert rows[-1] == "<<END OF FILE>>"
         return
     if vendor == "yealink":
@@ -319,11 +320,22 @@ def assert_sparse(profile, output):
             "setting_server",
             "settings_refresh_timer",
         }
-        if profile["model"].startswith(("D", "PA")):
+        if profile["model"].startswith(("D", "PA", "SP")):
             allowed.add("user_outbound")
         assert {n.tag for n in root.find("phone-settings")} <= allowed
         assert {n.tag for n in root} <= {"phone-settings", "functionKeys"}
         assert all(n.tag == "fkey" for n in root.findall("./functionKeys/*"))
+    elif vendor == "gigaset":
+        assert root.tag == "provisioning"
+        assert [node.tag for node in root] == ["nvm"]
+        assert all(
+            node.tag == "param"
+            and (
+                node.get("name") == "SIP.TransportProtocol"
+                or node.get("name").startswith("SIP.Account.0.")
+            )
+            for node in root.find("nvm")
+        )
     else:
         for node in root.find("config"):
             if node.tag == "item":
@@ -355,8 +367,8 @@ def test_every_servable_profile_bundle_hash_license_sources_and_sparse_effective
     manifest = catalog()
     unsigned = {k: v for k, v in manifest.items() if k != "catalog_revision"}
     assert manifest["catalog_revision"] == sha256(canonical(unsigned)).hexdigest()
-    assert len(manifest["profiles"]) == 282
-    assert len({p["id"] for p in manifest["profiles"]}) == 282
+    assert len(manifest["profiles"]) == 325
+    assert len({p["id"] for p in manifest["profiles"]}) == 325
     assert sum("source_commit" in p for p in manifest["profiles"]) == 202
     served = 0
     for entry in manifest["profiles"]:
@@ -390,7 +402,7 @@ def test_every_servable_profile_bundle_hash_license_sources_and_sparse_effective
                     assert sha256(z.read("source/original/" + rel)).hexdigest() == record["sha256"]
             else:
                 assert (
-                    entry["vendor"] in {"fanvil", "grandstream"}
+                    entry["vendor"] in {"fanvil", "grandstream", "gigaset", "yealink", "snom"}
                     and provenance["model"] == entry["model"]
                 )
                 assert b"MPL 1.1" in z.read("NOTICE")
@@ -409,7 +421,7 @@ def test_every_servable_profile_bundle_hash_license_sources_and_sparse_effective
                 assert "430" in output and "P4" in output
             assert "{$" not in output and "{%" not in output and "{{" not in output
             assert_sparse(profile, output)
-    assert served >= 263
+    assert served == 306
 
 
 def test_excluded_assets_and_static_key_never_enter_repository_inventory_or_bundles():

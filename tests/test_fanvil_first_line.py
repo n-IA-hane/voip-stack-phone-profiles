@@ -10,7 +10,13 @@ import pytest
 from test_catalog import catalog, load_bundle, original_fragment
 
 from phone_profiles.build import ROOT, UPSTREAM, fixture_context
-from phone_profiles.fanvil import first_line_source, validate_ispec
+from phone_profiles.fanvil import (
+    first_line_source,
+    specifications,
+    template,
+    validate_ispec,
+    validate_text,
+)
 from phone_profiles.render import render
 from phone_profiles.smarty import UnsupportedSmarty
 
@@ -18,7 +24,24 @@ ISPEC = {"h3", "i12", "i20s", "x2", "x3s"}
 XH = {"h2u", "h3w", "h5w", "h6w", "v66", "x210i"}
 LEGACY = {"h5", "i30", "x2p", "x3g", "x3sp", "x4", "x4g"}
 MODERN = {"x7c", "w611w"}
-MODELS = sorted(ISPEC | XH | LEGACY | MODERN)
+DOORS = {"i60", "i61", "i62", "i63", "i64"}
+WIDE = DOORS | {
+    "v50g",
+    "v61g",
+    "v61w",
+    "v62g",
+    "v62w",
+    "w610w",
+    "w620w",
+    "x301",
+    "x301g",
+    "x301w",
+    "x303",
+    "x303g",
+    "x303w",
+}
+PARTNER = WIDE | {"x3sg-pro"}
+MODELS = sorted(ISPEC | XH | LEGACY | MODERN | PARTNER)
 
 
 def test_guide_models_have_their_own_evidence_and_no_fake_upstream():
@@ -27,11 +50,31 @@ def test_guide_models_have_their_own_evidence_and_no_fake_upstream():
         for p in catalog()["profiles"]
         if p["vendor"] == "fanvil" and "source_commit" not in p
     }
-    assert set(extra) == ISPEC | XH
+    assert set(extra) == ISPEC | XH | PARTNER
     for model, item in extra.items():
         sources = item["capabilities"]["evidence"]
         assert item["capabilities"]["capability_basis"] == "vendor_documentation"
         assert all(url.startswith("https://") for url in sources)
+        if model in PARTNER:
+            scope = {
+                "v61g": "V61",
+                "v61w": "V61",
+                "v62g": "V62",
+                "v62w": "V62",
+                "x301g": "X301",
+                "x301w": "X301",
+                "x303g": "X303",
+                "x303w": "X303",
+            }.get(model, model if model in DOORS else model.upper())
+            expected = "i6x" if model in DOORS else "X3" if model == "x3sg-pro" else "X5"
+            assert "fanvil.com/" in sources[0] and sources[0].endswith("#page=8")
+            assert f"/scopes/fanvil-{scope}.ini#" in sources[1]
+            assert f"/templates/fanvil-{expected}.tmpl#" in sources[2]
+            assert all(re.search(r"/blob/[a-f0-9]{40}/", ref) for ref in sources[1:3])
+            with zipfile.ZipFile(ROOT / item["bundle"]["path"]) as archive:
+                assert json.loads(archive.read("provenance.json"))["evidence"] == sources
+                assert not any(name.startswith("source/") for name in archive.namelist())
+            continue
         assert sources[0].endswith("#page=7")
         if model in ISPEC:
             assert "Fanvil-ISPEC" in sources[0]
@@ -69,7 +112,7 @@ def test_fanvil_sip1_only(model, transport):
         assert outputs["020000000001.xml"] == data
     else:
         assert len(outputs) == 1
-    code = {"udp": "0", "tcp": "1", "tls": "3" if model in MODERN else "2"}[transport]
+    code = {"udp": "0", "tcp": "1", "tls": "3" if model in MODERN | PARTNER else "2"}[transport]
     wanted = {
         "Phone Number": "operator" if model == "i30" else "fixture480",
         "Display Name": "Test & Café",
@@ -81,12 +124,15 @@ def test_fanvil_sip1_only(model, transport):
         "Enable Reg": "1",
         "Transport": code,
     }
-    if model in ISPEC:
-        assert data[:64] == b"<<VOIP CONFIG FILE>>Version:2.0002" + b" " * 28 + b"\r\n"
+    if model in ISPEC | PARTNER:
+        assert profile["outputs"][0]["format"] == "cfg"
+        version = b"2.0000000000" if model in WIDE else b"2.0002"
+        width = 19 if model in WIDE else 14
+        assert data[:64] == (b"<<VOIP CONFIG FILE>>Version:" + version).ljust(62) + b"\r\n"
         rows = data.decode().split("\r\n")
         assert rows[1:3] == ["<SIP CONFIG MODULE>", "--SIP Line List--  :"]
         assert rows[-2:] == ["<<END OF FILE>>", ""]
-        assert rows[3:-2] == [f"SIP1 {field:<14}:{value}" for field, value in wanted.items()]
+        assert rows[3:-2] == [f"SIP1 {field:<{width}}:{value}" for field, value in wanted.items()]
         return
     root = ET.fromstring(data)
     if model in MODERN:
@@ -167,3 +213,35 @@ def test_unassigned_fanvil_and_unsupported_edits(model):
     if model in ISPEC:
         with pytest.raises(ValueError):
             validate_ispec(data.replace(b"\r\n", b"\n"), False)
+    if model in PARTNER:
+        with pytest.raises(ValueError):
+            validate_text(data.replace(b"\r\n", b"\n"), False, model)
+
+
+@pytest.mark.parametrize("model", ["x301", "i62", "x3sg-pro"])
+def test_text_configuration_rejects_another_layout_or_invalid_line(model):
+    profile, templates = load_bundle("fanvil/" + model)
+    context = fixture_context()
+    context["keys"] = []
+    context["lines"][0].update(transport="tls", outbound_proxy="proxy.invalid:5080")
+    data = render(profile, templates, context)["020000000001.cfg"]
+    width = 19 if model in WIDE else 14
+    assert f"SIP1 {'Proxy Addr':<{width}}:proxy.invalid:5080\r\n".encode() in data
+    with pytest.raises(ValueError):
+        validate_text(data, True, "x301" if model == "x3sg-pro" else "x3sg-pro")
+    for modified in (
+        data.replace(b":3\r\n", b":2\r\n"),
+        data.replace(b"SIP1 Transport", b"SIP2 Transport"),
+        data.replace(b"SIP1 Transport", b"SIP1 Transport "),
+        data.replace(b"SIP1 Register Port", b"SIP1 Register User"),
+    ):
+        with pytest.raises(ValueError):
+            validate_text(modified, True, model)
+
+
+@pytest.mark.parametrize("model", ["x301-v4", "v62g-v3", "x4u-v2", "i60k", "w626w"])
+def test_related_models_do_not_inherit_the_first_line_layout(model):
+    with pytest.raises(ValueError):
+        specifications(model)
+    with pytest.raises(UnsupportedSmarty):
+        template(ROOT, model)

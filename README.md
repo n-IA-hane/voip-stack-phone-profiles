@@ -52,9 +52,9 @@ example, you can configure a T42U shortcut on page 3 without rewriting
 the keys on pages 1 and 2.
 
 The [Fanvil first-line profiles](CONTRACT.md#fanvil-first-line-formats)
-add 20 models with a single SIP identity. Nine use each model's retained
-SIP section. Eleven use published configuration specifications that name
-the exact device. These profiles omit unrelated settings and expose no key
+add 39 models with a single SIP identity. Nine use each model's retained
+SIP section. The remaining 30 have model-specific references in the
+bundle metadata. These profiles omit unrelated settings and expose no key
 management or remote application commands.
 
 The [Grandstream first-line profiles](CONTRACT.md#grandstream-first-line-parameters)
@@ -84,21 +84,24 @@ alone does not establish support for an individual model.
 
 | Vendor | PnP rows | Variants | Installable | Source only | No exact profile |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Yealink | 73 | 80 | 55 | 0 | 25 |
-| Fanvil | 147 | 155 | 42 | 0 | 113 |
+| Yealink | 73 | 80 | 66 | 0 | 14 |
+| Fanvil | 147 | 155 | 61 | 0 | 94 |
 | Grandstream | 51 | 51 | 51 | 0 | 0 |
-| Snom | 41 | 43 | 16 | 0 | 27 |
-| Other 12 vendors | 150 | 152 | 0 | 0 | 152 |
-| **Total** | **462** | **481** | **164** | **0** | **317** |
+| Snom | 41 | 43 | 25 | 0 | 18 |
+| Gigaset | 13 | 15 | 4 | 0 | 11 |
+| Other 11 vendors | 137 | 137 | 0 | 0 | 137 |
+| **Total** | **462** | **481** | **207** | **0** | **274** |
 
-Of the 462 original rows, 157 have a bundle for every named model. Two more
-have a bundle for the W60B or W70B base alone. The remaining 303 have no
+Of the 462 original rows, 199 have a bundle for every named model. Three
+have partial coverage (W60B, W70B and D892). The remaining 260 have no
 exact profile.
 
-Across the full catalog, 263 of 282 profiles have installable bundles.
-The inventory includes 202 profiles with pinned FusionPBX sources, 11 from
-published Fanvil configuration guides and 69 additional Grandstream profiles
-based on the manufacturer's tables.
+Across the full catalog, 306 of 325 profiles have installable bundles.
+The inventory includes 202 profiles with pinned FusionPBX sources. The other
+123 use published documentation and model-specific references for Fanvil
+(30), Grandstream (69), Snom (9), Yealink (11) and Gigaset (4).
+See [first-line settings and limitations](CONTRACT.md#indexed-account-templates),
+including the phone-wide transport setting on Maxwell desks.
 Matching a bundle to the Yeastar list proves a model name match and local
 software coverage. The phone's PnP announcement, download, application and
 registration each require separate verification.
@@ -181,6 +184,11 @@ resets, audio or PoE automatically, and sends no explicit reboot command.
 The current LDAP projections declare `ldap_modes: ["plain"]`. Existing contexts
 default to plain LDAP. A requested TLS mode is rejected until that profile has
 a verified vendor mapping; it is never silently rendered as a plain connection.
+
+The X3U Pro can request a contact thumbnail when ringing. On firmware
+2.12.20 the phone requested and received a valid LDAP JPEG during an
+incoming call, but its screen showed no caller photo. Directory lookup
+remains available. See the [display check](CONTRACT.md#x3u-pro-caller-display).
 
 The X3U Pro profile qualifies its native HTTP application command only for
 firmware 2.12.20. A controlled device test observed the requested download,

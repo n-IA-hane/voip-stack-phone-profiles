@@ -561,6 +561,430 @@
     },
     {
       "schema_version": 1,
+      "id": "fanvil/i60",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "i60",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.fanvil.com/upload/files/20220908/14236fj0z8.pdf#page=8",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/fanvil-i60.ini#L3-L12",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/fanvil-i6x.tmpl#L48-L66",
+          "https://docs.nethvoice.com/docs/administrator-manual/provisioning/supported_phones#fanvil"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/i60.zip",
+        "sha256": "132d462caff4319718d7e58e3cc51921924e3c3163f644726155477bc40b12d6",
+        "size": 29389
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "fanvil/i61",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "i61",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.fanvil.com/upload/files/20220908/14236fj0z8.pdf#page=8",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/fanvil-i61.ini#L3-L12",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/fanvil-i6x.tmpl#L48-L66",
+          "https://docs.nethvoice.com/docs/administrator-manual/provisioning/supported_phones#fanvil"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/i61.zip",
+        "sha256": "970f889fd7bc47071f98efcfd4e8e6e03853cd9e983997084219576556a62643",
+        "size": 29389
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "fanvil/i62",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "i62",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.fanvil.com/upload/files/20220908/14236fj0z8.pdf#page=8",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/fanvil-i62.ini#L3-L12",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/fanvil-i6x.tmpl#L48-L66",
+          "https://docs.nethvoice.com/docs/administrator-manual/provisioning/supported_phones#fanvil"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/i62.zip",
+        "sha256": "b1d61cbb4527e7fed3820979e8ec9ed8d31ddc2e15b96c3abaf0b2d6fa1b7ba9",
+        "size": 29389
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "fanvil/i63",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "i63",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.fanvil.com/upload/files/20220908/14236fj0z8.pdf#page=8",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/fanvil-i63.ini#L3-L12",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/fanvil-i6x.tmpl#L48-L66",
+          "https://docs.nethvoice.com/docs/administrator-manual/provisioning/supported_phones#fanvil"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/i63.zip",
+        "sha256": "05f2e6a9bbc8fb08c645b5166de1d560fa2bf751e1ffb50a1936e1d086fcf091",
+        "size": 29389
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "fanvil/i64",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "i64",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.fanvil.com/upload/files/20220908/14236fj0z8.pdf#page=8",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/fanvil-i64.ini#L3-L12",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/fanvil-i6x.tmpl#L48-L66",
+          "https://docs.nethvoice.com/docs/administrator-manual/provisioning/supported_phones#fanvil"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/i64.zip",
+        "sha256": "dea970c292e28e198d7542f20e467056ae123c915504e16e6299b5a05a6094b6",
+        "size": 29389
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "fanvil/v50g",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "v50g",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.fanvil.com/upload/files/20220908/14236fj0z8.pdf#page=8",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/fanvil-V50G.ini#L3-L12",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/fanvil-X5.tmpl#L108-L185",
+          "https://docs.nethvoice.com/docs/administrator-manual/provisioning/supported_phones#fanvil"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/v50g.zip",
+        "sha256": "8f7e1972c63c583903206fa56f43ecd30c0df818fff395cc90f2cdea6d257bbe",
+        "size": 29396
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "fanvil/v61g",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "v61g",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.fanvil.com/upload/files/20220908/14236fj0z8.pdf#page=8",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/fanvil-V61.ini#L3-L12",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/fanvil-X5.tmpl#L108-L185",
+          "https://docs.nethvoice.com/docs/administrator-manual/provisioning/supported_phones#fanvil"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/v61g.zip",
+        "sha256": "65a0b69093cdd3433f568d4b5c74e7b760ec65e6c1408879d101acdc7a884694",
+        "size": 29394
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "fanvil/v61w",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "v61w",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.fanvil.com/upload/files/20220908/14236fj0z8.pdf#page=8",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/fanvil-V61.ini#L3-L12",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/fanvil-X5.tmpl#L108-L185",
+          "https://docs.nethvoice.com/docs/administrator-manual/provisioning/supported_phones#fanvil"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/v61w.zip",
+        "sha256": "6ce58c198872832c33135e21a191e6da8520469291d55ee5e30c388d5a74f2f6",
+        "size": 29394
+      }
+    },
+    {
+      "schema_version": 1,
       "id": "fanvil/v62",
       "vendor": "fanvil",
       "family": "fanvil",
@@ -725,6 +1149,112 @@
         "path": "bundles/fanvil/v62-pro.zip",
         "sha256": "36bbfb72e13f5b0d7e640468d8fee79a2c9fdceff09f2a3791a3770e0faf06f5",
         "size": 228771
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "fanvil/v62g",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "v62g",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.fanvil.com/upload/files/20220908/14236fj0z8.pdf#page=8",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/fanvil-V62.ini#L3-L12",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/fanvil-X5.tmpl#L108-L185",
+          "https://docs.nethvoice.com/docs/administrator-manual/provisioning/supported_phones#fanvil"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/v62g.zip",
+        "sha256": "ea0242527128d46904ddf62d20660858be1b5f7467adbbfe8a18b49120921c86",
+        "size": 29394
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "fanvil/v62w",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "v62w",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.fanvil.com/upload/files/20220908/14236fj0z8.pdf#page=8",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/fanvil-V62.ini#L3-L12",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/fanvil-X5.tmpl#L108-L185",
+          "https://docs.nethvoice.com/docs/administrator-manual/provisioning/supported_phones#fanvil"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/v62w.zip",
+        "sha256": "7cd76b546465bb57173ae84e82e03152be75fc86fda4b47f3229f785cdcfa9eb",
+        "size": 29394
       }
     },
     {
@@ -1118,6 +1648,59 @@
     },
     {
       "schema_version": 1,
+      "id": "fanvil/w610w",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "w610w",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.fanvil.com/upload/files/20220908/14236fj0z8.pdf#page=8",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/fanvil-W610W.ini#L3-L12",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/fanvil-X5.tmpl#L108-L185",
+          "https://docs.nethvoice.com/docs/administrator-manual/provisioning/supported_phones#fanvil"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/w610w.zip",
+        "sha256": "d1b8e41dcc0be938426e6c66ad68f37bae45f8894f4fffdf958e49c9acc0066c",
+        "size": 29401
+      }
+    },
+    {
+      "schema_version": 1,
       "id": "fanvil/w611w",
       "vendor": "fanvil",
       "family": "fanvil",
@@ -1167,6 +1750,59 @@
         "path": "bundles/fanvil/w611w.zip",
         "sha256": "28543f3bc8c55775436fd51fd8d5401ab9812d12f50586ee46f943f59d8c70f1",
         "size": 213864
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "fanvil/w620w",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "w620w",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.fanvil.com/upload/files/20220908/14236fj0z8.pdf#page=8",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/fanvil-W620W.ini#L3-L12",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/fanvil-X5.tmpl#L108-L185",
+          "https://docs.nethvoice.com/docs/administrator-manual/provisioning/supported_phones#fanvil"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/w620w.zip",
+        "sha256": "275100f4299cb5906ce1826efe4cc9f82e4fd11d6791092d46898b3927eb9d61",
+        "size": 29401
       }
     },
     {
@@ -3189,6 +3825,324 @@
     },
     {
       "schema_version": 1,
+      "id": "fanvil/x301",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "x301",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.fanvil.com/upload/files/20220908/14236fj0z8.pdf#page=8",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/fanvil-X301.ini#L3-L12",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/fanvil-X5.tmpl#L108-L185",
+          "https://docs.nethvoice.com/docs/administrator-manual/provisioning/supported_phones#fanvil"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/x301.zip",
+        "sha256": "526b696de286145ae4f7dc0d1c67d3aea69d21ec698a157d0d45fbf6b6e39ff9",
+        "size": 29396
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "fanvil/x301g",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "x301g",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.fanvil.com/upload/files/20220908/14236fj0z8.pdf#page=8",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/fanvil-X301.ini#L3-L12",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/fanvil-X5.tmpl#L108-L185",
+          "https://docs.nethvoice.com/docs/administrator-manual/provisioning/supported_phones#fanvil"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/x301g.zip",
+        "sha256": "025fa0866226ea330d3b60e7002387214b6ad4f15ac09cc9348b4155f552482a",
+        "size": 29399
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "fanvil/x301w",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "x301w",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.fanvil.com/upload/files/20220908/14236fj0z8.pdf#page=8",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/fanvil-X301.ini#L3-L12",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/fanvil-X5.tmpl#L108-L185",
+          "https://docs.nethvoice.com/docs/administrator-manual/provisioning/supported_phones#fanvil"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/x301w.zip",
+        "sha256": "bb33a94d001d8bbbb734010eef3e2e5b0b60b44f8dd9ee0012aa83359ca92720",
+        "size": 29399
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "fanvil/x303",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "x303",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.fanvil.com/upload/files/20220908/14236fj0z8.pdf#page=8",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/fanvil-X303.ini#L3-L12",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/fanvil-X5.tmpl#L108-L185",
+          "https://docs.nethvoice.com/docs/administrator-manual/provisioning/supported_phones#fanvil"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/x303.zip",
+        "sha256": "f4a30a883e1b175925537e0fb0db22e1ec765235a61f46b83703f62cbf38e7a4",
+        "size": 29396
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "fanvil/x303g",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "x303g",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.fanvil.com/upload/files/20220908/14236fj0z8.pdf#page=8",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/fanvil-X303.ini#L3-L12",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/fanvil-X5.tmpl#L108-L185",
+          "https://docs.nethvoice.com/docs/administrator-manual/provisioning/supported_phones#fanvil"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/x303g.zip",
+        "sha256": "7ed3a8e2cfc09d9121b6c65684b317293d08a9a560902505d1c4d3af680430f2",
+        "size": 29399
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "fanvil/x303w",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "x303w",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.fanvil.com/upload/files/20220908/14236fj0z8.pdf#page=8",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/fanvil-X303.ini#L3-L12",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/fanvil-X5.tmpl#L108-L185",
+          "https://docs.nethvoice.com/docs/administrator-manual/provisioning/supported_phones#fanvil"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/x303w.zip",
+        "sha256": "56a4d97a1331af84fcbab1ff659fc13a03b9424156d5e2242906c046bfdf160b",
+        "size": 29399
+      }
+    },
+    {
+      "schema_version": 1,
       "id": "fanvil/x3g",
       "vendor": "fanvil",
       "family": "fanvil",
@@ -3371,6 +4325,59 @@
         "path": "bundles/fanvil/x3sg.zip",
         "sha256": "219a12910558c102b2f40b9c81dd64ef3b361f09a4ca8924d786965d829a1b86",
         "size": 258089
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "fanvil/x3sg-pro",
+      "vendor": "fanvil",
+      "family": "fanvil",
+      "model": "x3sg-pro",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.fanvil.com/upload/files/20220908/14236fj0z8.pdf#page=8",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/fanvil-X3SG-PRO.ini#L3-L12",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/fanvil-X3.tmpl#L216-L290",
+          "https://docs.nethvoice.com/docs/administrator-manual/provisioning/supported_phones#fanvil"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/fanvil/x3sg-pro.zip",
+        "sha256": "be0004821a557b0df6258b1d7a88db7a39d0d356d943b8279e012718fbe7b79a",
+        "size": 29360
       }
     },
     {
@@ -11283,6 +12290,250 @@
         "path": "bundles/fanvil/x7c.zip",
         "sha256": "144035d653a8caceca9db1aeb43504f574b066155eb2e8cc36a0570fd304b530",
         "size": 254385
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "gigaset/maxwell-2-pro",
+      "vendor": "gigaset",
+      "family": "gigaset",
+      "model": "maxwell-2-pro",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/gigaset-Maxwell2.ini#L3-L9",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/gigaset-Maxwell.tmpl#L1-L11",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/gigaset-Maxwell.tmpl#L38-L69",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Gigaset/Gigaset-Maxwell-3-Basic-2-11-8/PartnerConfigGuide_Gigaset_Maxwell_3_Basic.pdf#page=23",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Gigaset/Gigaset-Maxwell-3-Basic-2-11-8/PartnerConfigGuide_Gigaset_Maxwell_3_Basic.pdf#page=49",
+          "https://pro-wiki.gigaset.com/bin/view/GPPPO/Documentation/Whitepapers/Provisioning%20step%20by%20step/Direct%20link%20to%20xml%20file/"
+        ],
+        "accept_uppercase_mac": true,
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/gigaset/maxwell-2-pro.zip",
+        "sha256": "558fd4513cd9cec120e69d180eba482771df89a361489b5906601588446ca644",
+        "size": 30787
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "gigaset/maxwell-3-pro",
+      "vendor": "gigaset",
+      "family": "gigaset",
+      "model": "maxwell-3-pro",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/gigaset-Maxwell3.ini#L3-L9",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/gigaset-Maxwell.tmpl#L1-L11",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/gigaset-Maxwell.tmpl#L38-L69",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Gigaset/Gigaset-Maxwell-3-Basic-2-11-8/PartnerConfigGuide_Gigaset_Maxwell_3_Basic.pdf#page=23",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Gigaset/Gigaset-Maxwell-3-Basic-2-11-8/PartnerConfigGuide_Gigaset_Maxwell_3_Basic.pdf#page=49",
+          "https://pro-wiki.gigaset.com/bin/view/GPPPO/Documentation/Whitepapers/Provisioning%20step%20by%20step/Direct%20link%20to%20xml%20file/"
+        ],
+        "accept_uppercase_mac": true,
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/gigaset/maxwell-3-pro.zip",
+        "sha256": "5f5fdddb066fb0a4a8142781a8497213b49ff2a634c1e71f011003ed5d42abc4",
+        "size": 30787
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "gigaset/maxwell-4-pro",
+      "vendor": "gigaset",
+      "family": "gigaset",
+      "model": "maxwell-4-pro",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/gigaset-Maxwell4.ini#L3-L9",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/gigaset-Maxwell.tmpl#L1-L11",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/gigaset-Maxwell.tmpl#L38-L69",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Gigaset/Gigaset-Maxwell-3-Basic-2-11-8/PartnerConfigGuide_Gigaset_Maxwell_3_Basic.pdf#page=23",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Gigaset/Gigaset-Maxwell-3-Basic-2-11-8/PartnerConfigGuide_Gigaset_Maxwell_3_Basic.pdf#page=49",
+          "https://pro-wiki.gigaset.com/bin/view/GPPPO/Documentation/Whitepapers/Provisioning%20step%20by%20step/Direct%20link%20to%20xml%20file/"
+        ],
+        "accept_uppercase_mac": true,
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/gigaset/maxwell-4-pro.zip",
+        "sha256": "b9452dccf167b74036f37e3b8490220adc6fba4198d050297ce3096932fcdd99",
+        "size": 30787
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "gigaset/maxwell-basic-pro",
+      "vendor": "gigaset",
+      "family": "gigaset",
+      "model": "maxwell-basic-pro",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/gigaset-MaxwellBasic.ini#L3-L9",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/gigaset-Maxwell.tmpl#L1-L11",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/gigaset-Maxwell.tmpl#L38-L69",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Gigaset/Gigaset-Maxwell-3-Basic-2-11-8/PartnerConfigGuide_Gigaset_Maxwell_3_Basic.pdf#page=23",
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Gigaset/Gigaset-Maxwell-3-Basic-2-11-8/PartnerConfigGuide_Gigaset_Maxwell_3_Basic.pdf#page=49",
+          "https://pro-wiki.gigaset.com/bin/view/GPPPO/Documentation/Whitepapers/Provisioning%20step%20by%20step/Direct%20link%20to%20xml%20file/"
+        ],
+        "accept_uppercase_mac": true,
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/gigaset/maxwell-basic-pro.zip",
+        "sha256": "0b8e9cd97871e3e5526a86a2ca15ac091d9594fe6f40bd36e9dea8a9dde95cb7",
+        "size": 30807
       }
     },
     {
@@ -24285,6 +25536,124 @@
     },
     {
       "schema_version": 1,
+      "id": "snom/D140",
+      "vendor": "snom",
+      "family": "snom",
+      "model": "D140",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Snom/Snom-IP-Phones-10-1-51-12/PartnerConfigGuide_Snom_IP_Phones.pdf#page=62",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/snom-D140.ini",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/snom.tmpl"
+        ],
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
+      },
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/snom/D140.zip",
+        "sha256": "a48dd02824d2c73b0359ab7b78d96fbd052f9ed1f98c6058b3b41d0a1558cb20",
+        "size": 29548
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "snom/D150",
+      "vendor": "snom",
+      "family": "snom",
+      "model": "D150",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Snom/Snom-IP-Phones-10-1-51-12/PartnerConfigGuide_Snom_IP_Phones.pdf#page=62",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/snom-D150.ini",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/snom.tmpl"
+        ],
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
+      },
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/snom/D150.zip",
+        "sha256": "a75924b5e4173e0a250c4ac1b01e233c9875223871cc7aa20284d5398f87b24d",
+        "size": 29548
+      }
+    },
+    {
+      "schema_version": 1,
       "id": "snom/D315",
       "vendor": "snom",
       "family": "snom",
@@ -24336,6 +25705,65 @@
         "path": "bundles/snom/D315.zip",
         "sha256": "168438e6642988a71ee9d00a79213d4e9326f94d2c82f7c517b731391258ea04",
         "size": 85197
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "snom/D335",
+      "vendor": "snom",
+      "family": "snom",
+      "model": "D335",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Snom/Snom-IP-Phones-10-1-51-12/PartnerConfigGuide_Snom_IP_Phones.pdf#page=62",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/snom-D335.ini",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/snom.tmpl"
+        ],
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
+      },
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/snom/D335.zip",
+        "sha256": "3d0c9c80f39319a637c3bf60f3c145981fa236415db085ee7d560ff009d374aa",
+        "size": 29548
       }
     },
     {
@@ -24505,6 +25933,65 @@
     },
     {
       "schema_version": 1,
+      "id": "snom/D710",
+      "vendor": "snom",
+      "family": "snom",
+      "model": "D710",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Snom/Snom-IP-Phones-10-1-51-12/PartnerConfigGuide_Snom_IP_Phones.pdf#page=62",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/snom-D710.ini",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/snom.tmpl"
+        ],
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
+      },
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/snom/D710.zip",
+        "sha256": "363fee558b3b9ef7db8f2bd12bd7314414878794860fb2276a23711a76276f3c",
+        "size": 29548
+      }
+    },
+    {
+      "schema_version": 1,
       "id": "snom/D712",
       "vendor": "snom",
       "family": "snom",
@@ -24556,6 +26043,65 @@
         "path": "bundles/snom/D712.zip",
         "sha256": "93e17fea0fd8ebfb63f440639ac960b5d8603f4b8afe4557450bf39a4801453a",
         "size": 90647
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "snom/D713",
+      "vendor": "snom",
+      "family": "snom",
+      "model": "D713",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Snom/Snom-IP-Phones-10-1-51-12/PartnerConfigGuide_Snom_IP_Phones.pdf#page=62",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/snom-D713.ini",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/snom.tmpl"
+        ],
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
+      },
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/snom/D713.zip",
+        "sha256": "e41306b89ad1fad08581e895848dbe01d39b2c76c1bfbec16831c789656d2d30",
+        "size": 29548
       }
     },
     {
@@ -24945,6 +26491,65 @@
     },
     {
       "schema_version": 1,
+      "id": "snom/D810",
+      "vendor": "snom",
+      "family": "snom",
+      "model": "D810",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Snom/Snom-IP-Phones-10-1-51-12/PartnerConfigGuide_Snom_IP_Phones.pdf#page=62",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/snom-D810.ini",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/snomD8XX.tmpl"
+        ],
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
+      },
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/snom/D810.zip",
+        "sha256": "93b38695ad2609bccb58edba5f54036f4bf000408aeb35440f18fc2956905c13",
+        "size": 29556
+      }
+    },
+    {
+      "schema_version": 1,
       "id": "snom/D812",
       "vendor": "snom",
       "family": "snom",
@@ -25165,6 +26770,124 @@
     },
     {
       "schema_version": 1,
+      "id": "snom/D892",
+      "vendor": "snom",
+      "family": "snom",
+      "model": "D892",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Snom/Snom-IP-Phones-10-1-51-12/PartnerConfigGuide_Snom_IP_Phones.pdf#page=62",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/snom-D892.ini",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/snomD8XX.tmpl"
+        ],
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
+      },
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/snom/D892.zip",
+        "sha256": "6a4b9ff94e66496b07eced3cb9b150eed17636d55ea2a684fddb4ccd96771511",
+        "size": 29556
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "snom/D895",
+      "vendor": "snom",
+      "family": "snom",
+      "model": "D895",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Snom/Snom-IP-Phones-10-1-51-12/PartnerConfigGuide_Snom_IP_Phones.pdf#page=62",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/snom-D895.ini",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/snomD8XX.tmpl"
+        ],
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
+      },
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/snom/D895.zip",
+        "sha256": "bda44ecfc7838142fd94afae63532838e14c1f9582246abef5923267ce316ac8",
+        "size": 29556
+      }
+    },
+    {
+      "schema_version": 1,
       "id": "snom/M100KLE",
       "vendor": "snom",
       "family": "snom",
@@ -25348,6 +27071,65 @@
         "path": "bundles/snom/PA1plus.zip",
         "sha256": "dcfa73baafbd8de1add822d9d19a438417f703c81940ba46df7642c6afe0ac79",
         "size": 225885
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "snom/SP800",
+      "vendor": "snom",
+      "family": "snom",
+      "model": "SP800",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Snom/Snom-IP-Phones-10-1-51-12/PartnerConfigGuide_Snom_IP_Phones.pdf#page=62",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/scopes/snom-SP800.ini",
+          "https://github.com/nethesis/ns8-nethvoice/blob/c9ae4ad7836ed9fb456f80ae4444c945495e125d/tancredi/app/data/templates/snomD8XX.tmpl"
+        ],
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
+      },
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/snom/SP800.zip",
+        "sha256": "4bde0885e6af54067fbb47e491d9823bdbf04f8232cfce3b680665aae0a4c9a0",
+        "size": 29561
       }
     },
     {
@@ -25679,6 +27461,58 @@
     },
     {
       "schema_version": 1,
+      "id": "yealink/cp935w",
+      "vendor": "yealink",
+      "family": "yealink",
+      "model": "cp935w",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Yealink/Yealink-CP/PartnerConfigurationGuide_Yealink_CP_Series.pdf",
+          "https://support.yealink.com/docs/faq/sip-account-configuration/7da55209fa774e3f996e439fdc9833f8",
+          "https://support.yealink.com/docs/sip-t73u/server-redundancy/a7a19f9b09aa49f4b6bdaa6481aa6abc"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/yealink/cp935w.zip",
+        "sha256": "7c68bb5f51af74faeb708e26df642a4e30e5e7eac41fea6c206a1d182771d136",
+        "size": 30153
+      }
+    },
+    {
+      "schema_version": 1,
       "id": "yealink/cp960",
       "vendor": "yealink",
       "family": "yealink",
@@ -25865,6 +27699,58 @@
     },
     {
       "schema_version": 1,
+      "id": "yealink/t19p-e2",
+      "vendor": "yealink",
+      "family": "yealink",
+      "model": "t19p-e2",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Yealink/Yealink-T2XX/PartnerConfiguration_Guide_Yealink_T2XX_Series.pdf",
+          "https://support.yealink.com/docs/faq/sip-account-configuration/7da55209fa774e3f996e439fdc9833f8",
+          "https://support.yealink.com/docs/sip-t73u/server-redundancy/a7a19f9b09aa49f4b6bdaa6481aa6abc"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/yealink/t19p-e2.zip",
+        "sha256": "ddea766e00b2d8f0adc704c0dbbb3de563fb1e423829c554bcaeed046958a694",
+        "size": 30166
+      }
+    },
+    {
+      "schema_version": 1,
       "id": "yealink/t20p",
       "vendor": "yealink",
       "family": "yealink",
@@ -25909,6 +27795,58 @@
         "path": "bundles/yealink/t20p.zip",
         "sha256": "86df4a9d242d9a52b56e508bf2a586829d4d07924b3ec921712a4d5637ca52b7",
         "size": 494353
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "yealink/t21-e2",
+      "vendor": "yealink",
+      "family": "yealink",
+      "model": "t21-e2",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Yealink/Yealink-T2XX/PartnerConfiguration_Guide_Yealink_T2XX_Series.pdf",
+          "https://support.yealink.com/docs/faq/sip-account-configuration/7da55209fa774e3f996e439fdc9833f8",
+          "https://support.yealink.com/docs/sip-t73u/server-redundancy/a7a19f9b09aa49f4b6bdaa6481aa6abc"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/yealink/t21-e2.zip",
+        "sha256": "1083652bf3a3368ee0e7deb7b883dac60a6de7db06e76f13f2c2e1662b57506b",
+        "size": 30163
       }
     },
     {
@@ -25978,6 +27916,58 @@
         "path": "bundles/yealink/t21p.zip",
         "sha256": "bab260cb30561fba60c92ace893f977e5e8ed9627b732e909f55ce5546208124",
         "size": 666688
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "yealink/t21p-e2",
+      "vendor": "yealink",
+      "family": "yealink",
+      "model": "t21p-e2",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Yealink/Yealink-T2XX/PartnerConfiguration_Guide_Yealink_T2XX_Series.pdf",
+          "https://support.yealink.com/docs/faq/sip-account-configuration/7da55209fa774e3f996e439fdc9833f8",
+          "https://support.yealink.com/docs/sip-t73u/server-redundancy/a7a19f9b09aa49f4b6bdaa6481aa6abc"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/yealink/t21p-e2.zip",
+        "sha256": "eff4969a01468ca6706deabc361def7945e945f4df51c069d54897d0bbbd2a67",
+        "size": 30166
       }
     },
     {
@@ -27578,6 +29568,162 @@
     },
     {
       "schema_version": 1,
+      "id": "yealink/t30",
+      "vendor": "yealink",
+      "family": "yealink",
+      "model": "t30",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Yealink/Yealink-T3XX/PartnerConfigGuide_Yealink_T3X_Series.pdf",
+          "https://support.yealink.com/docs/faq/sip-account-configuration/7da55209fa774e3f996e439fdc9833f8",
+          "https://support.yealink.com/docs/sip-t73u/server-redundancy/a7a19f9b09aa49f4b6bdaa6481aa6abc"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/yealink/t30.zip",
+        "sha256": "36908eaae16495299c1ae98002303835d710d56dd1f01a136e128725c9fa2281",
+        "size": 30136
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "yealink/t30p",
+      "vendor": "yealink",
+      "family": "yealink",
+      "model": "t30p",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Yealink/Yealink-T3XX/PartnerConfigGuide_Yealink_T3X_Series.pdf",
+          "https://support.yealink.com/docs/faq/sip-account-configuration/7da55209fa774e3f996e439fdc9833f8",
+          "https://support.yealink.com/docs/sip-t73u/server-redundancy/a7a19f9b09aa49f4b6bdaa6481aa6abc"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/yealink/t30p.zip",
+        "sha256": "9d7db60d77eb1f615f14c151966553c2bf34107a613e0a01a061b242bd7a3121",
+        "size": 30139
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "yealink/t31",
+      "vendor": "yealink",
+      "family": "yealink",
+      "model": "t31",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Yealink/Yealink-T3XX/PartnerConfigGuide_Yealink_T3X_Series.pdf",
+          "https://support.yealink.com/docs/faq/sip-account-configuration/7da55209fa774e3f996e439fdc9833f8",
+          "https://support.yealink.com/docs/sip-t73u/server-redundancy/a7a19f9b09aa49f4b6bdaa6481aa6abc"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/yealink/t31.zip",
+        "sha256": "683a2ae6840fbb3125df67eddaf7e984bb2ce319bbcec30a41fc11d493a224c3",
+        "size": 30136
+      }
+    },
+    {
+      "schema_version": 1,
       "id": "yealink/t31g",
       "vendor": "yealink",
       "family": "yealink",
@@ -27663,6 +29809,58 @@
         "path": "bundles/yealink/t31g.zip",
         "sha256": "b7a4a7232ee1e00ff7a309e16871a695c8911d8355c838b70610b3fdeed79ceb",
         "size": 489467
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "yealink/t31p",
+      "vendor": "yealink",
+      "family": "yealink",
+      "model": "t31p",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Yealink/Yealink-T3XX/PartnerConfigGuide_Yealink_T3X_Series.pdf",
+          "https://support.yealink.com/docs/faq/sip-account-configuration/7da55209fa774e3f996e439fdc9833f8",
+          "https://support.yealink.com/docs/sip-t73u/server-redundancy/a7a19f9b09aa49f4b6bdaa6481aa6abc"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/yealink/t31p.zip",
+        "sha256": "627ed811edf3b2274a92ba4dde4f5ab3a1d0db57cd1c73a10c947256fb1c2e91",
+        "size": 30139
       }
     },
     {
@@ -28045,6 +30243,58 @@
         "path": "bundles/yealink/t33g.zip",
         "sha256": "48686cff4cd807588202f3ea6251673fa571f87943cb8deb5368a599f51e3c6f",
         "size": 893628
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "yealink/t33p",
+      "vendor": "yealink",
+      "family": "yealink",
+      "model": "t33p",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Yealink/Yealink-T3XX/PartnerConfigGuide_Yealink_T3X_Series.pdf",
+          "https://support.yealink.com/docs/faq/sip-account-configuration/7da55209fa774e3f996e439fdc9833f8",
+          "https://support.yealink.com/docs/sip-t73u/server-redundancy/a7a19f9b09aa49f4b6bdaa6481aa6abc"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/yealink/t33p.zip",
+        "sha256": "9369d494932df4963326ed59467f6dc96c7ddc558e4cac473c6cdf2b5f51bf57",
+        "size": 30139
       }
     },
     {
@@ -28965,6 +31215,58 @@
         "path": "bundles/yealink/t41s.zip",
         "sha256": "af8ac23af8dec53d13856eb1cab2ee3d494e8944231206e7a3ba9183e7b74144",
         "size": 398236
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "yealink/t41u",
+      "vendor": "yealink",
+      "family": "yealink",
+      "model": "t41u",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/broadworks/Config/All/Yealink/Yealink-T4XX/PartnerConfigurationGuide_Yealink_T4XX_Series.pdf",
+          "https://support.yealink.com/docs/faq/sip-account-configuration/7da55209fa774e3f996e439fdc9833f8",
+          "https://support.yealink.com/docs/sip-t73u/server-redundancy/a7a19f9b09aa49f4b6bdaa6481aa6abc"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/yealink/t41u.zip",
+        "sha256": "90f2b4aa9aa4c4e6a605d32f2c99b8a8764cc3f00261f597d2c2179e9f87566b",
+        "size": 30155
       }
     },
     {
@@ -30213,6 +32515,58 @@
         "path": "bundles/yealink/t43u.zip",
         "sha256": "cb31ed4988d439f38eb47c836523fb6f082c8756df28b06c2bc20510b6694b09",
         "size": 1275819
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "yealink/t44u",
+      "vendor": "yealink",
+      "family": "yealink",
+      "model": "t44u",
+      "capabilities": {
+        "max_lines": 1,
+        "key_slots": [],
+        "functions": [
+          "sip_account"
+        ],
+        "languages": {},
+        "capability_basis": "vendor_documentation",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
+        "clear_keys": false,
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "evidence": [
+          "https://support.yealink.com/docs/sip-t44w/manage-configuration-files/470c62f9fe4c47b3af969dafdb965973",
+          "https://support.yealink.com/docs/faq/sip-account-configuration/7da55209fa774e3f996e439fdc9833f8",
+          "https://support.yealink.com/docs/sip-t73u/server-redundancy/a7a19f9b09aa49f4b6bdaa6481aa6abc"
+        ]
+      },
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "qualification": {
+        "physical": false,
+        "partial_merge": "not_physically_verified",
+        "software": true
+      },
+      "merge_verification": "not_physically_verified",
+      "status": "software_validated",
+      "bundle": {
+        "path": "bundles/yealink/t44u.zip",
+        "sha256": "9ed0456f0be12f8f87e0972e5acaabb0f1d3656bcb367870a6aba9bc74d6d4be",
+        "size": 30061
       }
     },
     {
@@ -36865,5 +39219,5 @@
       }
     }
   ],
-  "catalog_revision": "8b3dcb0d0f9ea941968bd45c80919c0dbf1c43acd374069586cf877ca1e7f788"
+  "catalog_revision": "a84f3d8c980cbe7fdd85211e2ee34e6eec05657f31b8ef2ce267e11c111dd233"
 }
