@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Enable incoming and outgoing directory lookup on the Fanvil X3U Pro
+  when this profile supplies the phone's LDAP server. The phone can request
+  a contact thumbnail independently of the optional SIP icon link.
+
 - Set up the first line on 97 additional Grandstream profiles, Yealink VP59
   and XML-capable Snom M100 KLE bases. On multi-port devices review the
   [shared profile settings](CONTRACT.md#grandstream-first-line-parameters).

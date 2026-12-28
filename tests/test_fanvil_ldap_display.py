@@ -50,3 +50,19 @@ def test_x3upro_normalized_ldap_name_default_is_usable_by_native_parser(requeste
     directory_entry = {"cn": "P4", "sn": "Patio", "telephonenumber": "430"}
     assert directory_entry[attribute] == label
     assert directory_entry["telephonenumber"] == "430"
+
+
+def test_x3u_uses_its_configured_ldap_for_lookup_in_both_call_directions():
+    source = (UPSTREAM / "fanvil/x3u-pro/{$mac}.cfg").read_text(encoding="utf-8-sig")
+    ldap_source = source.partition('<ldap index="1">')[2].partition("</ldap>")[0]
+    profile, templates = load_bundle("fanvil/x3u-pro")
+    context = fixture_context()
+    context["directory"] = {"ldap": {"host": "192.0.2.10", "port": 1389}}
+    root = ET.fromstring(only_output(profile, templates, context))
+    for field in ("InCallSearch", "OutCallSearch"):
+        assert f"<{field}>0</{field}>" in ldap_source
+        assert root.findtext(f"./phone/ldap/{field}") == "1"
+    assert len(root.findall("./phone/ldap")) == 1
+    context["directory"] = {}
+    root = ET.fromstring(only_output(profile, templates, context))
+    assert root.find(".//ldap") is None

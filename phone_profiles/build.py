@@ -232,6 +232,12 @@ def projection(vendor: str, model: str, source: str, related: str = "") -> tuple
             text = text.replace('<internal index="1">', '<dssSide index="1">').replace(
                 "</internal>", "</dssSide>"
             )
+            # These are per-directory switches. A profile without LDAP
+            # must leave the handset's other address books alone.
+            text = text.replace(
+                '<ldap index="1">',
+                '<ldap index="1">\n<InCallSearch>1</InCallSearch><OutCallSearch>1</OutCallSearch>',
+            )
             text = text.replace(
                 "directory.ldap.display_attribute|default('displayName')",
                 "'cn' if directory.ldap.display_attribute == 'displayName' else directory.ldap.display_attribute",
