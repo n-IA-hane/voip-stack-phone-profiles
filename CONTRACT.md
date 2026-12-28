@@ -32,7 +32,9 @@ paths and expands to twelve lowercase hexadecimal digits.
   `server`, integer `port`, lowercase `transport` (`udp`, `tcp`, `tls`). Optional
   `auth_username`, `display_name`, `outbound_proxy` default empty; `expires`
   defaults 3600. Empty auth username uses username; empty display name uses
-  physical.name; empty expires uses 3600. Empty outbound proxy is omitted.
+  physical.name. Empty expires uses 3600. Empty outbound proxy is omitted
+  except on the Snom D and PA profiles described below, where the transport
+  belongs to the outbound server.
 - `keys`: string numeric `slot`, `function`, required `dial_target` except for
   `line`, integer 1-based `line`, `label`; optional `subscription_target`,
   `pickup_target` default empty; `event_package` defaults `dialog`.
@@ -84,6 +86,32 @@ Require byte limits before rendering. Never truncate a key target or label.
 Keys must refer to an included configured line. Validate optional features
 against capabilities. `phone_profiles/render.py` is the original MIT reference
 validator/renderer, not code to download and execute in HA.
+
+## Indexed account templates
+
+The converter implements [zero-based foreach indices](https://smarty-php.github.io/smarty/stable/designers/language-builtin-functions/language-function-foreach/)
+for the current value and [nested variable indices](https://www.smarty.net/docs/en/language.syntax.variables.tpl)
+such as `$account.{$row.line_number}.sip_transport`. The output stays within
+the sparse account fields used by the renderer.
+
+Snom D120, D315, D345, D375, D385, D712, D715, D717, D725, D735, D745,
+D765, D785, D812, D815, D862, D865, PA1 and PA1plus expose one identity.
+`user_host` carries the registrar and port. `user_outbound` carries the
+selected first hop, port and transport. An empty proxy uses the registrar
+as the first hop. Only a full provisioning file URL writes `setting_server`.
+The D models request `{mac}.xml` and the PA models request `{mac}.cfg`, both
+containing XML. These sources offset function keys by the number of lines.
+The one-identity profile leaves all keys and their labels untouched.
+
+Yealink T19P, T20P, T22P, T26P and T28P expose a single account through
+`sip_server_host`, `sip_server_port`, `transport` and `expires`. This covers
+the original models only. E2 revisions need their own mapping.
+Yealink AX83H and AX86R also expose a single account. CP920, CP925, CP960, CP965,
+T31W, T34W, T44W, T48U, T54W, T58V, T58W, T73U, T73W, T74U, T74W, T77U,
+T85W, T87W, T88V and T88W expose the first account and the first line key.
+All use the MAC-specific CFG file. T44W and T48U map the first registrar port
+to `sip_server_port` as in the pinned sources. These profiles have no
+hardware qualification or automatic application command.
 
 ## Optional clock mapping
 

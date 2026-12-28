@@ -27,6 +27,27 @@ SOURCE_COMMIT = "07f0d76acd044e8a07d2f87aeb50bf59f856393b"
 FUNCTIONS = ["line", "speed_dial", "blf", "queue_login", "queue_pause", "park"]
 _SNOM_KEY_TYPES = "https://service.snom.com/spaces/wiki/pages/234340338/Function+Key+Types"
 _SNOM_3XX = "https://service.snom.com/download/attachments/234332150/UM_snom3xx_V2.2_en.pdf"
+_SNOM_IDENTITY_ONLY = {
+    "D120",
+    "D315",
+    "D345",
+    "D375",
+    "D385",
+    "D712",
+    "D715",
+    "D717",
+    "D725",
+    "D735",
+    "D745",
+    "D765",
+    "D785",
+    "D812",
+    "D815",
+    "D862",
+    "D865",
+    "PA1",
+    "PA1plus",
+}
 _SNOM_KEYS = {
     "300": (6, _SNOM_3XX),
     "320": (12, _SNOM_3XX),
@@ -76,6 +97,13 @@ _YEALINK_KEYS = {
 # These older models have documented slot ranges, but do not appear in
 # the current DSS line key table. Leave their retirement support unchanged.
 _YEALINK_RANGE_ONLY = {"t27p", "t52s", "t54s", "t56a"}
+_YEALINK_FLAT = {"t19p", "t20p", "t22p", "t26p", "t28p"}
+_YEALINK_FLAT_FIELDS = {
+    "sip_server.1.address": "sip_server_host",
+    "sip_server.1.port": "sip_server_port",
+    "sip_server.1.transport_type": "transport",
+    "sip_server.1.expires": "expires",
+}
 _YEALINK_PAGE_EVIDENCE = {
     3: "https://support.yealink.com/docs/sip-t33p-g/yealink-sip-t33g-datasheet/469b3c31217a48d1b17f5f52e6c2844a",
     5: "https://support.yealink.com/docs/sip-t42u/yealink-sip-t42u-datasheet/4fdfd06284854caab73f5259d794e6f5",
@@ -234,14 +262,26 @@ def projection(vendor: str, model: str, source: str, related: str = "") -> tuple
         if "<FlashServerIP>" in source:
             functions.append("provision")
     elif vendor == "yealink":
-        required = [".auth_name", ".user_name", ".password", ".sip_server."]
+        flat = model in _YEALINK_FLAT
+        required = [".auth_name", ".user_name", ".password"]
+        if flat:
+            required.extend("account.1." + field for field in _YEALINK_FLAT_FIELDS.values())
+        else:
+            required.append(".sip_server.")
         if not all(x in source for x in required):
             raise UnsupportedSmarty("Yealink sparse account mapping unavailable")
         name = "yealink.cfg.jinja2"
         text = (ROOT / "templates" / name).read_text()
+        if flat:
+            for indexed, field in _YEALINK_FLAT_FIELDS.items():
+                text = text.replace(f".{indexed} =", f".{field} =")
+        elif model in {"t44w", "t48u"}:
+            if ".sip_server_port = {$row.sip_port}" not in source:
+                raise UnsupportedSmarty("Yealink registrar port mapping unavailable")
+            text = text.replace(".sip_server.1.port =", ".sip_server_port =")
         # Modern Yealink splits account and DSS settings between MAC and
         # model-common CFG files. Only already-converted related sources count.
-        keys = bool(
+        keys = not flat and bool(
             re.search(r"^linekey\..+\.(?:type|value)\s*=", source + "\n" + related, re.MULTILINE)
         )
         if keys:
@@ -249,7 +289,21 @@ def projection(vendor: str, model: str, source: str, related: str = "") -> tuple
     elif vendor == "snom":
         if not all(x in source for x in ("<user_name", "<user_pass", "<user_host")):
             raise UnsupportedSmarty("Snom sparse identity mapping unavailable")
-        name = "snom.xml.jinja2"
+        identity_only = model in _SNOM_IDENTITY_ONLY
+        if identity_only and not all(
+            tag in source
+            for tag in (
+                "<user_active ",
+                "<user_realname ",
+                "<user_expiry ",
+                "<user_outbound ",
+                "{$row.server_address}:{$row.sip_port}</user_host>",
+                ";transport=",
+                "<setting_server ",
+            )
+        ):
+            raise UnsupportedSmarty("Snom registrar and transport mapping incomplete")
+        name = "snom-identity.xml.jinja2" if identity_only else "snom.xml.jinja2"
         text = (ROOT / "templates" / name).read_text()
         if "<setting_server " in source:
             functions.append("provision")
@@ -258,7 +312,9 @@ def projection(vendor: str, model: str, source: str, related: str = "") -> tuple
                     "</setting_server>",
                     '</setting_server>\n<settings_refresh_timer perm="RW">3600</settings_refresh_timer>',
                 )
-        keys = "<fkey " in source
+        # D and PA sources offset additional keys by the number of registered lines.
+        # No fixed position is safe to manage until that offset is modeled.
+        keys = not identity_only and "<fkey " in source
         if keys:
             functions.extend(FUNCTIONS)
     elif vendor == "grandstream":
@@ -535,9 +591,11 @@ def build() -> dict:
                 for p in parent.iterdir()
                 if p.is_file() and p.relative_to(UPSTREAM).as_posix() in converted and p != source
             )
-            template, caps, fmt = projection(
-                vendor, model, source.read_text(encoding="utf-8-sig"), related
-            )
+            source_text = source.read_text(encoding="utf-8-sig")
+            indexed_account = vendor == "yealink" and "$account.{$row.line_number}" in source_text
+            flat_account = vendor == "yealink" and model in _YEALINK_FLAT
+            snom_identity = vendor == "snom" and model in _SNOM_IDENTITY_ONLY
+            template, caps, fmt = projection(vendor, model, source_text, related)
             profile["capabilities"] = caps
             filename = source.name.replace("{$mac}", "{mac}")
             profile["outputs"] = [
@@ -561,6 +619,8 @@ def build() -> dict:
             profile["managed_sections"] = ["sip_accounts", "keys"] + [
                 f for f in ("language", "ldap", "provision") if f in caps["functions"]
             ]
+            if (snom_identity or indexed_account or flat_account) and not caps["key_slots"]:
+                profile["managed_sections"].remove("keys")
             if caps.get("time_zones"):
                 profile["managed_sections"].append("clock")
             profile["merge_verification"] = "not_physically_verified"
@@ -607,6 +667,34 @@ def build() -> dict:
                     "description": "Add bounded owned-slot retirement capabilities and documented clear/disable commands; place Snom fkeys in functionKeys with explicit identity context. Unsupported models remain non-destructive.",
                 }
             )
+            if snom_identity:
+                profile_provenance["modifications"].append(
+                    {
+                        "date": "2026-12-28",
+                        "author": "n-IA-hane contributors",
+                        "description": "Compile zero-based loop indices. Project one identity, "
+                        "the first outbound server with its transport and the settings URL. "
+                        "Leave line-dependent function keys untouched.",
+                    }
+                )
+            if indexed_account:
+                profile_provenance["modifications"].append(
+                    {
+                        "date": "2026-12-28",
+                        "author": "n-IA-hane contributors",
+                        "description": "Compile nested account indices. Use the source model's "
+                        "registrar port field and expose the first line and any mapped first key.",
+                    }
+                )
+            if flat_account:
+                profile_provenance["modifications"].append(
+                    {
+                        "date": "2026-12-28",
+                        "author": "n-IA-hane contributors",
+                        "description": "Use first-line registrar host, port, transport and expiry "
+                        "from the original account fields. Leave all keys untouched.",
+                    }
+                )
             if (vendor == "fanvil" and model in _FANVIL_PAGES) or (
                 vendor == "snom" and model in _SNOM_KEYS
             ):

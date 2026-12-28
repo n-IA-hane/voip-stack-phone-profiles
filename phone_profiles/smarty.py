@@ -47,7 +47,7 @@ class Expr:
 
 
 TOKEN = re.compile(
-    r"\s*(?:(\$[A-Za-z_]\w*)|([A-Za-z_]\w*)|([0-9]+(?:\.[0-9]+)?)|"
+    r"\s*(?:(\$[A-Za-z_]\w*(?:@index\b)?)|([A-Za-z_]\w*)|([0-9]+(?:\.[0-9]+)?)|"
     r"('(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\")|"
     r"(===|!==|==|!=|>=|<=|&&|\|\||=>|[.\[\](),:+*/%<>!|=-]))",
     re.DOTALL,
@@ -55,8 +55,9 @@ TOKEN = re.compile(
 
 
 class ExpressionParser:
-    def __init__(self, source: str, assigned: set[str] | None = None):
+    def __init__(self, source: str, assigned: set[str] | None = None, iterator: str = ""):
         self.tokens: list[tuple[str, str]] = []
+        self.iterator = iterator
         pos = 0
         self.assigned = assigned or set()
         while pos < len(source):
@@ -123,7 +124,12 @@ class ExpressionParser:
             name = value[1:]
             if name == "smarty":
                 raise UnsupportedSmarty("Smarty special variable")
-            left = Expr(f"__smarty.{name}" if name in self.assigned else name)
+            if name.endswith("@index"):
+                if name != self.iterator + "@index":
+                    raise UnsupportedSmarty("index requires the current foreach value")
+                left = Expr("loop.index0")
+            else:
+                left = Expr(f"__smarty.{name}" if name in self.assigned else name)
         elif kind == "string":
             try:
                 parsed = ast.literal_eval(value)
@@ -272,23 +278,32 @@ def compile_template(source: str) -> str:
     assigned.update(re.findall(r"\{assign\s+var\s*=\s*['\"]?([A-Za-z_]\w*)", source))
     out = ["{% set __smarty = namespace() %}"] if assigned else []
     stack: list[str] = []
+    iterators: list[str] = []
+
+    def parse(expression: str) -> Expr:
+        return ExpressionParser(expression, assigned, iterators[-1] if iterators else "").parse()
+
     cursor = 0
     # Braces in dialplans are literal. A Smarty-looking directive must be recognised.
-    pattern = re.compile(r"\{(/?[A-Za-z_][^{}]*|\$[^{}]+)\}", re.DOTALL)
+    # Smarty permits a nested variable as a dot index, e.g.
+    # $account.{$row.line_number}.sip_transport. Match the entire tag so a
+    # nested variable cannot leave its surrounding condition as literal text.
+    inner = r"\{(\$[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)\}"
+    pattern = re.compile(r"\{((?:/?[A-Za-z_]|\$)(?:[^{}]|\." + inner + r")*)\}")
     for m in pattern.finditer(source):
         out.append(source[cursor : m.start()])
         cursor = m.end()
-        tag = m.group(1).strip()
+        tag = re.sub(r"\." + inner, r"[\1]", m.group(1).strip())
         name, _, body = tag.partition(" ")
         if tag.startswith("$"):
             assign = re.fullmatch(r"\$([A-Za-z_]\w*)\s*=(?!=)\s*(.*)", tag, re.DOTALL)
             if assign:
-                value = ExpressionParser(assign[2], assigned).parse().code
+                value = parse(assign[2]).code
                 out.append(f"{{% set __smarty.{assign[1]} = {value} %}}")
             else:
-                out.append("{{ " + ExpressionParser(tag, assigned).parse().output() + " }}")
+                out.append("{{ " + parse(tag).output() + " }}")
         elif name in ("if", "elseif"):
-            value = ExpressionParser(body, assigned).parse().truth()
+            value = parse(body).truth()
             if name == "if":
                 stack.append("if")
             elif not stack or stack[-1] != "if":
@@ -304,7 +319,7 @@ def compile_template(source: str) -> str:
             )
             if not loop:
                 raise UnsupportedSmarty("legacy foreach syntax")
-            seq = ExpressionParser(loop[1], assigned).parse().code
+            seq = parse(loop[1]).code
             key, value = loop[2], loop[3]
             if key:
                 seq = f"({seq}.items() if {seq} is mapping else [])"
@@ -314,9 +329,11 @@ def compile_template(source: str) -> str:
                 var = value
             out.append(f"{{% for {var} in {seq} %}}")
             stack.append("foreach")
+            iterators.append(value)
         elif name == "foreachelse":
             if not stack or stack[-1] != "foreach":
                 raise UnsupportedSmarty("orphan foreachelse")
+            iterators[-1] = ""
             out.append("{% else %}")
         elif name == "for":
             loop = re.fullmatch(
@@ -326,17 +343,18 @@ def compile_template(source: str) -> str:
             )
             if not loop:
                 raise UnsupportedSmarty("for syntax")
-            start = ExpressionParser(loop[2], assigned).parse().code
-            end = ExpressionParser(loop[3], assigned).parse().code
+            start = parse(loop[2]).code
+            end = parse(loop[3]).code
             out.append(f"{{% for {loop[1]} in range({start},({end})+1,{loop[4] or 1}) %}}")
             stack.append("for")
+            iterators.append("")
         elif name == "assign":
             assign = re.fullmatch(
                 r"var\s*=\s*['\"]?([A-Za-z_]\w*)['\"]?\s+value\s*=\s*(.*)", body, re.DOTALL
             )
             if not assign:
                 raise UnsupportedSmarty("assign syntax")
-            value = ExpressionParser(assign[2], assigned).parse().code
+            value = parse(assign[2]).code
             out.append(f"{{% set __smarty.{assign[1]} = {value} %}}")
         elif name == "strip":
             raise UnsupportedSmarty("nested or unbalanced strip block")
@@ -348,6 +366,8 @@ def compile_template(source: str) -> str:
             closing = name[1:]
             if not stack or stack.pop() != closing:
                 raise UnsupportedSmarty(f"unbalanced {name}")
+            if closing in ("for", "foreach"):
+                iterators.pop()
             out.append(
                 {
                     "if": "{% endif %}",
@@ -357,7 +377,7 @@ def compile_template(source: str) -> str:
                 }[closing]
             )
         elif "(" in tag:
-            out.append("{{ " + ExpressionParser(tag, assigned).parse().output() + " }}")
+            out.append("{{ " + parse(tag).output() + " }}")
         else:
             raise UnsupportedSmarty(f"directive {name}")
     out.append(source[cursor:])

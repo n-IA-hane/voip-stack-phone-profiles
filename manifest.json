@@ -18175,7 +18175,7 @@
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "expression token: '@index eq 48'"
+      "reason": "Snom sparse identity mapping unavailable"
     },
     {
       "schema_version": 1,
@@ -18199,7 +18199,7 @@
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "expression token: '@index eq 48'"
+      "reason": "Snom sparse identity mapping unavailable"
     },
     {
       "schema_version": 1,
@@ -18207,23 +18207,54 @@
       "vendor": "snom",
       "family": "snom",
       "model": "D120",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "expression token: '@index eq 1'"
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/snom/D120.zip",
+        "sha256": "5cab36a4b6b9b49f137ddb5ae18caa8e340872091b12933c2ab585db7bc10efd",
+        "size": 88745
+      }
     },
     {
       "schema_version": 1,
@@ -18231,23 +18262,54 @@
       "vendor": "snom",
       "family": "snom",
       "model": "D315",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "expression token: '@index eq 3'"
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/snom/D315.zip",
+        "sha256": "168438e6642988a71ee9d00a79213d4e9326f94d2c82f7c517b731391258ea04",
+        "size": 85197
+      }
     },
     {
       "schema_version": 1,
@@ -18255,23 +18317,54 @@
       "vendor": "snom",
       "family": "snom",
       "model": "D345",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "expression token: '@index eq 11'"
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/snom/D345.zip",
+        "sha256": "dff94c237963633cc19cf00dd1ed0a3b6e4cfbd2d1ed1ce27b7cccca3c91a31a",
+        "size": 85203
+      }
     },
     {
       "schema_version": 1,
@@ -18279,23 +18372,54 @@
       "vendor": "snom",
       "family": "snom",
       "model": "D375",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "expression token: '@index eq 11'"
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/snom/D375.zip",
+        "sha256": "29081b4f90e7e8d83517aa3730cc04219159a0eaad50969ebfaae4d575757be5",
+        "size": 86025
+      }
     },
     {
       "schema_version": 1,
@@ -18303,23 +18427,54 @@
       "vendor": "snom",
       "family": "snom",
       "model": "D385",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "expression token: '@index eq 11'"
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/snom/D385.zip",
+        "sha256": "5d8672fcf95c5e212ff8d7ce5c3ec381bae6d2cad6189548b22de1ec1dcb97e0",
+        "size": 86027
+      }
     },
     {
       "schema_version": 1,
@@ -18327,23 +18482,54 @@
       "vendor": "snom",
       "family": "snom",
       "model": "D712",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "expression token: '@index eq 3'"
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/snom/D712.zip",
+        "sha256": "93e17fea0fd8ebfb63f440639ac960b5d8603f4b8afe4557450bf39a4801453a",
+        "size": 90647
+      }
     },
     {
       "schema_version": 1,
@@ -18351,23 +18537,54 @@
       "vendor": "snom",
       "family": "snom",
       "model": "D715",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "expression token: '@index eq 3'"
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/snom/D715.zip",
+        "sha256": "c5ab2b992afa7096f63f8e437502af36e412e41b554992f4b347a926b28ba2d9",
+        "size": 90789
+      }
     },
     {
       "schema_version": 1,
@@ -18375,23 +18592,54 @@
       "vendor": "snom",
       "family": "snom",
       "model": "D717",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "expression token: '@index eq 5'"
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/snom/D717.zip",
+        "sha256": "f3538ca349207b04aabdf339aa8f106cc86c5393944c59bee595eea9264988e2",
+        "size": 99427
+      }
     },
     {
       "schema_version": 1,
@@ -18399,23 +18647,54 @@
       "vendor": "snom",
       "family": "snom",
       "model": "D725",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "expression token: '@index eq 11'"
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/snom/D725.zip",
+        "sha256": "cebaa2dacaacf857b03659cb234ccf739711a87286ee62073ce448afd4ece59b",
+        "size": 91605
+      }
     },
     {
       "schema_version": 1,
@@ -18423,23 +18702,54 @@
       "vendor": "snom",
       "family": "snom",
       "model": "D735",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "expression token: '@index eq 11'"
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/snom/D735.zip",
+        "sha256": "eabac66dfdadf775666f966feea97766243aa49caab3759e5d27e7fe1ed9253c",
+        "size": 101574
+      }
     },
     {
       "schema_version": 1,
@@ -18447,23 +18757,54 @@
       "vendor": "snom",
       "family": "snom",
       "model": "D745",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "orphan else"
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/snom/D745.zip",
+        "sha256": "38ccd924cbcc98892425e411d1bbd2e2d08aac7456a915e40b8970d8e0076a17",
+        "size": 94206
+      }
     },
     {
       "schema_version": 1,
@@ -18471,23 +18812,54 @@
       "vendor": "snom",
       "family": "snom",
       "model": "D765",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "expression token: '@index eq 11'"
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/snom/D765.zip",
+        "sha256": "2fb41af0e889e590edc96aab76689ccbe84d01af10cee90290a6824ec6c98e2c",
+        "size": 94617
+      }
     },
     {
       "schema_version": 1,
@@ -18495,23 +18867,54 @@
       "vendor": "snom",
       "family": "snom",
       "model": "D785",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "expression token: '@index eq 11'"
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/snom/D785.zip",
+        "sha256": "2adffc29cb3ce72ace6e2ca5bf4eaa4dc8c1ccb77406067c2baa1154d2b21e47",
+        "size": 96898
+      }
     },
     {
       "schema_version": 1,
@@ -18519,23 +18922,54 @@
       "vendor": "snom",
       "family": "snom",
       "model": "D812",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "expression token: '@index eq 11'"
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/snom/D812.zip",
+        "sha256": "4533f4ffa1a47d413c3d5c1d86d21359da629f34060119a1d8ab02be32fff277",
+        "size": 93198
+      }
     },
     {
       "schema_version": 1,
@@ -18543,23 +18977,54 @@
       "vendor": "snom",
       "family": "snom",
       "model": "D815",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "expression token: '@index eq 11'"
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/snom/D815.zip",
+        "sha256": "5023900188a3fae82227220f836422182212404e51db9f48370f390c9c78d5e8",
+        "size": 93112
+      }
     },
     {
       "schema_version": 1,
@@ -18567,23 +19032,54 @@
       "vendor": "snom",
       "family": "snom",
       "model": "D862",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "expression token: '@index eq 11'"
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/snom/D862.zip",
+        "sha256": "8a745e81e1730d0644730c4d8df735df3e179c3ab52a421aa25373f6d116a6cd",
+        "size": 96662
+      }
     },
     {
       "schema_version": 1,
@@ -18591,23 +19087,54 @@
       "vendor": "snom",
       "family": "snom",
       "model": "D865",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "delivery": {
+          "manual": "{mac}.xml",
+          "dhcp": "{mac}.xml",
+          "pnp": "{mac}.xml"
+        }
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "expression token: '@index eq 11'"
+      "outputs": [
+        {
+          "path": "{mac}.xml",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/snom/D865.zip",
+        "sha256": "01c8d06ae1094d592acee1b8043ca7d52e719c62c8fb5873d2c4b43fd1225f49",
+        "size": 96662
+      }
     },
     {
       "schema_version": 1,
@@ -18631,7 +19158,7 @@
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "expression token: '@index eq 8'"
+      "reason": "Snom sparse identity mapping unavailable"
     },
     {
       "schema_version": 1,
@@ -18655,7 +19182,7 @@
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "expression token: '@index eq 48'"
+      "reason": "Snom sparse identity mapping unavailable"
     },
     {
       "schema_version": 1,
@@ -18663,23 +19190,54 @@
       "vendor": "snom",
       "family": "snom",
       "model": "PA1",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "delivery": {
+          "manual": "{mac}.cfg",
+          "dhcp": "{mac}.cfg",
+          "pnp": "{mac}.cfg"
+        }
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "expression token: '@index eq 3'"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/snom/PA1.zip",
+        "sha256": "ca13417b06818a239a57b07101efb905e825a05ddc2081a263cba6b3aefb6a94",
+        "size": 203077
+      }
     },
     {
       "schema_version": 1,
@@ -18687,23 +19245,54 @@
       "vendor": "snom",
       "family": "snom",
       "model": "PA1plus",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account",
+          "provision"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": false,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": [],
+        "delivery": {
+          "manual": "{mac}.cfg",
+          "dhcp": "{mac}.cfg",
+          "pnp": "{mac}.cfg"
+        }
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "expression token: '@index eq 3'"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "xml"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "provision"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/snom/PA1plus.zip",
+        "sha256": "dcfa73baafbd8de1add822d9d19a438417f703c81940ba46df7642c6afe0ac79",
+        "size": 225885
+      }
     },
     {
       "schema_version": 1,
@@ -18735,23 +19324,47 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "ax83h",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "orphan else"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/ax83h.zip",
+        "sha256": "efd9a3dc7b4dcd1ded3f47388de3040ab5ad73587da10b603f0415e2ff1a9c1c",
+        "size": 254157
+      }
     },
     {
       "schema_version": 1,
@@ -18759,23 +19372,47 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "ax86r",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "orphan else"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/ax86r.zip",
+        "sha256": "738f81e283ac3070c7198294b4c4a563e7c80d635882ee495b7ca3430ab6c788",
+        "size": 254157
+      }
     },
     {
       "schema_version": 1,
@@ -18852,23 +19489,68 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "cp920",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
-        "key_slots": [],
-        "functions": [],
+        "max_lines": 1,
+        "key_slots": [
+          {
+            "slot": "1",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "line",
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ]
+          }
+        ],
+        "functions": [
+          "sip_account",
+          "line",
+          "speed_dial",
+          "blf",
+          "queue_login",
+          "queue_pause",
+          "park"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "unbalanced /if"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "keys"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/cp920.zip",
+        "sha256": "80ac362a69a262bfe31efaafdd1934c351653057aeb412993d78c3feab55fa7d",
+        "size": 373711
+      }
     },
     {
       "schema_version": 1,
@@ -18876,23 +19558,68 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "cp925",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
-        "key_slots": [],
-        "functions": [],
+        "max_lines": 1,
+        "key_slots": [
+          {
+            "slot": "1",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "line",
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ]
+          }
+        ],
+        "functions": [
+          "sip_account",
+          "line",
+          "speed_dial",
+          "blf",
+          "queue_login",
+          "queue_pause",
+          "park"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "unbalanced /if"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "keys"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/cp925.zip",
+        "sha256": "97ade9d4b31e78b97743d490298b3a0bdbbce60e2e56c5429592689c5ffcaa98",
+        "size": 373711
+      }
     },
     {
       "schema_version": 1,
@@ -18900,23 +19627,68 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "cp960",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
-        "key_slots": [],
-        "functions": [],
+        "max_lines": 1,
+        "key_slots": [
+          {
+            "slot": "1",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "line",
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ]
+          }
+        ],
+        "functions": [
+          "sip_account",
+          "line",
+          "speed_dial",
+          "blf",
+          "queue_login",
+          "queue_pause",
+          "park"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "unbalanced /if"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "keys"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/cp960.zip",
+        "sha256": "c2030205e4a54bc8833dd118aa7b672fe95d56f43dde00b413262b06c0dc6c04",
+        "size": 373630
+      }
     },
     {
       "schema_version": 1,
@@ -18924,23 +19696,68 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "cp965",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
-        "key_slots": [],
-        "functions": [],
+        "max_lines": 1,
+        "key_slots": [
+          {
+            "slot": "1",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "line",
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ]
+          }
+        ],
+        "functions": [
+          "sip_account",
+          "line",
+          "speed_dial",
+          "blf",
+          "queue_login",
+          "queue_pause",
+          "park"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "unbalanced /if"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "keys"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/cp965.zip",
+        "sha256": "59f9f9525fd218c1ea9e46bab2ed9077c72c34f451ea492c0112e4e0cb82f502",
+        "size": 369153
+      }
     },
     {
       "schema_version": 1,
@@ -18948,23 +19765,47 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "t19p",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "Yealink sparse account mapping unavailable"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/t19p.zip",
+        "sha256": "3cea0059bfcfb39bb7ea64d1e40e0a080d516355ad4fed1aa0b1fa0ec9125cf3",
+        "size": 494231
+      }
     },
     {
       "schema_version": 1,
@@ -18972,23 +19813,47 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "t20p",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "Yealink sparse account mapping unavailable"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/t20p.zip",
+        "sha256": "86df4a9d242d9a52b56e508bf2a586829d4d07924b3ec921712a4d5637ca52b7",
+        "size": 494353
+      }
     },
     {
       "schema_version": 1,
@@ -19065,23 +19930,47 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "t22p",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "Yealink sparse account mapping unavailable"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/t22p.zip",
+        "sha256": "e4c723bded0bf45b788dbbd9d654cb811ceef3ac4c86f77d77c40d9f9baba3a2",
+        "size": 494225
+      }
     },
     {
       "schema_version": 1,
@@ -19293,23 +20182,47 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "t26p",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "Yealink sparse account mapping unavailable"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/t26p.zip",
+        "sha256": "dc0569bbd475e6c14e969b3f67eccae18b0884504294b623a6321e4b033a2c9d",
+        "size": 508793
+      }
     },
     {
       "schema_version": 1,
@@ -20072,23 +20985,47 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "t28p",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
+        "max_lines": 1,
         "key_slots": [],
-        "functions": [],
+        "functions": [
+          "sip_account"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "Yealink sparse account mapping unavailable"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/t28p.zip",
+        "sha256": "bef5bb4c96d31de7bc7c3d7fcdd71ac85461a661fbebc22c0d90521b93791840",
+        "size": 507982
+      }
     },
     {
       "schema_version": 1,
@@ -20581,7 +21518,7 @@
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "orphan else"
+      "reason": "unbalanced /if"
     },
     {
       "schema_version": 1,
@@ -20678,23 +21615,68 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "t31w",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
-        "key_slots": [],
-        "functions": [],
+        "max_lines": 1,
+        "key_slots": [
+          {
+            "slot": "1",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "line",
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ]
+          }
+        ],
+        "functions": [
+          "sip_account",
+          "line",
+          "speed_dial",
+          "blf",
+          "queue_login",
+          "queue_pause",
+          "park"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "unbalanced /if"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "keys"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/t31w.zip",
+        "sha256": "d467d5a4f34ed5891e2d8a11ffc1b71bc1c42e9cbaeac5b8d112447ba6b2fbc2",
+        "size": 358251
+      }
     },
     {
       "schema_version": 1,
@@ -21015,23 +21997,68 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "t34w",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
-        "key_slots": [],
-        "functions": [],
+        "max_lines": 1,
+        "key_slots": [
+          {
+            "slot": "1",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "line",
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ]
+          }
+        ],
+        "functions": [
+          "sip_account",
+          "line",
+          "speed_dial",
+          "blf",
+          "queue_login",
+          "queue_pause",
+          "park"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "orphan else"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "keys"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/t34w.zip",
+        "sha256": "2623079a0c99437a8826fd04132f5e23a14e4a45944d2500a9805a64a8d412d4",
+        "size": 279236
+      }
     },
     {
       "schema_version": 1,
@@ -23138,23 +24165,68 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "t44w",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
-        "key_slots": [],
-        "functions": [],
+        "max_lines": 1,
+        "key_slots": [
+          {
+            "slot": "1",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "line",
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ]
+          }
+        ],
+        "functions": [
+          "sip_account",
+          "line",
+          "speed_dial",
+          "blf",
+          "queue_login",
+          "queue_pause",
+          "park"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "orphan else"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "keys"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/t44w.zip",
+        "sha256": "ea6b179b8796bea777ef659f13f5d9bdcef8492575e43aab1c2fee0746a8ebe9",
+        "size": 278808
+      }
     },
     {
       "schema_version": 1,
@@ -25452,23 +26524,68 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "t48u",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
-        "key_slots": [],
-        "functions": [],
+        "max_lines": 1,
+        "key_slots": [
+          {
+            "slot": "1",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "line",
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ]
+          }
+        ],
+        "functions": [
+          "sip_account",
+          "line",
+          "speed_dial",
+          "blf",
+          "queue_login",
+          "queue_pause",
+          "park"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "unbalanced /if"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "keys"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/t48u.zip",
+        "sha256": "ff101f4233503f7ba14a6436cf869244f7b24a71b3b2b0f8cd310a9e95802d67",
+        "size": 366675
+      }
     },
     {
       "schema_version": 1,
@@ -25561,7 +26678,7 @@
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "orphan else"
+      "reason": "unbalanced /if"
     },
     {
       "schema_version": 1,
@@ -27169,23 +28286,68 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "t54w",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
-        "key_slots": [],
-        "functions": [],
+        "max_lines": 1,
+        "key_slots": [
+          {
+            "slot": "1",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "line",
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ]
+          }
+        ],
+        "functions": [
+          "sip_account",
+          "line",
+          "speed_dial",
+          "blf",
+          "queue_login",
+          "queue_pause",
+          "park"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "unbalanced /if"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "keys"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/t54w.zip",
+        "sha256": "bf637136a587c84c625fb61a56e11474ad3df3ad137bf131c3bda59930cbc052",
+        "size": 358009
+      }
     },
     {
       "schema_version": 1,
@@ -28458,23 +29620,68 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "t58v",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
-        "key_slots": [],
-        "functions": [],
+        "max_lines": 1,
+        "key_slots": [
+          {
+            "slot": "1",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "line",
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ]
+          }
+        ],
+        "functions": [
+          "sip_account",
+          "line",
+          "speed_dial",
+          "blf",
+          "queue_login",
+          "queue_pause",
+          "park"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "unbalanced /if"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "keys"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/t58v.zip",
+        "sha256": "c3e1b6a3893b55e84bcc84975dade5dd1f1a4991b707ff9db9ce95406e96256b",
+        "size": 362277
+      }
     },
     {
       "schema_version": 1,
@@ -28482,23 +29689,68 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "t58w",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
-        "key_slots": [],
-        "functions": [],
+        "max_lines": 1,
+        "key_slots": [
+          {
+            "slot": "1",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "line",
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ]
+          }
+        ],
+        "functions": [
+          "sip_account",
+          "line",
+          "speed_dial",
+          "blf",
+          "queue_login",
+          "queue_pause",
+          "park"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "unbalanced /if"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "keys"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/t58w.zip",
+        "sha256": "fcc76624e4e0445c315a692da0b5eacea5fcb074cbd3ddca34d9e5820261f286",
+        "size": 399193
+      }
     },
     {
       "schema_version": 1,
@@ -28530,23 +29782,68 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "t73u",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
-        "key_slots": [],
-        "functions": [],
+        "max_lines": 1,
+        "key_slots": [
+          {
+            "slot": "1",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "line",
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ]
+          }
+        ],
+        "functions": [
+          "sip_account",
+          "line",
+          "speed_dial",
+          "blf",
+          "queue_login",
+          "queue_pause",
+          "park"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "unbalanced /if"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "keys"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/t73u.zip",
+        "sha256": "f635c2d2452df2b56f03c858836b13dee3948975e457950410c7ae85ec515d0a",
+        "size": 358257
+      }
     },
     {
       "schema_version": 1,
@@ -28554,23 +29851,68 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "t73w",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
-        "key_slots": [],
-        "functions": [],
+        "max_lines": 1,
+        "key_slots": [
+          {
+            "slot": "1",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "line",
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ]
+          }
+        ],
+        "functions": [
+          "sip_account",
+          "line",
+          "speed_dial",
+          "blf",
+          "queue_login",
+          "queue_pause",
+          "park"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "unbalanced /if"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "keys"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/t73w.zip",
+        "sha256": "15d248bd11b8948ef9a682a160e5cafc0eb22e2b3b72b47e66f6a99f356517f8",
+        "size": 358839
+      }
     },
     {
       "schema_version": 1,
@@ -28578,23 +29920,68 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "t74u",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
-        "key_slots": [],
-        "functions": [],
+        "max_lines": 1,
+        "key_slots": [
+          {
+            "slot": "1",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "line",
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ]
+          }
+        ],
+        "functions": [
+          "sip_account",
+          "line",
+          "speed_dial",
+          "blf",
+          "queue_login",
+          "queue_pause",
+          "park"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "unbalanced /if"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "keys"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/t74u.zip",
+        "sha256": "b794ad54910f16a7aef06443361926cdc243f7cf9df35c10df6bac232b59fa69",
+        "size": 358257
+      }
     },
     {
       "schema_version": 1,
@@ -28602,23 +29989,68 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "t74w",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
-        "key_slots": [],
-        "functions": [],
+        "max_lines": 1,
+        "key_slots": [
+          {
+            "slot": "1",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "line",
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ]
+          }
+        ],
+        "functions": [
+          "sip_account",
+          "line",
+          "speed_dial",
+          "blf",
+          "queue_login",
+          "queue_pause",
+          "park"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "unbalanced /if"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "keys"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/t74w.zip",
+        "sha256": "c049fad51fc4084e646ea20d022fa44bbebb1726c4396c655ede2e1a8b22c47e",
+        "size": 358848
+      }
     },
     {
       "schema_version": 1,
@@ -28626,23 +30058,68 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "t77u",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
-        "key_slots": [],
-        "functions": [],
+        "max_lines": 1,
+        "key_slots": [
+          {
+            "slot": "1",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "line",
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ]
+          }
+        ],
+        "functions": [
+          "sip_account",
+          "line",
+          "speed_dial",
+          "blf",
+          "queue_login",
+          "queue_pause",
+          "park"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "unbalanced /if"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "keys"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/t77u.zip",
+        "sha256": "96dd247bf0a92190bad93f835fdb8c12a7dd22f6cf702291b70a020b6fa2c782",
+        "size": 358257
+      }
     },
     {
       "schema_version": 1,
@@ -28650,23 +30127,68 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "t85w",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
-        "key_slots": [],
-        "functions": [],
+        "max_lines": 1,
+        "key_slots": [
+          {
+            "slot": "1",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "line",
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ]
+          }
+        ],
+        "functions": [
+          "sip_account",
+          "line",
+          "speed_dial",
+          "blf",
+          "queue_login",
+          "queue_pause",
+          "park"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "unbalanced /if"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "keys"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/t85w.zip",
+        "sha256": "3e32c043cb60a9d3a42aac49b6b44b4d7d831e89bd4d56b97207ca242dba906c",
+        "size": 358257
+      }
     },
     {
       "schema_version": 1,
@@ -28674,23 +30196,68 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "t87w",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
-        "key_slots": [],
-        "functions": [],
+        "max_lines": 1,
+        "key_slots": [
+          {
+            "slot": "1",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "line",
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ]
+          }
+        ],
+        "functions": [
+          "sip_account",
+          "line",
+          "speed_dial",
+          "blf",
+          "queue_login",
+          "queue_pause",
+          "park"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "unbalanced /if"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "keys"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/t87w.zip",
+        "sha256": "098e55dad7abacd3a232e74cbde4fa7e04e40945cb826ed989223efdea026264",
+        "size": 358257
+      }
     },
     {
       "schema_version": 1,
@@ -28698,23 +30265,68 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "t88v",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
-        "key_slots": [],
-        "functions": [],
+        "max_lines": 1,
+        "key_slots": [
+          {
+            "slot": "1",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "line",
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ]
+          }
+        ],
+        "functions": [
+          "sip_account",
+          "line",
+          "speed_dial",
+          "blf",
+          "queue_login",
+          "queue_pause",
+          "park"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "unbalanced /if"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "keys"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/t88v.zip",
+        "sha256": "03d4a54d972f0db454cb7253bddf8ffb5178830b4d3984e0b6976d41b9d29c39",
+        "size": 358257
+      }
     },
     {
       "schema_version": 1,
@@ -28722,23 +30334,68 @@
       "vendor": "yealink",
       "family": "yealink",
       "model": "t88w",
-      "status": "imported",
+      "status": "software_validated",
       "capabilities": {
-        "max_lines": 0,
-        "key_slots": [],
-        "functions": [],
+        "max_lines": 1,
+        "key_slots": [
+          {
+            "slot": "1",
+            "max_value_bytes": 64,
+            "max_label_bytes": 16,
+            "functions": [
+              "line",
+              "speed_dial",
+              "blf",
+              "queue_login",
+              "queue_pause",
+              "park"
+            ]
+          }
+        ],
+        "functions": [
+          "sip_account",
+          "line",
+          "speed_dial",
+          "blf",
+          "queue_login",
+          "queue_pause",
+          "park"
+        ],
         "languages": {},
-        "capability_basis": "not_validated",
+        "capability_basis": "upstream_template_subset",
+        "limit_semantics": "maximum_generated_by_this_projection_not_hardware_maximum",
+        "separate_subscription_target": false,
+        "separate_pickup_target": true,
+        "projection_qualification": "software_only",
+        "partial_merge_qualification": "not_physically_verified",
         "clear_keys": false,
-        "disable_lines": false
+        "disable_lines": false,
+        "retirement_qualification": "unsupported",
+        "retirement_evidence": []
       },
       "source_commit": "07f0d76acd044e8a07d2f87aeb50bf59f856393b",
       "qualification": {
-        "software": false,
+        "software": true,
         "physical": false,
         "partial_merge": "not_physically_verified"
       },
-      "reason": "unbalanced /if"
+      "outputs": [
+        {
+          "path": "{mac}.cfg",
+          "template": "templates/config.jinja2",
+          "format": "cfg"
+        }
+      ],
+      "managed_sections": [
+        "sip_accounts",
+        "keys"
+      ],
+      "merge_verification": "not_physically_verified",
+      "bundle": {
+        "path": "bundles/yealink/t88w.zip",
+        "sha256": "99a3302ad7961cc6cea8c32b6916e312f354085690525f853bc3e0c9a7e9f216",
+        "size": 358255
+      }
     },
     {
       "schema_version": 1,
@@ -29128,5 +30785,5 @@
       }
     }
   ],
-  "catalog_revision": "4483235cfe34fa746abc48f30c1c40435a2ea4fec001a2c0151d9ed85f526fff"
+  "catalog_revision": "0fd95eadb3f0b6d5332e17ac9198d45413a8980e0c69f369950289e378d25d8f"
 }

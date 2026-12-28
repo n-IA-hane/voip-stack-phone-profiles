@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Compare local profiles with the public Yeastar Appliance PnP phone list
+  offline, including named variants, kits and firmware requirements.
+- Configure the first SIP line on [19 Snom and 27 Yealink models](CONTRACT.md#indexed-account-templates)
+  using the retained model templates. Snom D and PA profiles leave function
+  keys untouched. The new Yealink profiles include a first line key when
+  their source provides one.
+
 - Set shortcuts on individual Fanvil memory pages and on the built-in
   keys of Snom 300, 320, 720 and 820 phones. Clear a managed key without
   sending the rest of the page.

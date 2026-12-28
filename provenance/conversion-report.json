@@ -1,12 +1,12 @@
 {
   "source_files": 612,
   "conversion": {
-    "converted": 449,
-    "imported": 163
+    "converted": 497,
+    "imported": 115
   },
   "profiles": {
-    "software_validated": 98,
-    "imported": 104
+    "software_validated": 144,
+    "imported": 58
   },
   "files": [
     {
@@ -662,128 +662,103 @@
     },
     {
       "path": "snom/C520/directory.xml",
-      "status": "imported",
-      "reason": "expression token: '@index'"
+      "status": "converted"
     },
     {
       "path": "snom/C520/{$mac}.xml",
-      "status": "imported",
-      "reason": "expression token: '@index eq 48'"
+      "status": "converted"
     },
     {
       "path": "snom/C620/directory.xml",
-      "status": "imported",
-      "reason": "expression token: '@index'"
+      "status": "converted"
     },
     {
       "path": "snom/C620/{$mac}.xml",
-      "status": "imported",
-      "reason": "expression token: '@index eq 48'"
+      "status": "converted"
     },
     {
       "path": "snom/D120/{$mac}.xml",
-      "status": "imported",
-      "reason": "expression token: '@index eq 1'"
+      "status": "converted"
     },
     {
       "path": "snom/D315/{$mac}.xml",
-      "status": "imported",
-      "reason": "expression token: '@index eq 3'"
+      "status": "converted"
     },
     {
       "path": "snom/D345/{$mac}.xml",
-      "status": "imported",
-      "reason": "expression token: '@index eq 11'"
+      "status": "converted"
     },
     {
       "path": "snom/D375/{$mac}.xml",
-      "status": "imported",
-      "reason": "expression token: '@index eq 11'"
+      "status": "converted"
     },
     {
       "path": "snom/D385/{$mac}.xml",
-      "status": "imported",
-      "reason": "expression token: '@index eq 11'"
+      "status": "converted"
     },
     {
       "path": "snom/D712/{$mac}.xml",
-      "status": "imported",
-      "reason": "expression token: '@index eq 3'"
+      "status": "converted"
     },
     {
       "path": "snom/D715/{$mac}.xml",
-      "status": "imported",
-      "reason": "expression token: '@index eq 3'"
+      "status": "converted"
     },
     {
       "path": "snom/D717/{$mac}.xml",
-      "status": "imported",
-      "reason": "expression token: '@index eq 5'"
+      "status": "converted"
     },
     {
       "path": "snom/D725/{$mac}.xml",
-      "status": "imported",
-      "reason": "expression token: '@index eq 11'"
+      "status": "converted"
     },
     {
       "path": "snom/D735/{$mac}.xml",
-      "status": "imported",
-      "reason": "expression token: '@index eq 11'"
+      "status": "converted"
     },
     {
       "path": "snom/D745/{$mac}.xml",
-      "status": "imported",
-      "reason": "orphan else"
+      "status": "converted"
     },
     {
       "path": "snom/D765/{$mac}.xml",
-      "status": "imported",
-      "reason": "expression token: '@index eq 11'"
+      "status": "converted"
     },
     {
       "path": "snom/D785/{$mac}.xml",
-      "status": "imported",
-      "reason": "expression token: '@index eq 11'"
+      "status": "converted"
     },
     {
       "path": "snom/D812/{$mac}.xml",
-      "status": "imported",
-      "reason": "expression token: '@index eq 11'"
+      "status": "converted"
     },
     {
       "path": "snom/D815/{$mac}.xml",
-      "status": "imported",
-      "reason": "expression token: '@index eq 11'"
+      "status": "converted"
     },
     {
       "path": "snom/D862/{$mac}.xml",
-      "status": "imported",
-      "reason": "expression token: '@index eq 11'"
+      "status": "converted"
     },
     {
       "path": "snom/D865/{$mac}.xml",
-      "status": "imported",
-      "reason": "expression token: '@index eq 11'"
+      "status": "converted"
     },
     {
       "path": "snom/M100KLE/{$mac}.xml",
-      "status": "imported",
-      "reason": "expression token: '@index eq 8'"
+      "status": "converted"
     },
     {
       "path": "snom/M500KLE/{$mac}.xml",
-      "status": "imported",
-      "reason": "expression token: '@index eq 48'"
+      "status": "converted"
     },
     {
       "path": "snom/PA1/{$mac}.cfg",
-      "status": "imported",
-      "reason": "expression token: '@index eq 3'"
+      "status": "converted"
     },
     {
       "path": "snom/PA1plus/{$mac}.cfg",
-      "status": "imported",
-      "reason": "expression token: '@index eq 3'"
+      "status": "converted"
     },
     {
       "path": "snom/m3/{$mac}.cfg",
@@ -812,8 +787,7 @@
     },
     {
       "path": "yealink/ax83h/{$mac}.cfg",
-      "status": "imported",
-      "reason": "orphan else"
+      "status": "converted"
     },
     {
       "path": "yealink/ax86r/directory.xml",
@@ -838,8 +812,7 @@
     },
     {
       "path": "yealink/ax86r/{$mac}.cfg",
-      "status": "imported",
-      "reason": "orphan else"
+      "status": "converted"
     },
     {
       "path": "yealink/cp860/directory.xml",
@@ -889,8 +862,7 @@
     },
     {
       "path": "yealink/cp920/{$mac}.cfg",
-      "status": "imported",
-      "reason": "unbalanced /if"
+      "status": "converted"
     },
     {
       "path": "yealink/cp925/directory.xml",
@@ -915,8 +887,7 @@
     },
     {
       "path": "yealink/cp925/{$mac}.cfg",
-      "status": "imported",
-      "reason": "unbalanced /if"
+      "status": "converted"
     },
     {
       "path": "yealink/cp960/directory.xml",
@@ -941,8 +912,7 @@
     },
     {
       "path": "yealink/cp960/{$mac}.cfg",
-      "status": "imported",
-      "reason": "unbalanced /if"
+      "status": "converted"
     },
     {
       "path": "yealink/cp965/y000000000000.boot",
@@ -954,8 +924,7 @@
     },
     {
       "path": "yealink/cp965/{$mac}.cfg",
-      "status": "imported",
-      "reason": "unbalanced /if"
+      "status": "converted"
     },
     {
       "path": "yealink/t19p/directory.xml",
@@ -1272,7 +1241,7 @@
     {
       "path": "yealink/t2x/{$mac}.cfg",
       "status": "imported",
-      "reason": "orphan else"
+      "reason": "unbalanced /if"
     },
     {
       "path": "yealink/t31g/directory.xml",
@@ -1322,8 +1291,7 @@
     },
     {
       "path": "yealink/t31w/{$mac}.cfg",
-      "status": "imported",
-      "reason": "unbalanced /if"
+      "status": "converted"
     },
     {
       "path": "yealink/t32g/directory.xml",
@@ -1398,8 +1366,7 @@
     },
     {
       "path": "yealink/t34w/{$mac}.cfg",
-      "status": "imported",
-      "reason": "orphan else"
+      "status": "converted"
     },
     {
       "path": "yealink/t38g/directory.xml",
@@ -1649,8 +1616,7 @@
     },
     {
       "path": "yealink/t44w/{$mac}.cfg",
-      "status": "imported",
-      "reason": "orphan else"
+      "status": "converted"
     },
     {
       "path": "yealink/t46g/directory.xml",
@@ -1800,8 +1766,7 @@
     },
     {
       "path": "yealink/t48u/{$mac}.cfg",
-      "status": "imported",
-      "reason": "unbalanced /if"
+      "status": "converted"
     },
     {
       "path": "yealink/t49g/directory.xml",
@@ -1908,7 +1873,7 @@
     {
       "path": "yealink/t4x/{$mac}.cfg",
       "status": "imported",
-      "reason": "orphan else"
+      "reason": "unbalanced /if"
     },
     {
       "path": "yealink/t4x/{mac}.boot",
@@ -2037,8 +2002,7 @@
     },
     {
       "path": "yealink/t54w/{$mac}.cfg",
-      "status": "imported",
-      "reason": "unbalanced /if"
+      "status": "converted"
     },
     {
       "path": "yealink/t56a/directory.xml",
@@ -2138,8 +2102,7 @@
     },
     {
       "path": "yealink/t58v/{$mac}.cfg",
-      "status": "imported",
-      "reason": "unbalanced /if"
+      "status": "converted"
     },
     {
       "path": "yealink/t58w/directory.xml",
@@ -2160,8 +2123,7 @@
     },
     {
       "path": "yealink/t58w/{$mac}.cfg",
-      "status": "imported",
-      "reason": "unbalanced /if"
+      "status": "converted"
     },
     {
       "path": "yealink/t5x/directory.xml",
@@ -2228,8 +2190,7 @@
     },
     {
       "path": "yealink/t73u/{$mac}.cfg",
-      "status": "imported",
-      "reason": "unbalanced /if"
+      "status": "converted"
     },
     {
       "path": "yealink/t73w/directory.xml",
@@ -2254,8 +2215,7 @@
     },
     {
       "path": "yealink/t73w/{$mac}.cfg",
-      "status": "imported",
-      "reason": "unbalanced /if"
+      "status": "converted"
     },
     {
       "path": "yealink/t74u/directory.xml",
@@ -2280,8 +2240,7 @@
     },
     {
       "path": "yealink/t74u/{$mac}.cfg",
-      "status": "imported",
-      "reason": "unbalanced /if"
+      "status": "converted"
     },
     {
       "path": "yealink/t74w/directory.xml",
@@ -2306,8 +2265,7 @@
     },
     {
       "path": "yealink/t74w/{$mac}.cfg",
-      "status": "imported",
-      "reason": "unbalanced /if"
+      "status": "converted"
     },
     {
       "path": "yealink/t77u/directory.xml",
@@ -2332,8 +2290,7 @@
     },
     {
       "path": "yealink/t77u/{$mac}.cfg",
-      "status": "imported",
-      "reason": "unbalanced /if"
+      "status": "converted"
     },
     {
       "path": "yealink/t85w/directory.xml",
@@ -2358,8 +2315,7 @@
     },
     {
       "path": "yealink/t85w/{$mac}.cfg",
-      "status": "imported",
-      "reason": "unbalanced /if"
+      "status": "converted"
     },
     {
       "path": "yealink/t87w/directory.xml",
@@ -2384,8 +2340,7 @@
     },
     {
       "path": "yealink/t87w/{$mac}.cfg",
-      "status": "imported",
-      "reason": "unbalanced /if"
+      "status": "converted"
     },
     {
       "path": "yealink/t88v/directory.xml",
@@ -2410,8 +2365,7 @@
     },
     {
       "path": "yealink/t88v/{$mac}.cfg",
-      "status": "imported",
-      "reason": "unbalanced /if"
+      "status": "converted"
     },
     {
       "path": "yealink/t88w/directory.xml",
@@ -2436,8 +2390,7 @@
     },
     {
       "path": "yealink/t88w/{$mac}.cfg",
-      "status": "imported",
-      "reason": "unbalanced /if"
+      "status": "converted"
     },
     {
       "path": "yealink/vp530/directory.xml",
@@ -2613,8 +2566,7 @@
     },
     {
       "path": "yealink/w80/y000000000175.cfg",
-      "status": "imported",
-      "reason": "unbalanced /if"
+      "status": "converted"
     },
     {
       "path": "yealink/w80/{$mac}.cfg",

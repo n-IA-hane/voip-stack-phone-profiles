@@ -1,0 +1,12 @@
+{# SPDX-License-Identifier: MPL-1.1; see NOTICE and provenance.json #}
+<?xml version="1.0" encoding="utf-8"?>
+<tbook e="2" complete="true">
+  {% for row in (contacts.values() if contacts is mapping else contacts) %}
+  <item context="active" type="{% if ((((row["category"] == "extensions")) is defined and ((row["category"] == "extensions")) is not none) and ((row["category"] == "extensions")) != false and ((row["category"] == "extensions")) != 0 and ((row["category"] == "extensions")) != '' and ((row["category"] == "extensions")) != '0' and ((row["category"] == "extensions")) != [] and ((row["category"] == "extensions")) != {}) %}colleagues{% else %}none{% endif %}" index="{{ (1 if (loop.index0) is sameas true else '' if (loop.index0) is sameas false or (loop.index0) is none else (loop.index0)) }}">
+    <first_name>{{ (1 if (row["contact_name_given"]) is sameas true else '' if (row["contact_name_given"]) is sameas false or (row["contact_name_given"]) is none else (row["contact_name_given"])) }}</first_name>
+    <last_name>{{ (1 if (row["contact_name_family"]) is sameas true else '' if (row["contact_name_family"]) is sameas false or (row["contact_name_family"]) is none else (row["contact_name_family"])) }}</last_name>
+    <number>{% if ((((row["category"] == "extensions")) is defined and ((row["category"] == "extensions")) is not none) and ((row["category"] == "extensions")) != false and ((row["category"] == "extensions")) != 0 and ((row["category"] == "extensions")) != '' and ((row["category"] == "extensions")) != '0' and ((row["category"] == "extensions")) != [] and ((row["category"] == "extensions")) != {}) %}{{ (1 if (row["phone_extension"]) is sameas true else '' if (row["phone_extension"]) is sameas false or (row["phone_extension"]) is none else (row["phone_extension"])) }}{% else %}{{ (1 if (row["phone_number"]) is sameas true else '' if (row["phone_number"]) is sameas false or (row["phone_number"]) is none else (row["phone_number"])) }}{% endif %}</number>
+    <number_type>business</number_type>
+  </item>
+  {% endfor %}
+</tbook>

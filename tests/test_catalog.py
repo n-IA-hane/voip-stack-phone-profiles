@@ -230,6 +230,15 @@ def assert_sparse(profile, output):
     if vendor == "yealink":
         keys = [line.split("=", 1)[0].strip() for line in output.splitlines() if "=" in line]
         for key in keys:
+            if profile["model"] in {"t19p", "t20p", "t22p", "t26p", "t28p"}:
+                assert re.fullmatch(
+                    r"account\.1\.(enable|label|display_name|auth_name|user_name|password|"
+                    r"sip_server_host|sip_server_port|transport|expires|outbound_proxy\.1\.address)",
+                    key,
+                )
+                continue
+            if profile["model"] in {"t44w", "t48u"} and key == "account.1.sip_server_port":
+                continue
             assert re.fullmatch(
                 r"account\.\d+\.(enable|label|display_name|auth_name|user_name|password|sip_server\.1\.(address|port|transport_type|expires)|outbound_proxy\.1\.address)|linekey\.\d+\.(type|line|value|label|extension)",
                 key,
@@ -261,7 +270,7 @@ def assert_sparse(profile, output):
         if ap is not None:
             assert {n.tag for n in ap} == {"FlashServerIP"}
     elif vendor == "snom":
-        assert {n.tag for n in root.find("phone-settings")} <= {
+        allowed = {
             "user_active",
             "user_realname",
             "user_name",
@@ -271,6 +280,9 @@ def assert_sparse(profile, output):
             "setting_server",
             "settings_refresh_timer",
         }
+        if profile["model"].startswith(("D", "PA")):
+            allowed.add("user_outbound")
+        assert {n.tag for n in root.find("phone-settings")} <= allowed
         assert {n.tag for n in root} <= {"phone-settings", "functionKeys"}
         assert all(n.tag == "fkey" for n in root.findall("./functionKeys/*"))
     else:
@@ -323,7 +335,7 @@ def test_every_servable_profile_bundle_hash_license_sources_and_sparse_effective
                 assert "430" in output and "P4" in output
             assert "{$" not in output and "{%" not in output and "{{" not in output
             assert_sparse(profile, output)
-    assert served >= 90  # A broad software catalog, not seven hardware-limited models.
+    assert served >= 144
 
 
 def test_excluded_assets_and_static_key_never_enter_repository_inventory_or_bundles():

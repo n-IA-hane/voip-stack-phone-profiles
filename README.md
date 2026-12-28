@@ -50,6 +50,64 @@ supported positions, page layouts and removal permissions by model. For
 example, you can configure a T42U shortcut on page 3 without rewriting
 the keys on pages 1 and 2.
 
+## SIP Plug and Play coverage
+
+The [offline device list](provenance/yeastar-pnp.csv) records the model names
+and firmware requirements from the [Yeastar P-Series Appliance Edition
+matrix](https://help.yeastar.com/en/p-series-appliance-edition/administrator-guide/auto-provisioning-supported-devices.html)
+reviewed on 2026-12-28. It includes 462 phone rows listing PnP across 16 vendors
+and excludes the separate gateway section. A `>=` prefix marks a minimum
+version. Other fields retain the specified version or model qualifier.
+The PBX version refers to Yeastar.
+
+The comparison expands slash-separated models and parenthesized variants or
+kits, keeping each original row. A kit can be missing even if its base has a
+profile. Case, spaces, underscores and hyphens are normalized within each
+vendor. Yealink's `SIP-` prefix and Snom's `PA1+` spelling are recognized.
+Suffixes such as E2, Pro and V2 remain significant. A family template
+alone does not establish support for an individual model.
+
+| Vendor | PnP rows | Variants | Installable | Source only | No exact profile |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Yealink | 73 | 80 | 54 | 1 | 25 |
+| Fanvil | 147 | 155 | 22 | 9 | 124 |
+| Grandstream | 51 | 51 | 11 | 5 | 35 |
+| Snom | 41 | 43 | 15 | 1 | 27 |
+| Other 12 vendors | 150 | 152 | 0 | 0 | 152 |
+| **Total** | **462** | **481** | **102** | **16** | **363** |
+
+Of the 462 original rows, 99 have a bundle for every named model. Two more
+have a bundle for the W60B or W70B base alone. A further 14 rows have
+matching source only. The remaining 347 have no exact profile.
+
+Across the full catalog, 144 of 202 profiles have installable bundles.
+Matching a bundle to the Yeastar list proves a model name match and local
+software coverage. The phone's PnP announcement, download, application and
+registration each require separate verification.
+
+Print the comparison offline with either command.
+
+```sh
+python -m phone_profiles.yeastar
+python -m phone_profiles.yeastar --csv
+```
+
+Only an explicit refresh reads the public site. A saved HTML page also
+supports a fully offline update. Review the inventory diff, counts and
+snapshot digest in `tests/test_yeastar.py` before accepting a new snapshot.
+
+```sh
+python -m phone_profiles.yeastar --refresh
+python -m phone_profiles.yeastar --html saved-appliance-matrix.html
+```
+
+**Gigaset A540 IP.** This base is outside the Yeastar PnP list. The
+[Gigaset manual](https://gse.gigaset.com/fileadmin/legacy-assets/CustomerCare/Manuals/A5x/A540IP/A31008-M2607-R601-1-TE19_en_GR.pdf)
+describes provider-assisted setup with an activation code and a TLS download.
+The [Gigaset provisioning examples](https://pro-wiki.gigaset.com/bin/view/GPPPO/Documentation/Whitepapers/Provisioning%20step%20by%20step/Autoprovisioning%20Templates/)
+cover other product lines. There is no verified A540 IP template or local
+file request format here. DHCP recognition can identify a base for inventory.
+
 ## Build and verify
 
 Use Python 3.12 or newer in an environment with Jinja2 and pytest:

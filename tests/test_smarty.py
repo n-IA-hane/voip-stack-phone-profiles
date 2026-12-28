@@ -68,6 +68,28 @@ def test_for_and_break():
     assert evaluate("{for $i=1 to 5}{if $i == 3}{break}{/if}{$i}{/for}") == "12"
 
 
+def test_foreach_index_counts_values_from_zero_in_each_loop():
+    template = (
+        "{foreach $rows as $id => $row}"
+        "{$row@index}{foreach $row as $item}{$item@index}{/foreach}"
+        "{if $row@index eq 1}{break}{/if}{/foreach}"
+    )
+    assert evaluate(template, {"rows": {10: [1, 2], 20: [3], 30: [4]}}) == "00110"
+
+
+def test_nested_dot_index_is_evaluated_only_inside_a_directive():
+    template = (
+        "{foreach $lines as $row}{if isset($account.{$row.line_number}.sip_transport)}"
+        "account.{$row.line_number}={$account.{$row.line_number}.sip_transport};"
+        "{/if}{/foreach}"
+    )
+    context = {
+        "lines": [{"line_number": 2}, {"line_number": 1}],
+        "account": {2: {"sip_transport": "tcp"}, 1: {}},
+    }
+    assert evaluate(template, context) == "account.2=tcp;"
+
+
 @pytest.mark.parametrize(
     "source",
     [
@@ -76,6 +98,11 @@ def test_for_and_break():
         "{eval var=$x}",
         "{$x|not_implemented}",
         "{if filter_var($x,FILTER_VALIDATE_BOOLEAN)}x{/if}",
+        "{$row@index}",
+        "{foreach $rows as $row}{$wrong@index}{/foreach}",
+        "{foreach $rows as $row}{foreachelse}{$row@index}{/foreach}",
+        "{foreach $rows as $row}{for $i=1 to 3}{$row@index}{/for}{/foreach}",
+        "{foreach $rows as $row}{foreach $row as $item}{$row@index}{/foreach}{/foreach}",
     ],
 )
 def test_unknown_or_executable_constructs_fail_closed(source):
