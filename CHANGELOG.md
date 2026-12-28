@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Enable the separate contact image setting when provisioning the LDAP
+  directory on X3U Pro. The configuration change was verified in firmware
+  emulation. Physical display confirmation is pending.
+
 - Set up the first line on 43 more desk phones and intercoms. The
   [reference table](README.md#sip-plug-and-play-coverage) distinguishes
   exact profiles from remaining variants. On Gigaset Maxwell desks,

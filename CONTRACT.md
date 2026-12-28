@@ -141,14 +141,21 @@ to those four desks. DECT bases use a different provisioning procedure.
 
 ## X3U Pro caller display
 
-A provisioned LDAP directory enables search for incoming and outgoing
-numbers. Firmware 2.12.20 requested `thumbnailPhoto` during ringing and
-received the matching name and a 256 by 256 JPEG. The phone did not
-display the image. Its LDAP reader checks a separate product capability
-for contact images, disabled in the default configuration examined.
-The [phone manual](https://www.fanvil.com/upload/files/20220518/134146j8vz.pdf#page=114)
-documents directory lookup. No supported provisioning switch for that
-capability was found. This profile leaves product settings untouched.
+The [X3U Pro manual](https://www.fanvil.com/upload/files/20220518/134146j8vz.pdf#page=114)
+describes LDAP lookup. In a physical call on firmware 2.12.20, the
+previous profile enabled the lookup and received a matching name and
+JPEG. The phone did not show the photo.
+
+The generated XML now requests contact images via
+`sysConf.prop.SupportContactImage` together with the existing incoming
+and outgoing lookup settings. Firmware 2.12.20 creates this field at
+startup and marks it as import-only. The XML importer and settings
+handler in emulation changed the live value between zero and one.
+The field does not appear in an ordinary settings export. Verify the
+screen on a real incoming call after downloading the revision and again
+after a cold start. A successful response from LDAP alone does not
+qualify the display. Without a directory this profile leaves the field
+untouched.
 
 ## Fanvil first-line formats
 

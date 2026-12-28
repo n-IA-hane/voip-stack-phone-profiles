@@ -267,7 +267,11 @@ def assert_sparse(profile, output):
                 "Transport",
             }
             return
-        assert {n.tag for n in root} <= {"Version", "sip", "dsskey", "timePlan", "phone", "ap"}
+        sections = {"Version", "sip", "dsskey", "timePlan", "phone", "ap"}
+        if profile["id"] == "fanvil/x3u-pro" and root.find("./phone/ldap") is not None:
+            sections.add("prop")
+            assert root.findtext("./prop/SupportContactImage") == "1"
+        assert {n.tag for n in root} <= sections
         for line in root.findall("./sip/line"):
             assert {n.tag for n in line} <= {
                 "PhoneNumber",
