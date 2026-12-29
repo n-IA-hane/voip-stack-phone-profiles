@@ -153,6 +153,13 @@ physical handset, supplying this extra setting left the call icon
 unchanged. The profile keeps the incoming and outgoing name lookups and
 omits the experimental device-wide setting.
 
+For outgoing calls the X3U Pro profile declares `connected_pai`. With
+**Caller ID Header** set to **PAI-RPID-FROM**, the 2.12.20 firmware's name
+selector accepted the display name in P-Asserted-Identity in the 180, 183
+and 200 response paths. A display name in To alone left the selected name
+empty. This check exercised the firmware's parsed SIP fields offline.
+The physical display check above covers incoming calls.
+
 The [2.12.22.2 release](https://fanvil.com/service/doc/soft/p1/xu/x3u%20pro/index.html)
 uses the same built-in icon in the equivalent display routine. Its physical
 screen has not been tested.

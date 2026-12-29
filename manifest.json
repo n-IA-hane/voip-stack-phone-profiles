@@ -4662,6 +4662,7 @@
           "plain"
         ],
         "dnd_sync": true,
+        "connected_pai": true,
         "pickup_target_evidence": [
           "https://www.fanvil.com/upload/files/20220518/13428ft422.pdf",
           "X3U Pro 2.12.20 native GUI/export, 2026-11-21: Fkey/Value Casa@1/bc becomes Casa@1/bc*8Casa; exact export restored."
@@ -4728,8 +4729,8 @@
       "merge_verification": "not_physically_verified",
       "bundle": {
         "path": "bundles/fanvil/x3u-pro.zip",
-        "sha256": "2aa31faeb5044f5ff4e4bc25501b45e02d19d5cb13bdbd162d8a3b1ab3826d18",
-        "size": 262161
+        "sha256": "592c359e4e0f7cec19f9fa27e6cbab24806962930412155430ff72704f3fc776",
+        "size": 262182
       }
     },
     {
@@ -39219,5 +39220,5 @@
       }
     }
   ],
-  "catalog_revision": "a84f3d8c980cbe7fdd85211e2ee34e6eec05657f31b8ef2ce267e11c111dd233"
+  "catalog_revision": "2e9c8098c8b377117442c410a970912cef6f8ad6763cac4d11196a6a35e41be8"
 }

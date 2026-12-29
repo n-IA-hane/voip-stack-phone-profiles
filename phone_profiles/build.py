@@ -526,6 +526,8 @@ def projection(vendor: str, model: str, source: str, related: str = "") -> tuple
     if identity == ("fanvil", "x3u-pro"):
         caps.update(
             dnd_sync=True,
+            # 2.12.20 reads a connected name from PAI on 180, 183 and 200.
+            connected_pai=True,
             separate_pickup_target=True,
             pickup_target_evidence=[
                 "https://www.fanvil.com/upload/files/20220518/13428ft422.pdf",

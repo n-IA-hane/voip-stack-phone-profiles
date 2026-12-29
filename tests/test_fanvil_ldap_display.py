@@ -16,6 +16,12 @@ def test_retained_x3upro_source_uses_cn_for_ldap_display():
     assert re.findall(r"<Displayname>(.*?)</Displayname>", source) == ["cn"] * 5
 
 
+def test_x3upro_receives_the_connected_name_independently_of_ldap_or_portraits():
+    profile, _ = load_bundle("fanvil/x3u-pro")
+    assert profile["capabilities"]["connected_pai"] is True
+    assert not profile["capabilities"].get("caller_image_png_96")
+
+
 @pytest.mark.parametrize(
     "requested,expected,label",
     [

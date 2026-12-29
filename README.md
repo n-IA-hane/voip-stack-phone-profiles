@@ -189,6 +189,9 @@ The X3U Pro looks up the caller's name in the provisioned LDAP directory.
 On firmware 2.12.20 the call screen shows the built-in person icon during
 ringing and after answer. See the [physical display check](CONTRACT.md#x3u-pro-caller-display).
 
+For outgoing calls, the profile requests the connected name from VoIP Stack
+in SIP responses. This setting leaves the XML sent to the handset unchanged.
+
 The X3U Pro profile qualifies its native HTTP application command only for
 firmware 2.12.20. A controlled device test observed the requested download,
 matching revision, continuous uptime and selected settings preserved after
