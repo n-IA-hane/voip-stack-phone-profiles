@@ -70,7 +70,7 @@ Yeastar PnP tables have an exact profile.
 The [offline device list](provenance/yeastar-pnp.csv) records the model names
 and firmware requirements from the [Yeastar P-Series Appliance Edition
 matrix](https://help.yeastar.com/en/p-series-appliance-edition/administrator-guide/auto-provisioning-supported-devices.html)
-reviewed on 2026-12-28. It includes 462 phone rows listing PnP across 16 vendors
+reviewed on 2026-12-28. It keeps 460 of its PnP phone rows, from 15 vendors,
 and excludes the separate gateway section. A `>=` prefix marks a minimum
 version. Other fields retain the specified version or model qualifier.
 The PBX version refers to Yeastar.
@@ -89,11 +89,11 @@ alone does not establish support for an individual model.
 | Grandstream | 51 | 51 | 51 | 0 | 0 |
 | Snom | 41 | 43 | 25 | 0 | 18 |
 | Gigaset | 13 | 15 | 4 | 0 | 11 |
-| Other 11 vendors | 137 | 137 | 0 | 0 | 137 |
-| **Total** | **462** | **481** | **207** | **0** | **274** |
+| Other 10 vendors | 135 | 135 | 0 | 0 | 135 |
+| **Total** | **460** | **479** | **207** | **0** | **272** |
 
-Of the 462 original rows, 199 have a bundle for every named model. Three
-have partial coverage (W60B, W70B and D892). The remaining 260 have no
+Of these 460 rows, 199 have a bundle for every named model. Three
+have partial coverage (W60B, W70B and D892). The remaining 258 have no
 exact profile.
 
 Across the full catalog, 306 of 325 profiles have installable bundles.
@@ -114,8 +114,9 @@ python -m phone_profiles.yeastar --csv
 ```
 
 Only an explicit refresh reads the public site. A saved HTML page also
-supports a fully offline update. Review the inventory diff, counts and
-snapshot digest in `tests/test_yeastar.py` before accepting a new snapshot.
+supports a fully offline update. Vendors outside the reviewed list are named
+and left out. Review the inventory diff, counts and snapshot digest in
+`tests/test_yeastar.py` before accepting a new snapshot.
 
 ```sh
 python -m phone_profiles.yeastar --refresh

@@ -141,6 +141,12 @@ def main() -> None:
         devices = parse_devices(args.html.read_text(encoding="utf-8"))
     else:
         devices = read_inventory()
+    if args.refresh or args.html:
+        # A vendor joins the list after a review, not because the page added it.
+        reviewed = {device.vendor for device in read_inventory()}
+        if unlisted := sorted({device.vendor for device in devices} - reviewed):
+            print("Not in the reviewed list: " + ", ".join(unlisted), file=sys.stderr)
+        devices = [device for device in devices if device.vendor in reviewed]
     profiles = json.loads((ROOT / "manifest.json").read_text())["profiles"]
     matches = list(coverage(devices, profiles))
     if args.refresh or args.html:

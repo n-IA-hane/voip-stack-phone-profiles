@@ -30,10 +30,10 @@ def test_extract_only_explicit_pnp_phone_rows():
 
 def test_reviewed_appliance_phone_inventory():
     assert sha256(INVENTORY.read_bytes()).hexdigest() == (
-        "82e5d8b0647ca2a8abd021bc60df1664326e3f8b18f2daba6a493f28eda04081"
+        "51ae3c2f68e9dab3b074519827fca5fdd2a8e9e65b9340afd61fdce22468c67d"
     )
     devices = read_inventory()
-    assert len(devices) == 462
+    assert len(devices) == 460
     assert Counter(row.vendor for row in devices) == {
         "Yealink": 73,
         "Fanvil": 147,
@@ -48,7 +48,6 @@ def test_reviewed_appliance_phone_inventory():
         "Dinstar": 10,
         "VTech": 6,
         "Akuvox": 8,
-        "Wildix": 2,
         "Flat-Phone": 3,
         "Intelbras": 4,
     }
@@ -57,8 +56,8 @@ def test_reviewed_appliance_phone_inventory():
 def test_compare_every_model_variant_with_the_local_catalog():
     rows = list(coverage(read_inventory(), catalog()["profiles"]))
     index = {(device.vendor, variant): (state, profile) for device, variant, state, profile in rows}
-    assert len(index) == len(rows) == 481
-    assert Counter(row[2] for row in rows) == {"installable": 207, "missing": 274}
+    assert len(index) == len(rows) == 479
+    assert Counter(row[2] for row in rows) == {"installable": 207, "missing": 272}
     grandstream = [status for row, _, status, _ in rows if row.vendor == "Grandstream"]
     assert grandstream == ["installable"] * 51
     assert index["Yealink", "VP59"] == ("installable", "yealink/vp59")
@@ -66,7 +65,7 @@ def test_compare_every_model_variant_with_the_local_catalog():
     by_row = {
         row: {index[row.vendor, model][0] for model in row.variants()} for row in read_inventory()
     }
-    assert len(by_row) == 462
+    assert len(by_row) == 460
     assert sum(states == {"installable"} for states in by_row.values()) == 199
     assert {
         row.variants()[0]
